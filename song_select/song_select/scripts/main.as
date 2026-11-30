@@ -8,6 +8,23 @@ var picking = false;
 var chart = 0;
 var started = false;
 function label(value) { return value == undefined ? "" : value; }
+// White card borders pick up the category tint; the darker centers keep white titles readable.
+var palette = ["#42c9ce","#ff9856","#b2bbef","#ff83b8","#a5d361","#e8bd60","#bf98fa","#ff7668"];
+function categoryColor(title) {
+    var key = label(title).toLowerCase();
+    if (key == "") return "#99b5ca";
+    if (key == "pop" || key == "j-pop") return palette[0];
+    if (key == "anime" || key == "アニメ") return palette[1];
+    if (key == "vocaloid" || key == "ボーカロイド") return palette[2];
+    if (key == "kids" || key == "children and folk" || key == "童謡") return palette[3];
+    if (key == "variety" || key == "バラエティ") return palette[4];
+    if (key == "classical" || key == "クラシック") return palette[5];
+    if (key == "game music" || key == "ゲームミュージック") return palette[6];
+    if (key == "namco original" || key == "ナムコオリジナル") return palette[7];
+    var hash = 0;
+    for (var c = 0; c < key.length; c++) hash = (hash * 31 + key.charCodeAt(c)) % 360;
+    return palette[hash % palette.length];
+}
 function tellChart() {
     if (chart >= 0) {
         Wd.request("select.course", Wd.get("chart.course", chart));
@@ -80,6 +97,14 @@ this.onEnterFrame = function() {
         plates[i]._yscale = (52 + 72 * grow) / 32 * 100;
         var indent = current || depth == undefined ? 0 : Math.min(depth, 3) * 8;
         var visible = r < count && name != undefined && y >= 91 && y <= 568;
+        if (visible) {
+            var color = categoryColor(Wd.get("row.folder", r));
+            Wd.tint(plates[i], color);
+            if (current) {
+                Wd.tint(this.selected, color);
+                Wd.tint(this.details, color);
+            }
+        }
         rows[i]._visible = visible;
         plates[i]._visible = visible && !current;
         rows[i]._x = (current ? 386 : 401) + indent;
@@ -89,7 +114,12 @@ this.onEnterFrame = function() {
         var prefix = Wd.get("row.kind", r) == "folder" ? (Wd.get("row.opened", r) ? "− " : "+ ") : "";
         rows[i].text = !visible ? "" : (current ? "▶ " : "") + prefix + name;
     }
-    this.pathLabel.text = label(Wd.get("selected.path"));
+    var path = label(Wd.get("selected.path"));
+    if (Wd.get("row.kind", cur) == "folder" && Wd.get("row.opened", cur))
+        path += (path == "" ? "" : " › ") + label(Wd.get("row.title", cur));
+    this.pathLabel.text = path == "" ? "Library" : path;
+    var separator = path.lastIndexOf(" › ");
+    Wd.tint(this.pathCard, categoryColor(separator < 0 ? path : path.substring(separator + 3)));
     this.heading.text = label(Wd.get("row.folder",cur));
     var sub = label(Wd.get("row.subtitle", cur));
     if (Wd.get("row.kind",cur) == "folder") sub = label(Wd.get("row.count",cur))+" songs";

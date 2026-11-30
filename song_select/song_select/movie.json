@@ -3,7 +3,7 @@
   "root": "main",
   "texts": {
     "pathLabel": {
-      "rect": [0, 0, 565, 42],
+      "rect": [0, 0, 505, 42],
       "size": 26,
       "color": "#ffffff",
       "fit": "shrink",
@@ -170,7 +170,8 @@
         {"character": "plate9", "name": "plate9", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
         {"character": "plate10", "name": "plate10", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
         {"character": "plate11", "name": "plate11", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
-        {"character": "pathLabel", "name": "pathLabel", "keys": [{"frame": 0, "x": 368, "y": 35}]},
+        {"character": "details", "name": "pathCard", "keys": [{"frame": 0, "x": 365, "y": 25, "scaleX": 17.03125, "scaleY": 1.625}]},
+        {"character": "pathLabel", "name": "pathLabel", "keys": [{"frame": 0, "x": 385, "y": 30}]},
         {"character": "row0", "name": "row0", "keys": [{"frame": 0, "x": 378, "y": 102}]},
         {"character": "row1", "name": "row1", "keys": [{"frame": 0, "x": 378, "y": 158}]},
         {"character": "row2", "name": "row2", "keys": [{"frame": 0, "x": 378, "y": 214}]},
