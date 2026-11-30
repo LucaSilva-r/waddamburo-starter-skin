@@ -1,0 +1,81 @@
+{
+  "format": 2,
+  "root": "main",
+  "textures": {
+    "track": "textures/track.svg",
+    "fill": "textures/fill.svg",
+    "line": "textures/line.svg"
+  },
+  "shapes": {
+    "track": {
+      "texture": "track",
+      "rect": [
+        0,
+        0,
+        780,
+        16
+      ]
+    },
+    "fill": {
+      "texture": "fill",
+      "rect": [
+        0,
+        0,
+        776,
+        12
+      ]
+    },
+    "line": {
+      "texture": "line",
+      "rect": [
+        -2,
+        -4,
+        4,
+        24
+      ]
+    }
+  },
+  "sprites": {
+    "main": {
+      "frames": 1,
+      "layers": [
+        {
+          "name": "track",
+          "character": "track",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 250,
+              "y": -131
+            }
+          ]
+        },
+        {
+          "name": "fill",
+          "character": "fill",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 252,
+              "y": -129
+            }
+          ]
+        },
+        {
+          "name": "line",
+          "character": "line",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 252,
+              "y": -131
+            }
+          ]
+        }
+      ],
+      "scripts": {
+        "0": "scripts/main.as"
+      }
+    }
+  }
+}

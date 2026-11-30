@@ -1,0 +1,36 @@
+{
+  "format": 2,
+  "root": "main",
+  "textures": {
+    "face": "textures/face.svg"
+  },
+  "shapes": {
+    "face": {
+      "texture": "face",
+      "rect": [
+        -54,
+        -54,
+        108,
+        108
+      ]
+    }
+  },
+  "sprites": {
+    "main": {
+      "frames": 1,
+      "layers": [
+        {
+          "name": "face",
+          "character": "face",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

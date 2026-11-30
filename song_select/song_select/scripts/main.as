@@ -66,7 +66,18 @@ this.onEnterFrame = function() {
         var name = Wd.get("row.title", r);
         var depth = Wd.get("row.depth", r);
         var current = r == cur;
-        var y = current ? 285 : 298 + (r - scroll) * 56 + (r < cur ? -35 : 48);
+        // Integrate the extra height around the moving focus. Adjacent cards share the same edge calculation.
+        var offset = r - scroll;
+        var grow = Math.max(0, 1 - Math.abs(offset));
+        var top = 269 + offset * 56 + 72 * Math.max(0, Math.min(1, offset));
+        var y = top + 5 + 11 * grow;
+        if (current) {
+            this.selected._y = top;
+            this.selected._yscale = (52 + 72 * grow) / 32 * 100;
+            this.charts._y = top + 68;
+            this.charts._alpha = Math.max(0, (grow - 0.7) / 0.3) * 100;
+        }
+        plates[i]._yscale = (52 + 72 * grow) / 32 * 100;
         var indent = current || depth == undefined ? 0 : Math.min(depth, 3) * 8;
         var visible = r < count && name != undefined && y >= 91 && y <= 568;
         rows[i]._visible = visible;
@@ -74,7 +85,7 @@ this.onEnterFrame = function() {
         rows[i]._x = (current ? 386 : 401) + indent;
         rows[i]._y = y;
         plates[i]._x = 382;
-        plates[i]._y = y - 5;
+        plates[i]._y = top;
         var prefix = Wd.get("row.kind", r) == "folder" ? (Wd.get("row.opened", r) ? "− " : "+ ") : "";
         rows[i].text = !visible ? "" : (current ? "▶ " : "") + prefix + name;
     }
