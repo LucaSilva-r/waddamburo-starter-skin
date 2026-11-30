@@ -4,70 +4,70 @@
   "texts": {
     "heading": {
       "rect": [0, 0, 1070, 75],
-      "size": 45,
+      "size": 45, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "stat0": {
       "rect": [0, 0, 470, 56],
-      "size": 29,
+      "size": 29, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "stat1": {
       "rect": [0, 0, 470, 56],
-      "size": 29,
+      "size": 29, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "stat2": {
       "rect": [0, 0, 470, 56],
-      "size": 29,
+      "size": 29, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "stat3": {
       "rect": [0, 0, 470, 56],
-      "size": 29,
+      "size": 29, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "stat4": {
       "rect": [0, 0, 470, 56],
-      "size": 29,
+      "size": 29, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "stat5": {
       "rect": [0, 0, 470, 56],
-      "size": 29,
+      "size": 29, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "stat6": {
       "rect": [0, 0, 470, 56],
-      "size": 29,
+      "size": 29, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "stat7": {
       "rect": [0, 0, 470, 56],
-      "size": 29,
+      "size": 29, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "help": {
       "rect": [0, 0, 1000, 40],
-      "size": 22,
+      "size": 22, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""

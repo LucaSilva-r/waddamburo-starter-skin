@@ -1,0 +1,86 @@
+{
+  "tones": [
+    "Starter drum",
+    "High drum"
+  ],
+  "sounds": {
+    "drum.don": {
+      "file": "don.wav"
+    },
+    "drum.ka": {
+      "file": "ka.wav"
+    },
+    "drum.don@tone1": {
+      "file": "don.wav",
+      "pitch": 500
+    },
+    "drum.ka@tone1": {
+      "file": "ka.wav",
+      "pitch": 500
+    },
+    "ui.don": {
+      "file": "tick.wav",
+      "bus": "drum"
+    },
+    "ui.ka": {
+      "file": "tick.wav",
+      "bus": "drum",
+      "pitch": -500
+    },
+    "coin.insert": {
+      "file": "coin.wav"
+    },
+    "coin.service": {
+      "file": "coin.wav"
+    },
+    "click.accent": {
+      "file": "tick.wav",
+      "pitch": 1200
+    },
+    "click.beat": {
+      "file": "tick.wav"
+    },
+    "ui.move": {
+      "file": "ui.move.wav"
+    },
+    "ui.step": {
+      "file": "ui.step.wav"
+    },
+    "ui.confirm": {
+      "file": "ui.confirm.wav"
+    },
+    "ui.back": {
+      "file": "ui.back.wav"
+    },
+    "ui.error": {
+      "file": "ui.error.wav"
+    },
+    "course.lock": {
+      "file": "course.lock.wav"
+    },
+    "enter.songs": {
+      "file": "enter.songs.wav"
+    },
+    "enter.dan": {
+      "file": "enter.dan.wav"
+    },
+    "result.gauge-fill": {
+      "file": "result.gauge-fill.wav"
+    },
+    "result.perfect": {
+      "file": "result.perfect.wav"
+    },
+    "result.full-gauge": {
+      "file": "result.full-gauge.wav"
+    },
+    "result.clear": {
+      "file": "result.clear.wav"
+    },
+    "result.fail": {
+      "file": "result.fail.wav"
+    },
+    "song.start": {
+      "file": "song.start.wav"
+    }
+  }
+}

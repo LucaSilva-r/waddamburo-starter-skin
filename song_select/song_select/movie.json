@@ -4,147 +4,147 @@
   "texts": {
     "pathLabel": {
       "rect": [0, 0, 505, 42],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "row0": {
       "rect": [0, 0, 472, 42],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "row1": {
       "rect": [0, 0, 472, 42],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "row2": {
       "rect": [0, 0, 472, 42],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "row3": {
       "rect": [0, 0, 472, 42],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "row4": {
       "rect": [0, 0, 472, 42],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "row5": {
       "rect": [0, 0, 472, 42],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "row6": {
       "rect": [0, 0, 472, 42],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "row7": {
       "rect": [0, 0, 472, 42],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "row8": {
       "rect": [0, 0, 472, 42],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "row9": {
       "rect": [0, 0, 472, 42],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "row10": {
       "rect": [0, 0, 472, 42],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "row11": {
       "rect": [0, 0, 472, 42],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "heading": {
       "rect": [0, 0, 256, 85],
-      "size": 36,
+      "size": 36, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "subtitle": {
       "rect": [0, 0, 256, 54],
-      "size": 22,
+      "size": 22, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "charts": {
       "rect": [0, 0, 494, 40],
-      "size": 23,
+      "size": 23, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "best": {
       "rect": [0, 0, 256, 50],
-      "size": 26,
+      "size": 26, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "rank0": {
       "rect": [0, 0, 256, 37],
-      "size": 22,
+      "size": 22, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "rank1": {
       "rect": [0, 0, 256, 37],
-      "size": 22,
+      "size": 22, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "rank2": {
       "rect": [0, 0, 256, 37],
-      "size": 22,
+      "size": 22, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "help": {
       "rect": [0, 0, 515, 36],
-      "size": 18,
+      "size": 18, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""

@@ -9,7 +9,7 @@
         240,
         32
       ],
-      "size": 18,
+      "size": 18, "font": "rounded",
       "color": "#7de2c0",
       "fit": "shrink",
       "text": ""

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "colors": {
+    "background": "#121e32",
+    "surface": "#253852",
+    "surfaceHigh": "#30485e",
+    "line": "#55718c",
+    "text": "#edf5f4",
+    "muted": "#aec2cf",
+    "red": "#ff886b",
+    "blue": "#70d4ee",
+    "gold": "#f3bd65",
+    "roll": "#eeb457",
+    "don": "red",
+    "ka": "blue"
+  },
+  "sets": {
+    "course": {
+      "easy": "#ff9856",
+      "normal": "#a5d361",
+      "hard": "#75cde7",
+      "oni": "#ff83b8",
+      "ura": "#bf98fa"
+    },
+    "genre": {
+      "jpop": "#42c9ce",
+      "anime": "#ff9856",
+      "vocaloid": "#b2bbef",
+      "doyo": "#ff83b8",
+      "variety": "#a5d361",
+      "classic": "#e8bd60",
+      "game": "#bf98fa",
+      "namco": "#ff7668",
+      "none": "muted"
+    },
+    "crown": {
+      "none": "text",
+      "clear": "#aec2cf",
+      "fullCombo": "#f3bd65",
+      "dondaful": "#7de2c0"
+    },
+    "player": {
+      "1": "red",
+      "2": "blue"
+    }
+  }
+}

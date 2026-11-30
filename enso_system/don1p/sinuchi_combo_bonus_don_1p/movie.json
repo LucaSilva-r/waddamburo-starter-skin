@@ -1,0 +1,41 @@
+{
+  "format": 2,
+  "frameRate": 60,
+  "root": "main",
+  "sprites": {
+    "main": {
+      "frames": 21,
+      "layers": [
+        {
+          "character": "word",
+          "name": "word",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 249,
+              "y": 168
+            }
+          ]
+        }
+      ],
+      "scripts": {
+        "0": "scripts/main.as",
+        "10": "scripts/stop.as",
+        "20": "scripts/stop.as"
+      },
+      "labels": {
+        "wait": 1,
+        "start": 11
+      }
+    }
+  },
+  "texts": {
+    "word": {
+      "rect": [-90, -20, 180, 40],
+      "size": 30,
+      "align": "center",
+      "color": "#f3bd65",
+      "font": "rounded"
+    }
+  }
+}

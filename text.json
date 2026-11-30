@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "fonts": {
+    "rounded": "fonts/KosugiMaru-Regular.ttf"
+  },
+  "styles": {
+    "style": {
+      "font": "rounded",
+      "size": 32,
+      "layers": [
+        {
+          "color": "#edf5f4"
+        }
+      ]
+    }
+  }
+}

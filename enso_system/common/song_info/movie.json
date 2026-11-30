@@ -1,0 +1,97 @@
+{
+  "format": 2,
+  "frameRate": 60,
+  "root": "main",
+  "textures": {
+    "track": "textures/track.svg",
+    "fill": "textures/fill.svg"
+  },
+  "shapes": {
+    "track": {
+      "texture": "track",
+      "rect": [0, 0, 302, 4]
+    },
+    "fill": {
+      "texture": "fill",
+      "rect": [0, 0, 302, 4]
+    }
+  },
+  "texts": {
+    "title": {
+      "rect": [640, 26, 600, 40],
+      "font": "rounded",
+      "size": 28,
+      "align": "right",
+      "color": "#edf5f4",
+      "fit": "shrink",
+      "bind": "song.title"
+    },
+    "subtitle": {
+      "rect": [640, 68, 600, 24],
+      "font": "rounded",
+      "size": 16,
+      "align": "right",
+      "color": "#aec2cf",
+      "fit": "shrink",
+      "bind": "song.subtitle"
+    }
+  },
+  "sprites": {
+    "main": {
+      "frames": 1,
+      "layers": [
+        {
+          "character": "title",
+          "name": "title",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        },
+        {
+          "character": "subtitle",
+          "name": "subtitle",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        },
+        {
+          "character": "track",
+          "name": "progressTrack",
+          "show": {
+            "play.lanes@1": "2"
+          },
+          "keys": [
+            {
+              "frame": 0,
+              "x": 938,
+              "y": 104
+            }
+          ]
+        },
+        {
+          "character": "fill",
+          "name": "progress",
+          "show": {
+            "play.lanes@1": "2"
+          },
+          "tint": "genre.{song.genre}",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 938,
+              "y": 104,
+              "scaleX": 0
+            }
+          ]
+        }
+      ],
+      "scripts": {
+        "0": "scripts/main.as"
+      }
+    }
+  }
+}

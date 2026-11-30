@@ -28,13 +28,13 @@
   "texts": {
     "score": {
       "rect": [0, 0, 270, 55],
-      "size": 35,
+      "size": 35, "font": "rounded",
       "color": "#ffffff",
       "bind": "play.score"
     },
     "combo": {
       "rect": [0, 0, 163, 38],
-      "size": 24,
+      "size": 24, "font": "rounded",
       "color": "#7de2c0"
     }
   }

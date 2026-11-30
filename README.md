@@ -2,12 +2,12 @@
 
 Starter is the authoring template bundled with [Waddamburo](https://github.com/LucaSilva-r/Waddamburo-public). This repository contains the template source under the MIT license.
 
-Press **F7** in the Waddamburo frontend. The editor opens the skin you were playing and starts a muted game beside it. On the editor’s home page, choose **New skin…**, enter a name and author, then choose **Starter** for three small examples or **Drumhead** for the full set of screens. **Duplicate** makes an editable copy of a read-only template. **Open skin…** returns to an installed project.
+Press **F7** in the Waddamburo frontend. The editor opens the skin you were playing and starts a muted game beside it. On the editor’s home page, choose **New skin…**, enter a name and author, then choose **Starter** for this geometric skin or **Drumhead** for its arcade-style presentation. **Duplicate** makes an editable copy of a read-only template. **Open skin…** returns to an installed project.
 
 Open **Components** and choose `song_select/song_select`. Its `movie.json` places the text fields. Its `scripts/main.as` fills them and handles drum hits. Change a field or script and save. The running preview reloads saved packages. Use **Play**, **Stop**, **Restart** and **Muted** on the home page to control it. Scores from preview games are void.
 
-Each folder with a `movie.json` is a package. Starter supplies Entry, Song Select, Results, the gameplay lane, score board, standard notes and regular course gauges and the intermissions.
-The Song Select script moves cards past a fixed center and Entry scales a badge on drum hits. The intermission timelines use keyframes, `ease`, and cover/reveal labels. Open `enso_system/common/lane_obi` to see a score binding and a progress bar controlled by script. The game loads missing packages from Drumhead. The starter includes the complete `scenes.json` because the game picks a single scene file. You can reuse its roles when changing the layout.
+Each folder with a `movie.json` is a package. Starter includes the attract loop, player entry, tutorial, song and Dan selection, gameplay, results, cabinet indicators and transitions. Its sound cues, palette and text settings live in this repository.
+The Song Select script moves cards past a fixed center and Entry scales a badge on drum hits. The intermission timelines use keyframes, `ease`, and cover/reveal labels. Open `enso_system/common/lane_obi` to see a score binding and a progress bar controlled by script. Starter supplies every movie package in the bundled catalog. It includes the complete `scenes.json` because the game picks a single scene file. You can reuse its roles when changing the layout.
 
 The cards in Song Select demonstrate nine-slice scaling. Each card shape uses a 32 × 32 quad with `"slice": [12, 12, 12, 12]`. Change the card layer’s `scaleX` and `scaleY` to resize it. The corners retain their radius and the edges retain their border thickness.
 

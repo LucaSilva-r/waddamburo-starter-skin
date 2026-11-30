@@ -4,35 +4,35 @@
   "texts": {
     "logo": {
       "rect": [0, 0, 800, 110],
-      "size": 62,
+      "size": 62, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "mode": {
       "rect": [0, 0, 680, 65],
-      "size": 42,
+      "size": 42, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "seatOne": {
       "rect": [0, 0, 960, 46],
-      "size": 25,
+      "size": 25, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "seatTwo": {
       "rect": [0, 0, 960, 46],
-      "size": 25,
+      "size": 25, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""
     },
     "music": {
       "rect": [0, 0, 1060, 64],
-      "size": 22,
+      "size": 22, "font": "rounded",
       "color": "#ffffff",
       "fit": "shrink",
       "text": ""

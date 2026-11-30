@@ -2,7 +2,7 @@
   "format": 2,
   "root": "main",
   "texts": {
-    "songTitle": {"rect": [0, 0, 880, 72], "size": 42, "align": "center", "color": "#ffffff", "fit": "shrink", "bind": "song.title"}
+    "songTitle": {"rect": [0, 0, 880, 72], "size": 42, "font": "rounded", "align": "center", "color": "#ffffff", "fit": "shrink", "bind": "song.title"}
   },
   "sprites": {
     "main": {

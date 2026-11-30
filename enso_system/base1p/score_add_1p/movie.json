@@ -10,7 +10,7 @@
         44
       ],
       "text": "",
-      "size": 22,
+      "size": 22, "font": "rounded",
       "color": "#7de2c0",
       "fit": "shrink"
     }

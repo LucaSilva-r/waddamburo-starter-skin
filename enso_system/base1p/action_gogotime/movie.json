@@ -1,0 +1,41 @@
+{
+  "format": 2,
+  "frameRate": 60,
+  "root": "main",
+  "sprites": {
+    "main": {
+      "frames": 20,
+      "labels": {
+        "splash": 0,
+        "wait": 10
+      },
+      "layers": [
+        {
+          "character": "word",
+          "name": "word",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 1240,
+              "y": 140
+            }
+          ],
+          "show": "play.goGo"
+        }
+      ],
+      "scripts": {
+        "19": "scripts/stop.as"
+      }
+    }
+  },
+  "texts": {
+    "word": {
+      "rect": [-200, -14, 200, 28],
+      "size": 20,
+      "align": "right",
+      "color": "#f3bd65",
+      "font": "rounded",
+      "text": "ゴーゴータイム"
+    }
+  }
+}

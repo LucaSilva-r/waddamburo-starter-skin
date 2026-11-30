@@ -1,0 +1,193 @@
+{
+  "format": 2,
+  "frameRate": 60,
+  "root": "timer",
+  "textures": {
+    "disc_white": "textures/disc_white.svg",
+    "disc_red": "textures/disc_red.svg",
+    "shade": "textures/shade.svg",
+    "tab": "textures/tab.svg"
+  },
+  "shapes": {
+    "disc_white": {
+      "texture": "disc_white",
+      "rect": [-72, -72, 144, 144]
+    },
+    "disc_red": {
+      "texture": "disc_red",
+      "rect": [-72, -72, 144, 144]
+    },
+    "shade": {
+      "texture": "shade",
+      "rect": [-72, -72, 144, 144]
+    },
+    "tab": {
+      "texture": "tab",
+      "rect": [0, 0, 304, 54],
+      "slice": [9, 9, 9, 9]
+    }
+  },
+  "texts": {
+    "digits_dark": {
+      "rect": [-80, -56, 160, 112],
+      "size": 100,
+      "align": "center",
+      "color": "#121e32",
+      "font": "rounded"
+    },
+    "digits_light": {
+      "rect": [-80, -56, 160, 112],
+      "size": 100,
+      "align": "center",
+      "color": "#edf5f4",
+      "font": "rounded"
+    },
+    "tab_normal": {
+      "rect": [0, 0, 136, 46],
+      "size": 42,
+      "align": "center",
+      "color": "#edf5f4",
+      "font": "rounded"
+    },
+    "tab_final": {
+      "rect": [0, 0, 136, 46],
+      "size": 42,
+      "align": "center",
+      "color": "#ffae9c",
+      "font": "rounded"
+    }
+  },
+  "sprites": {
+    "digits": {
+      "frames": 1,
+      "layers": [
+        {
+          "character": "digits_dark",
+          "name": "dark",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        },
+        {
+          "character": "digits_light",
+          "name": "light",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        }
+      ]
+    },
+    "face": {
+      "frames": 1,
+      "layers": [
+        {
+          "character": "disc_white",
+          "name": "white",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        },
+        {
+          "character": "disc_red",
+          "name": "red",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        },
+        {
+          "character": "digits",
+          "name": "digits",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        },
+        {
+          "character": "shade",
+          "name": "shade",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        }
+      ]
+    },
+    "song": {
+      "frames": 1,
+      "layers": [
+        {
+          "character": "tab",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        },
+        {
+          "character": "tab_normal",
+          "name": "normal",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 8,
+              "y": 4
+            }
+          ]
+        },
+        {
+          "character": "tab_final",
+          "name": "final",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 8,
+              "y": 4
+            }
+          ]
+        }
+      ]
+    },
+    "timer": {
+      "frames": 1,
+      "scripts": {
+        "0": "scripts/timer.as"
+      },
+      "layers": [
+        {
+          "anchor": "right",
+          "character": "song",
+          "name": "song",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 976,
+              "y": 28
+            }
+          ]
+        },
+        {
+          "anchor": "right",
+          "character": "face",
+          "name": "face",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 1193,
+              "y": 86
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
