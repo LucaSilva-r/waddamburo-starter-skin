@@ -5,7 +5,7 @@
     "main": {
       "frames": 1,
       "layers": [
-        {"character": "panel", "name": "panel", "keys": [{"frame": 0, "x": 0, "y": 17}]},
+        {"character": "panel", "name": "panel", "keys": [{"frame": 0, "x": 0, "y": 17, "scaleX": 9.96875, "scaleY": 4.3125}]},
         {"character": "score", "name": "score", "keys": [{"frame": 0, "x": 24, "y": 31}]},
         {"character": "combo", "name": "combo", "keys": [{"frame": 0, "x": 132, "y": 83}]},
         {"character": "bar", "name": "bar", "keys": [{"frame": 0, "x": 24, "y": 133}]}
@@ -17,7 +17,8 @@
   "shapes": {
     "panel": {
       "texture": "card",
-      "rect": [0, 0, 319, 138]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "bar": {
       "texture": "accent",

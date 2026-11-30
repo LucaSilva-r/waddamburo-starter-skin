@@ -9,6 +9,8 @@ Open **Components** and choose `song_select/song_select`. Its `movie.json` place
 Each folder with a `movie.json` is a package. Starter supplies Entry, Song Select, Results, two basic gameplay layers and the intermissions.
 The Song Select script moves cards past a fixed center and Entry scales a badge on drum hits. The intermission timelines use keyframes, `ease`, and cover/reveal labels. Open `enso_system/common/lane_obi` to see a score binding and a progress bar controlled by script. The game loads missing packages from Drumhead. The starter includes the complete `scenes.json` because the game picks a single scene file. You can reuse its roles when changing the layout.
 
+The cards in Song Select demonstrate nine-slice scaling. Each card shape uses a 32 × 32 quad with `"slice": [12, 12, 12, 12]`. Change the card layer’s `scaleX` and `scaleY` to resize it. The corners retain their radius and the edges retain their border thickness.
+
 Open the skin folder in VS Code to edit ActionScript. The engine repository’s `tools/vscode-waddamburo` extension provides names and completions. A movie reads state, subscribes to events and requests game actions. For example, a Results screen can use:
 
 ```actionscript

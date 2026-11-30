@@ -157,20 +157,20 @@
       "layers": [
         {"character": "ground", "name": "ground", "keys": [{"frame": 0, "x": 0, "y": 0}], "anchor": "stretch"},
         {"character": "badge", "name": "badge", "keys": [{"frame": 0, "x": 104, "y": 273}]},
-        {"character": "details", "name": "details", "keys": [{"frame": 0, "x": 909, "y": 199}]},
-        {"character": "selected", "name": "selected", "keys": [{"frame": 0, "x": 365, "y": 269}]},
-        {"character": "plate0", "name": "plate0", "keys": [{"frame": 0, "x": 382, "y": 0}]},
-        {"character": "plate1", "name": "plate1", "keys": [{"frame": 0, "x": 382, "y": 0}]},
-        {"character": "plate2", "name": "plate2", "keys": [{"frame": 0, "x": 382, "y": 0}]},
-        {"character": "plate3", "name": "plate3", "keys": [{"frame": 0, "x": 382, "y": 0}]},
-        {"character": "plate4", "name": "plate4", "keys": [{"frame": 0, "x": 382, "y": 0}]},
-        {"character": "plate5", "name": "plate5", "keys": [{"frame": 0, "x": 382, "y": 0}]},
-        {"character": "plate6", "name": "plate6", "keys": [{"frame": 0, "x": 382, "y": 0}]},
-        {"character": "plate7", "name": "plate7", "keys": [{"frame": 0, "x": 382, "y": 0}]},
-        {"character": "plate8", "name": "plate8", "keys": [{"frame": 0, "x": 382, "y": 0}]},
-        {"character": "plate9", "name": "plate9", "keys": [{"frame": 0, "x": 382, "y": 0}]},
-        {"character": "plate10", "name": "plate10", "keys": [{"frame": 0, "x": 382, "y": 0}]},
-        {"character": "plate11", "name": "plate11", "keys": [{"frame": 0, "x": 382, "y": 0}]},
+        {"character": "details", "name": "details", "keys": [{"frame": 0, "x": 909, "y": 199, "scaleX": 10.3125, "scaleY": 10.75}]},
+        {"character": "selected", "name": "selected", "keys": [{"frame": 0, "x": 365, "y": 269, "scaleX": 17.03125, "scaleY": 3.875}]},
+        {"character": "plate0", "name": "plate0", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
+        {"character": "plate1", "name": "plate1", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
+        {"character": "plate2", "name": "plate2", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
+        {"character": "plate3", "name": "plate3", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
+        {"character": "plate4", "name": "plate4", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
+        {"character": "plate5", "name": "plate5", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
+        {"character": "plate6", "name": "plate6", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
+        {"character": "plate7", "name": "plate7", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
+        {"character": "plate8", "name": "plate8", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
+        {"character": "plate9", "name": "plate9", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
+        {"character": "plate10", "name": "plate10", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
+        {"character": "plate11", "name": "plate11", "keys": [{"frame": 0, "x": 382, "y": 0, "scaleX": 16.09375, "scaleY": 1.625}]},
         {"character": "pathLabel", "name": "pathLabel", "keys": [{"frame": 0, "x": 368, "y": 35}]},
         {"character": "row0", "name": "row0", "keys": [{"frame": 0, "x": 378, "y": 102}]},
         {"character": "row1", "name": "row1", "keys": [{"frame": 0, "x": 378, "y": 158}]},
@@ -207,59 +207,73 @@
     },
     "details": {
       "texture": "card",
-      "rect": [0, 0, 330, 344]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "selected": {
       "texture": "focus",
-      "rect": [0, 0, 545, 124]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "plate0": {
       "texture": "card",
-      "rect": [0, 0, 515, 52]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "plate1": {
       "texture": "card",
-      "rect": [0, 0, 515, 52]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "plate2": {
       "texture": "card",
-      "rect": [0, 0, 515, 52]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "plate3": {
       "texture": "card",
-      "rect": [0, 0, 515, 52]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "plate4": {
       "texture": "card",
-      "rect": [0, 0, 515, 52]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "plate5": {
       "texture": "card",
-      "rect": [0, 0, 515, 52]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "plate6": {
       "texture": "card",
-      "rect": [0, 0, 515, 52]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "plate7": {
       "texture": "card",
-      "rect": [0, 0, 515, 52]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "plate8": {
       "texture": "card",
-      "rect": [0, 0, 515, 52]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "plate9": {
       "texture": "card",
-      "rect": [0, 0, 515, 52]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "plate10": {
       "texture": "card",
-      "rect": [0, 0, 515, 52]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "plate11": {
       "texture": "card",
-      "rect": [0, 0, 515, 52]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     }
   }
 }

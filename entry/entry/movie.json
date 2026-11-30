@@ -45,8 +45,8 @@
       "layers": [
         {"character": "ground", "name": "ground", "keys": [{"frame": 0, "x": 0, "y": 0}], "anchor": "stretch"},
         {"character": "headerRule", "name": "headerRule", "keys": [{"frame": 0, "x": 110, "y": 124}]},
-        {"character": "modeCard", "name": "modeCard", "keys": [{"frame": 0, "x": 87, "y": 295}]},
-        {"character": "musicCard", "name": "musicCard", "keys": [{"frame": 0, "x": 90, "y": 570}]},
+        {"character": "modeCard", "name": "modeCard", "keys": [{"frame": 0, "x": 87, "y": 295, "scaleX": 22.8125, "scaleY": 3.15625}]},
+        {"character": "musicCard", "name": "musicCard", "keys": [{"frame": 0, "x": 90, "y": 570, "scaleX": 34.53125, "scaleY": 2.1875}]},
         {"character": "badge", "name": "badge", "keys": [{"frame": 0, "x": 1000, "y": 290}]},
         {"character": "logo", "name": "logo", "keys": [{"frame": 0, "x": 105, "y": 142}]},
         {"character": "mode", "name": "mode", "keys": [{"frame": 0, "x": 121, "y": 314}]},
@@ -68,11 +68,13 @@
     },
     "modeCard": {
       "texture": "focus",
-      "rect": [0, 0, 730, 101]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "musicCard": {
       "texture": "card",
-      "rect": [0, 0, 1105, 70]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "badge": {
       "texture": "beat",

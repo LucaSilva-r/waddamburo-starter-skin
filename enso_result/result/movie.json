@@ -80,14 +80,14 @@
       "layers": [
         {"character": "ground", "name": "ground", "keys": [{"frame": 0, "x": 0, "y": 0}], "anchor": "stretch"},
         {"character": "headerRule", "name": "headerRule", "keys": [{"frame": 0, "x": 105, "y": 154}]},
-        {"character": "card0", "name": "card0", "keys": [{"frame": 0, "x": 87, "y": 180}]},
-        {"character": "card1", "name": "card1", "keys": [{"frame": 0, "x": 639, "y": 180}]},
-        {"character": "card2", "name": "card2", "keys": [{"frame": 0, "x": 87, "y": 280}]},
-        {"character": "card3", "name": "card3", "keys": [{"frame": 0, "x": 639, "y": 280}]},
-        {"character": "card4", "name": "card4", "keys": [{"frame": 0, "x": 87, "y": 380}]},
-        {"character": "card5", "name": "card5", "keys": [{"frame": 0, "x": 639, "y": 380}]},
-        {"character": "card6", "name": "card6", "keys": [{"frame": 0, "x": 87, "y": 480}]},
-        {"character": "card7", "name": "card7", "keys": [{"frame": 0, "x": 639, "y": 480}]},
+        {"character": "card0", "name": "card0", "keys": [{"frame": 0, "x": 87, "y": 180, "scaleX": 15.78125, "scaleY": 2.4375}]},
+        {"character": "card1", "name": "card1", "keys": [{"frame": 0, "x": 639, "y": 180, "scaleX": 15.78125, "scaleY": 2.4375}]},
+        {"character": "card2", "name": "card2", "keys": [{"frame": 0, "x": 87, "y": 280, "scaleX": 15.78125, "scaleY": 2.4375}]},
+        {"character": "card3", "name": "card3", "keys": [{"frame": 0, "x": 639, "y": 280, "scaleX": 15.78125, "scaleY": 2.4375}]},
+        {"character": "card4", "name": "card4", "keys": [{"frame": 0, "x": 87, "y": 380, "scaleX": 15.78125, "scaleY": 2.4375}]},
+        {"character": "card5", "name": "card5", "keys": [{"frame": 0, "x": 639, "y": 380, "scaleX": 15.78125, "scaleY": 2.4375}]},
+        {"character": "card6", "name": "card6", "keys": [{"frame": 0, "x": 87, "y": 480, "scaleX": 15.78125, "scaleY": 2.4375}]},
+        {"character": "card7", "name": "card7", "keys": [{"frame": 0, "x": 639, "y": 480, "scaleX": 15.78125, "scaleY": 2.4375}]},
         {"character": "heading", "name": "heading", "keys": [{"frame": 0, "x": 99, "y": 76}]},
         {"character": "stat0", "name": "stat0", "keys": [{"frame": 0, "x": 118, "y": 192}]},
         {"character": "stat1", "name": "stat1", "keys": [{"frame": 0, "x": 670, "y": 192}]},
@@ -113,35 +113,43 @@
     },
     "card0": {
       "texture": "focus",
-      "rect": [0, 0, 505, 78]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "card1": {
       "texture": "card",
-      "rect": [0, 0, 505, 78]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "card2": {
       "texture": "card",
-      "rect": [0, 0, 505, 78]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "card3": {
       "texture": "card",
-      "rect": [0, 0, 505, 78]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "card4": {
       "texture": "card",
-      "rect": [0, 0, 505, 78]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "card5": {
       "texture": "card",
-      "rect": [0, 0, 505, 78]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "card6": {
       "texture": "card",
-      "rect": [0, 0, 505, 78]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     },
     "card7": {
       "texture": "card",
-      "rect": [0, 0, 505, 78]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     }
   }
 }

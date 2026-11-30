@@ -6,7 +6,7 @@
       "frames": 1,
       "layers": [
         {"character": "ground", "name": "ground", "keys": [{"frame": 0, "x": 0, "y": 0}], "anchor": "stretch", "show": {"!play.lane": "1"}},
-        {"character": "strip", "name": "strip", "keys": [{"frame": 0, "x": 0, "y": 0}], "anchor": "stretch-right"}
+        {"character": "strip", "name": "strip", "keys": [{"frame": 0, "x": 332, "y": 0, "scaleX": 29.625, "scaleY": 5.5}], "anchor": "stretch-right"}
       ]
     }
   },
@@ -18,7 +18,8 @@
     },
     "strip": {
       "texture": "card",
-      "rect": [332, 0, 948, 176]
+      "rect": [0, 0, 32, 32],
+      "slice": [12, 12, 12, 12]
     }
   }
 }
