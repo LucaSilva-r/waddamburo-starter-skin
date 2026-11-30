@@ -1,5 +1,7 @@
 # Make your first Waddamburo skin
 
+Starter is the authoring template bundled with [Waddamburo](https://github.com/LucaSilva-r/Waddamburo-public). This repository contains the template source under the MIT license.
+
 Press **F7** in the Waddamburo frontend. The editor opens the skin you were playing and starts a muted game beside it. On the editor’s home page, choose **New skin…**, enter a name and author, then choose **Starter** for three small examples or **Drumhead** for the full set of screens. **Duplicate** makes an editable copy of a read-only template. **Open skin…** returns to an installed project.
 
 Open **Components** and choose `song_select/song_select`. Its `movie.json` places the text fields. Its `scripts/main.as` fills them and handles drum hits. Change a field or script and save. The running preview reloads saved packages. Use **Play**, **Stop**, **Restart** and **Muted** on the home page to control it. Scores from preview games are void.
