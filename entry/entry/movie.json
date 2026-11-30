@@ -50,6 +50,8 @@
         {"character": "badge", "name": "badge", "keys": [{"frame": 0, "x": 1000, "y": 290}]},
         {"character": "logo", "name": "logo", "keys": [{"frame": 0, "x": 105, "y": 142}]},
         {"character": "mode", "name": "mode", "keys": [{"frame": 0, "x": 121, "y": 314}]},
+        {"character": "musicCard", "name": "seatOneCard", "show": {"seat.open": "true"}, "keys": [{"frame": 0, "x": 90, "y": 406, "scaleX": 34.53125, "scaleY": 1.5}]},
+        {"character": "musicCard", "name": "seatTwoCard", "show": {"seat.open": "true"}, "keys": [{"frame": 0, "x": 90, "y": 458, "scaleX": 34.53125, "scaleY": 1.5}]},
         {"character": "seatOne", "name": "seatOne", "keys": [{"frame": 0, "x": 130, "y": 408}]},
         {"character": "seatTwo", "name": "seatTwo", "keys": [{"frame": 0, "x": 130, "y": 459}]},
         {"character": "music", "name": "music", "keys": [{"frame": 0, "x": 115, "y": 580}]}
