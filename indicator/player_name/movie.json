@@ -1,0 +1,39 @@
+{
+  "format": 2,
+  "root": "main",
+  "texts": {
+    "label": {
+      "rect": [
+        0,
+        0,
+        240,
+        32
+      ],
+      "size": 18,
+      "color": "#7de2c0",
+      "fit": "shrink",
+      "text": ""
+    }
+  },
+  "sprites": {
+    "main": {
+      "frames": 1,
+      "layers": [
+        {
+          "character": "label",
+          "name": "label",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "scripts": {
+        "0": "scripts/main.as"
+      }
+    }
+  }
+}

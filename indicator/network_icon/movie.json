@@ -1,0 +1,39 @@
+{
+  "format": 2,
+  "root": "main",
+  "texts": {
+    "status": {
+      "rect": [
+        0,
+        0,
+        265,
+        32
+      ],
+      "size": 18,
+      "color": "#7de2c0",
+      "fit": "shrink",
+      "text": ""
+    }
+  },
+  "sprites": {
+    "main": {
+      "frames": 1,
+      "layers": [
+        {
+          "character": "status",
+          "name": "status",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 44,
+              "y": 32
+            }
+          ]
+        }
+      ],
+      "scripts": {
+        "0": "scripts/main.as"
+      }
+    }
+  }
+}

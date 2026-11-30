@@ -66,20 +66,20 @@ this.onEnterFrame = function() {
         var name = Wd.get("row.title", r);
         var depth = Wd.get("row.depth", r);
         var current = r == cur;
-        var y = current ? 282 : 298 + (r - scroll) * 56 + (r < cur ? -35 : 48);
-        var indent = depth == undefined ? 0 : Math.min(depth, 3) * 10;
+        var y = current ? 285 : 298 + (r - scroll) * 56 + (r < cur ? -35 : 48);
+        var indent = current || depth == undefined ? 0 : Math.min(depth, 3) * 8;
         var visible = r < count && name != undefined && y >= 91 && y <= 568;
         rows[i]._visible = visible;
         plates[i]._visible = visible && !current;
         rows[i]._x = (current ? 386 : 401) + indent;
         rows[i]._y = y;
-        plates[i]._x = 382 + indent;
+        plates[i]._x = 382;
         plates[i]._y = y - 5;
         var prefix = Wd.get("row.kind", r) == "folder" ? (Wd.get("row.opened", r) ? "− " : "+ ") : "";
         rows[i].text = !visible ? "" : (current ? "▶ " : "") + prefix + name;
     }
     this.pathLabel.text = label(Wd.get("selected.path"));
-    this.heading.text = Wd.get("row.kind",cur) == "folder" ? "Folder" : "Song details";
+    this.heading.text = label(Wd.get("row.folder",cur));
     var sub = label(Wd.get("row.subtitle", cur));
     if (Wd.get("row.kind",cur) == "folder") sub = label(Wd.get("row.count",cur))+" songs";
     this.subtitle.text = sub == "" ? label(Wd.get("row.folder",cur)) : sub;

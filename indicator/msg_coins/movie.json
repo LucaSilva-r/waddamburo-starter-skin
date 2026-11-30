@@ -1,0 +1,39 @@
+{
+  "format": 2,
+  "root": "main",
+  "texts": {
+    "credits": {
+      "rect": [
+        0,
+        0,
+        260,
+        32
+      ],
+      "size": 18,
+      "color": "#7de2c0",
+      "fit": "shrink",
+      "text": ""
+    }
+  },
+  "sprites": {
+    "main": {
+      "frames": 1,
+      "layers": [
+        {
+          "character": "credits",
+          "name": "credits",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 46,
+              "y": 660
+            }
+          ]
+        }
+      ],
+      "scripts": {
+        "0": "scripts/main.as"
+      }
+    }
+  }
+}
