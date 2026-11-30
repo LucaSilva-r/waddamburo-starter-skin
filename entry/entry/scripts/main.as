@@ -22,7 +22,20 @@ Wd.on("entry.setup", function(open) { if (!open && Wd.get("seat.next") == "songs
 Wd.on("entry.timeLeft", function(left) { if (left == 0 && (Wd.get("player.joined",1) || Wd.get("player.joined",2))) beginMode(); });
 function seat(d) {
     if (!Wd.get("seat.open")) return "";
-    return "P"+d+"    "+shown(Wd.get("seat.label",d))+"    "+shown(Wd.get("seat.code",d))+"    "+shown(Wd.get("seat.message",d));
+    var prefix = "P" + d + "    ";
+    if (Wd.get("seat.waiting", d) == true) return prefix + "Open seat    Don to join   ·   Ka to choose";
+    var kind = Wd.get("seat.choice", d), code = Wd.get("seat.code", d);
+    var label = shown(Wd.get("seat.label", d)), message = Wd.get("seat.message", d);
+    if (code != undefined) {
+        var seconds = Wd.get("seat.codeSeconds", d);
+        return prefix + (kind == "signIn" ? "Sign in" : "Join") + "    " + code + "    "
+            + shown(Wd.get("seat.codeUrl", d)) + (seconds == undefined ? "" : "    " + seconds + "s") + "    " + shown(message);
+    }
+    if (message != undefined) return prefix + label + "    " + message;
+    if (Wd.get("seat.ready", d) == true) return prefix + label + "    Ready";
+    if (kind == "signIn") return prefix + "Add account    Don to sign in   ·   Ka to change";
+    if (kind == "code") return prefix + "Join by code    Don to get a code   ·   Ka to change";
+    return prefix + label + "    Don to confirm   ·   Ka to change";
 }
 this.onEnterFrame = function() {
     // A hit swells the badge briefly. The panel also follows the selected mode.

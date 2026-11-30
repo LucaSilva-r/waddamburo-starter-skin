@@ -1,0 +1,39 @@
+{
+  "format": 2,
+  "root": "main",
+  "textures": {
+    "symbol": "textures/symbol.svg"
+  },
+  "shapes": {
+    "head": {
+      "texture": "symbol",
+      "rect": [
+        -43,
+        -43,
+        86,
+        86
+      ]
+    }
+  },
+  "sprites": {
+    "main": {
+      "frames": 1,
+      "layers": [
+        {
+          "name": "head",
+          "character": "head",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "scripts": {
+        "0": "scripts/main.as"
+      }
+    }
+  }
+}

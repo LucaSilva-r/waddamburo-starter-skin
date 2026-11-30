@@ -1,0 +1,36 @@
+{
+  "format": 2,
+  "root": "main",
+  "texts": {
+    "label": {
+      "rect": [
+        0,
+        0,
+        250,
+        44
+      ],
+      "text": "BIG ROLL",
+      "size": 22,
+      "color": "#7de2c0",
+      "fit": "shrink"
+    }
+  },
+  "sprites": {
+    "main": {
+      "frames": 1,
+      "layers": [
+        {
+          "name": "label",
+          "character": "label",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

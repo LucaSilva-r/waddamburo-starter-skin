@@ -1,0 +1,80 @@
+{
+  "format": 2,
+  "root": "main",
+  "textures": {
+    "symbol": "textures/symbol.svg",
+    "stripe": "textures/stripe.svg"
+  },
+  "shapes": {
+    "head": {
+      "texture": "symbol",
+      "rect": [
+        -38,
+        -38,
+        76,
+        76
+      ]
+    },
+    "body": {
+      "texture": "stripe",
+      "rect": [
+        0,
+        -19,
+        100,
+        38
+      ]
+    },
+    "tail": {
+      "texture": "symbol",
+      "rect": [
+        -38,
+        -38,
+        76,
+        76
+      ]
+    }
+  },
+  "sprites": {
+    "main": {
+      "frames": 1,
+      "layers": [
+        {
+          "name": "body",
+          "character": "body",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "name": "tail",
+          "character": "tail",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "character": "head",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "scripts": {
+        "0": "scripts/main.as"
+      }
+    }
+  }
+}

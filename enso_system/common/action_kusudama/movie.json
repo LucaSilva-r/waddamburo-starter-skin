@@ -1,0 +1,39 @@
+{
+  "format": 2,
+  "root": "main",
+  "texts": {
+    "count": {
+      "rect": [
+        0,
+        0,
+        250,
+        44
+      ],
+      "text": "",
+      "size": 22,
+      "color": "#7de2c0",
+      "fit": "shrink"
+    }
+  },
+  "sprites": {
+    "main": {
+      "frames": 1,
+      "layers": [
+        {
+          "name": "count",
+          "character": "count",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 545,
+              "y": 320
+            }
+          ]
+        }
+      ],
+      "scripts": {
+        "0": "scripts/main.as"
+      }
+    }
+  }
+}
