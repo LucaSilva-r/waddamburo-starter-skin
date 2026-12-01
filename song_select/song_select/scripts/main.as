@@ -35,7 +35,7 @@ function goBack() {
     if (picking) { picking = false; return; }
     var parent = Wd.get("selected.parent");
     if (parent != undefined && parent >= 0) Wd.request("row.close", parent);
-    else Wd.request("select.menu");
+    else Wd.request("select.title");
 }
 function decide() {
     var row = Wd.get("selected.row"), kind = Wd.get("row.kind", row);
