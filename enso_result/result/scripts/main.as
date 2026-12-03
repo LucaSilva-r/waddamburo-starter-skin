@@ -71,9 +71,14 @@ if (IS_DAN) {
         c._visible = i < players.length;
         if (!c._visible) continue;
         var n = players[i];
-        c._x = two ? (i == 0 ? 48 : 656) : 280;
+        var sw = Wd.get("stage.width");
+        if (sw == undefined || sw < 800) sw = 1280;
+        var twoSc = sw < 1080 ? 62 : 82;
+        var twoW = 720 * twoSc / 100;
+        var gap = sw < 1080 ? 16 : 24;
+        c._x = two ? (i == 0 ? 640 - twoW - gap / 2 : 640 + gap / 2) : 280;
         c._y = 148;
-        c._xscale = two ? 82 : 100;
+        c._xscale = two ? twoSc : 100;
         c._yscale = two ? 92 : 100;
         Wd.tint(c.bg, "surface");
         Wd.tint(c.bar, n == 1 ? "player.1" : "player.2");

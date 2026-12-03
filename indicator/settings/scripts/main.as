@@ -119,7 +119,7 @@ function draw() {
         title = Wd.get("group.label", current);
         if (Wd.get("item.kind", first) == "header") first++;
     }
-    var x = sidebar ? 420 : 250;
+    var x = sidebar ? 430 : 220;
     var head = attach(self.page, "pageHead", x, 78);
     head.label.text = title;
     head.pos.text = current >= 0 ? (current + 1) + " / " + groups : "";

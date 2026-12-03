@@ -11,9 +11,9 @@
     "left": {
       "texture": "left",
       "rect": [
+        -1000,
         0,
-        0,
-        640,
+        1000,
         720
       ]
     },
@@ -22,7 +22,7 @@
       "rect": [
         0,
         0,
-        640,
+        1000,
         720
       ]
     },
@@ -45,12 +45,12 @@
   "texts": {
     "songTitle": {
       "rect": [
-        -420,
+        -390,
         -34,
-        840,
+        780,
         68
       ],
-      "size": 44,
+      "size": 42,
       "font": "rounded",
       "align": "center",
       "color": "#241c16",
@@ -59,12 +59,12 @@
     },
     "songSub": {
       "rect": [
-        -400,
+        -370,
         -18,
-        800,
+        740,
         36
       ],
-      "size": 24,
+      "size": 22,
       "font": "rounded",
       "align": "center",
       "color": "#6e5e50",
@@ -93,43 +93,14 @@
       "layers": [
         {
           "character": "left",
-          "anchor": "stretch",
           "keys": [
             {
               "frame": 0,
-              "x": -640
+              "x": -240
             },
             {
               "frame": 1,
-              "x": -640,
-              "ease": "inOut"
-            },
-            {
-              "frame": 22,
-              "x": 0
-            },
-            {
-              "frame": 25,
-              "x": 0,
-              "ease": "inOut"
-            },
-            {
-              "frame": 47,
-              "x": -640
-            }
-          ]
-        },
-        {
-          "character": "right",
-          "anchor": "stretch",
-          "keys": [
-            {
-              "frame": 0,
-              "x": 1280
-            },
-            {
-              "frame": 1,
-              "x": 1280,
+              "x": -240,
               "ease": "inOut"
             },
             {
@@ -143,7 +114,34 @@
             },
             {
               "frame": 47,
-              "x": 1280
+              "x": -240
+            }
+          ]
+        },
+        {
+          "character": "right",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 1520
+            },
+            {
+              "frame": 1,
+              "x": 1520,
+              "ease": "inOut"
+            },
+            {
+              "frame": 22,
+              "x": 640
+            },
+            {
+              "frame": 25,
+              "x": 640,
+              "ease": "inOut"
+            },
+            {
+              "frame": 47,
+              "x": 1520
             }
           ]
         },
@@ -158,9 +156,9 @@
           "keys": [
             {
               "frame": 18,
-              "x": 190,
+              "x": 220,
               "y": 286,
-              "scaleX": 28.125,
+              "scaleX": 26.25,
               "scaleY": 4.625,
               "alpha": 0
             },

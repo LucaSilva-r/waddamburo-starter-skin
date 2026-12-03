@@ -1,6 +1,6 @@
 // Starter leaderboard overlay (Festival Paper): difficulty tabs, list switcher, crowns, play options, replays.
 var self = this;
-var ROW = 46, VISIBLE = 9, TAB = 172;
+var ROW = 46, VISIBLE = 9, TAB = 156;
 var CLOSE = -3, KIND = -2, TABS = -1;
 var CROWN = { allGreat: "crown.dondaful", fullCombo: "crown.fullCombo", clear: "crown.clear", local: "muted", none: "muted" };
 var drawn = -1;
@@ -49,7 +49,7 @@ function mods(holder, i) {
     var rnd = Wd.get("board.random", i);
     if (rnd > 0) list.push({ id: "random", w: 18, red: rnd == 2 });
     if (Wd.get("board.shinuchi", i) == true) list.push({ id: "shinuchi", w: 18 });
-    var x = 660;
+    var x = 548;
     for (var m = list.length - 1; m >= 0; m--) {
         var mod = list[m];
         var icon = holder.attachMovie(mod.id, "m" + m, m * 2);

@@ -164,11 +164,11 @@ function updateSeat(card, d) {
     card.initial.text = waiting ? "+" : initial(label == "" ? (d + "P") : label);
     if (waiting) {
         card.title.text = "Open seat";
-        card.sub.text = "DON to join  ·  KA to choose";
+        card.sub.text = "DON to join  |  KA to choose";
     } else if (code != undefined) {
         var secs = Wd.get("seat.codeSeconds", d);
         card.title.text = (kind == "signIn" ? "Sign in: " : "Join: ") + code + (secs == undefined ? "" : " (" + secs + "s)");
-        card.sub.text = shown(Wd.get("seat.codeUrl", d)) + (message == "" ? "" : "  ·  " + message);
+        card.sub.text = shown(Wd.get("seat.codeUrl", d)) + (message == "" ? "" : "  |  " + message);
     } else if (message != "") {
         card.title.text = label;
         card.sub.text = message;
@@ -177,13 +177,13 @@ function updateSeat(card, d) {
         card.sub.text = "Ready!";
     } else if (kind == "signIn") {
         card.title.text = "Add account";
-        card.sub.text = "DON to sign in  ·  KA to change";
+        card.sub.text = "DON to sign in  |  KA to change";
     } else if (kind == "code") {
         card.title.text = "Join by code";
-        card.sub.text = "DON for code  ·  KA to change";
+        card.sub.text = "DON for code  |  KA to change";
     } else {
         card.title.text = label;
-        card.sub.text = "DON to confirm  ·  KA to change";
+        card.sub.text = "DON to confirm  |  KA to change";
     }
 }
 
@@ -269,19 +269,19 @@ this.onEnterFrame = function() {
     if (seatOpen) {
         self.heading.text = "Who is playing?";
         self.sub.text = "Each drum chooses its player";
-        self.hint.text = "KA · change     DON · ready";
+        self.hint.text = "KA: change  |  DON: ready";
     } else if (picking) {
         self.heading.text = faceName(face);
         self.sub.text = "Who is playing?";
-        self.hint.text = "KA · choose     DON · play";
+        self.hint.text = "KA: choose  |  DON: play";
     } else if (choosing) {
         self.heading.text = MODES[mode].name;
         self.sub.text = MODES[mode].desc;
-        self.hint.text = "KA · switch mode     DON · start     Esc · back";
+        self.hint.text = "KA: switch  |  DON: start  |  Esc: back";
     } else {
         self.heading.text = picked ? "Joining..." : (anyone ? "Hit DON to choose mode" : "Hit DON to join");
         self.sub.text = anyone ? "1P / 2P ready" : "Each drum joins with its center hit";
-        self.hint.text = anyone ? "DON · continue" : "DON · join";
+        self.hint.text = anyone ? "DON: continue" : "DON: join";
     }
 
     // Now playing pill (bottom-left)
@@ -289,8 +289,8 @@ this.onEnterFrame = function() {
     var artist = shown(Wd.get("music.artist"));
     var paused = Wd.get("music.paused") == true;
     self.npGroup._visible = title != "";
-    self.npGroup.npTitle.text = (paused ? "Paused · " : "") + title;
-    self.npGroup.npSub.text = artist + (shown(Wd.get("music.category")) == "" ? "" : "  ·  " + shown(Wd.get("music.category")));
+    self.npGroup.npTitle.text = (paused ? "Paused | " : "") + title;
+    self.npGroup.npSub.text = artist + (shown(Wd.get("music.category")) == "" ? "" : "  |  " + shown(Wd.get("music.category")));
     if (!paused) self.npGroup.npDisc._rotation = (self.npGroup.npDisc._rotation + 2) % 360;
 };
 stop();

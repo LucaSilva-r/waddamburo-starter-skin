@@ -37,22 +37,23 @@
       "rect": [
         0,
         0,
-        260,
+        190,
         24
       ],
       "size": 15,
       "align": "left",
       "color": "#e23b2c",
-      "font": "rounded"
+      "font": "rounded",
+      "fit": "shrink"
     },
     "secLbl": {
       "rect": [
         0,
         0,
-        220,
+        180,
         28
       ],
-      "size": 19,
+      "size": 18,
       "align": "left",
       "color": "#241c16",
       "font": "rounded",
@@ -62,10 +63,10 @@
       "rect": [
         0,
         0,
-        560,
+        500,
         36
       ],
-      "size": 28,
+      "size": 26,
       "align": "left",
       "color": "#241c16",
       "font": "rounded",
@@ -75,7 +76,7 @@
       "rect": [
         0,
         0,
-        120,
+        110,
         24
       ],
       "size": 15,
@@ -87,7 +88,7 @@
       "rect": [
         0,
         0,
-        700,
+        620,
         26
       ],
       "size": 15,
@@ -99,10 +100,10 @@
       "rect": [
         0,
         0,
-        440,
+        390,
         28
       ],
-      "size": 19,
+      "size": 18,
       "align": "left",
       "color": "#241c16",
       "font": "rounded",
@@ -112,10 +113,10 @@
       "rect": [
         0,
         0,
-        260,
+        236,
         28
       ],
-      "size": 19,
+      "size": 18,
       "align": "right",
       "color": "#241c16",
       "font": "rounded",
@@ -125,7 +126,7 @@
       "rect": [
         0,
         0,
-        720,
+        636,
         24
       ],
       "size": 14,
@@ -138,25 +139,27 @@
       "rect": [
         0,
         0,
-        520,
+        420,
         22
       ],
       "size": 13,
       "align": "left",
       "color": "#6e5e50",
-      "font": "rounded"
+      "font": "rounded",
+      "fit": "shrink"
     },
     "legend": {
       "rect": [
         0,
         0,
-        560,
+        440,
         22
       ],
-      "size": 14,
+      "size": 13,
       "align": "right",
       "color": "#241c16",
-      "font": "rounded"
+      "font": "rounded",
+      "fit": "shrink"
     },
     "askHeadTxt": {
       "rect": [
@@ -222,7 +225,7 @@
           "keys": [
             {
               "frame": 0,
-              "x": -12,
+              "x": -10,
               "y": 4,
               "scaleX": 0.25,
               "scaleY": 1.4
@@ -263,7 +266,7 @@
           "keys": [
             {
               "frame": 0,
-              "x": 600,
+              "x": 526,
               "y": 10
             }
           ]
@@ -276,7 +279,7 @@
               "frame": 0,
               "x": 0,
               "y": 44,
-              "scaleX": 45.0,
+              "scaleX": 39.75,
               "scaleY": 0.125
             }
           ]
@@ -310,7 +313,7 @@
           "keys": [
             {
               "frame": 0,
-              "x": -12,
+              "x": -10,
               "y": 10,
               "scaleX": 0.25,
               "scaleY": 1.6
@@ -334,7 +337,7 @@
           "keys": [
             {
               "frame": 0,
-              "x": 460,
+              "x": 400,
               "y": 10
             }
           ]
@@ -347,7 +350,7 @@
               "frame": 0,
               "x": 0,
               "y": 46,
-              "scaleX": 45.0,
+              "scaleX": 39.75,
               "scaleY": 0.0625
             }
           ]
@@ -487,9 +490,9 @@
           "keys": [
             {
               "frame": 0,
-              "x": 100,
+              "x": 180,
               "y": 38,
-              "scaleX": 33.75,
+              "scaleX": 28.75,
               "scaleY": 20.125
             }
           ]
@@ -500,9 +503,9 @@
           "keys": [
             {
               "frame": 0,
-              "x": 100,
+              "x": 180,
               "y": 38,
-              "scaleX": 67.5,
+              "scaleX": 57.5,
               "scaleY": 0.45
             }
           ]
@@ -513,7 +516,7 @@
           "keys": [
             {
               "frame": 0,
-              "x": 382,
+              "x": 406,
               "y": 70,
               "scaleX": 0.125,
               "scaleY": 35.5
@@ -526,7 +529,7 @@
           "keys": [
             {
               "frame": 0,
-              "x": 134,
+              "x": 204,
               "y": 78
             }
           ]
@@ -537,7 +540,7 @@
           "keys": [
             {
               "frame": 0,
-              "x": 134,
+              "x": 204,
               "y": 124
             }
           ]
@@ -583,7 +586,7 @@
           "keys": [
             {
               "frame": 0,
-              "x": 134,
+              "x": 204,
               "y": 646
             }
           ]
@@ -594,7 +597,7 @@
           "keys": [
             {
               "frame": 0,
-              "x": 586,
+              "x": 636,
               "y": 646
             }
           ]

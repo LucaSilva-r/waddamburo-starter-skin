@@ -356,6 +356,40 @@ this.onEnterFrame = function() {
         return;
     }
 
+    // Responsive 4:3 / 16:9 / ultrawide layout using stage.width
+    var sw = Wd.get("stage.width");
+    if (sw == undefined || sw < 800) sw = 1280;
+    var leftEdge = 640 - sw / 2;
+    var rightEdge = 640 + sw / 2;
+    var narrow = sw < 1080;
+    var detailX = leftEdge + (narrow ? 20 : 36);
+    var detailW = narrow ? 356 : 400;
+    var listX = detailX + detailW + (narrow ? 20 : 32);
+    var listW = Math.max(460, Math.min(760, rightEdge - listX - (narrow ? 20 : 36)));
+
+    self.pathCard._x = detailX;
+    self.pathCard._xscale = detailW / 32 * 100;
+    self.pathLabel._x = detailX + 18;
+    self.detailBg._x = detailX;
+    self.detailBg._xscale = detailW / 32 * 100;
+    self.detailBar._x = detailX;
+    self.detailBar._xscale = detailW / 16 * 100;
+    self.detailTitle._x = self.detailSub._x = self.detailBpm._x = detailX + 18;
+    self.actionRow._x = detailX + 18;
+    self.bestText._x = detailX + 18;
+    for (var rkAlign = 0; rkAlign < 3; rkAlign++) ranks[rkAlign]._x = detailX + 18;
+    for (var dsAlign = 0; dsAlign < 3; dsAlign++) danSongs[dsAlign]._x = detailX + 18;
+    for (var deAlign = 0; deAlign < 4; deAlign++) danExams[deAlign]._x = detailX + 18;
+    var cScale = narrow ? (detailW - 36) / 360 * 100 : 100;
+    for (var csAlign = 0; csAlign < courseSlots.length; csAlign++) {
+        courseSlots[csAlign]._x = detailX + 18;
+        courseSlots[csAlign]._xscale = cScale;
+    }
+    var hintW = narrow ? 320 : 580;
+    self.hintBg._x = 640 - hintW / 2;
+    self.hintBg._xscale = hintW / 32 * 100;
+    self.help._xscale = narrow ? 62 : 100;
+
     var cur = Wd.get("selected.row"), count = Wd.get("rows.count");
     if (cur == undefined || count == undefined) return;
 
@@ -388,8 +422,12 @@ this.onEnterFrame = function() {
         if (!visible) continue;
 
         var indent = current || depth == undefined ? 0 : Math.min(depth, 3) * 14;
-        card._x = 468 + indent;
+        card._x = listX + indent;
         card._y = top;
+        var cw = Math.max(320, listW - indent);
+        card.bg._xscale = cw / 32 * 100;
+        card.focus._xscale = cw / 32 * 100;
+        card.meta._x = cw - 216;
         var h = 46 + 44 * grow;
         card.bg._yscale = h / 32 * 100;
         card.ribbon._yscale = h / 32 * 100;
