@@ -4,34 +4,73 @@
   "root": "main",
   "textures": {
     "track": "textures/track.svg",
-    "fill": "textures/fill.svg"
+    "fill": "textures/fill.svg",
+    "rect": "textures/rect.svg"
   },
   "shapes": {
     "track": {
       "texture": "track",
-      "rect": [0, 0, 302, 4]
+      "rect": [
+        0,
+        0,
+        302,
+        4
+      ]
     },
     "fill": {
       "texture": "fill",
-      "rect": [0, 0, 302, 4]
+      "rect": [
+        0,
+        0,
+        302,
+        4
+      ]
+    },
+    "strip": {
+      "texture": "rect",
+      "rect": [
+        0,
+        0,
+        1280,
+        8
+      ]
+    },
+    "stripThin": {
+      "texture": "rect",
+      "rect": [
+        0,
+        0,
+        1280,
+        4
+      ]
     }
   },
   "texts": {
     "title": {
-      "rect": [640, 26, 600, 40],
+      "rect": [
+        640,
+        26,
+        600,
+        40
+      ],
       "font": "rounded",
       "size": 28,
       "align": "right",
-      "color": "#edf5f4",
+      "color": "#241c16",
       "fit": "shrink",
       "bind": "song.title"
     },
     "subtitle": {
-      "rect": [640, 68, 600, 24],
+      "rect": [
+        640,
+        68,
+        600,
+        24
+      ],
       "font": "rounded",
       "size": 16,
       "align": "right",
-      "color": "#aec2cf",
+      "color": "#6e5e50",
       "fit": "shrink",
       "bind": "song.subtitle"
     }
@@ -40,6 +79,50 @@
     "main": {
       "frames": 1,
       "layers": [
+        {
+          "anchor": "stretch",
+          "character": "strip",
+          "tint": "red",
+          "keys": [
+            {
+              "frame": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "anchor": "stretch",
+          "character": "stripThin",
+          "tint": "gold",
+          "keys": [
+            {
+              "frame": 0,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "anchor": "stretch",
+          "character": "stripThin",
+          "tint": "genre.jpop",
+          "keys": [
+            {
+              "frame": 0,
+              "y": 708
+            }
+          ]
+        },
+        {
+          "anchor": "stretch",
+          "character": "strip",
+          "tint": "blue",
+          "keys": [
+            {
+              "frame": 0,
+              "y": 712
+            }
+          ]
+        },
         {
           "character": "title",
           "name": "title",

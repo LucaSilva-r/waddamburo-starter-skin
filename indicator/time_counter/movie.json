@@ -11,49 +11,94 @@
   "shapes": {
     "disc_white": {
       "texture": "disc_white",
-      "rect": [-72, -72, 144, 144]
+      "rect": [
+        -72,
+        -72,
+        144,
+        144
+      ]
     },
     "disc_red": {
       "texture": "disc_red",
-      "rect": [-72, -72, 144, 144]
+      "rect": [
+        -72,
+        -72,
+        144,
+        144
+      ]
     },
     "shade": {
       "texture": "shade",
-      "rect": [-72, -72, 144, 144]
+      "rect": [
+        -72,
+        -72,
+        144,
+        144
+      ]
     },
     "tab": {
       "texture": "tab",
-      "rect": [0, 0, 304, 54],
-      "slice": [9, 9, 9, 9]
+      "rect": [
+        0,
+        0,
+        304,
+        54
+      ],
+      "slice": [
+        9,
+        9,
+        9,
+        9
+      ]
     }
   },
   "texts": {
     "digits_dark": {
-      "rect": [-80, -56, 160, 112],
+      "rect": [
+        -80,
+        -56,
+        160,
+        112
+      ],
       "size": 100,
       "align": "center",
-      "color": "#121e32",
+      "color": "#241c16",
       "font": "rounded"
     },
     "digits_light": {
-      "rect": [-80, -56, 160, 112],
+      "rect": [
+        -80,
+        -56,
+        160,
+        112
+      ],
       "size": 100,
       "align": "center",
-      "color": "#edf5f4",
+      "color": "#fffbf2",
       "font": "rounded"
     },
     "tab_normal": {
-      "rect": [0, 0, 136, 46],
+      "rect": [
+        0,
+        0,
+        136,
+        46
+      ],
       "size": 42,
       "align": "center",
-      "color": "#edf5f4",
+      "color": "#241c16",
       "font": "rounded"
     },
     "tab_final": {
-      "rect": [0, 0, 136, 46],
+      "rect": [
+        0,
+        0,
+        136,
+        46
+      ],
       "size": 42,
       "align": "center",
-      "color": "#ffae9c",
+      "color": "#e23b2c",
       "font": "rounded"
     }
   },

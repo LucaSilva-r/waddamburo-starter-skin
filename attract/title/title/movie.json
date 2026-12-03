@@ -3,38 +3,60 @@
   "frameRate": 60,
   "root": "main",
   "textures": {
-    "bg": "textures/bg.svg"
+    "bg": "textures/bg.svg",
+    "emblem": "textures/emblem.svg"
   },
   "shapes": {
     "bg": {
       "texture": "bg",
-      "rect": [0, 0, 1280, 720]
+      "rect": [
+        0,
+        0,
+        1280,
+        720
+      ]
+    },
+    "emblem": {
+      "texture": "emblem",
+      "rect": [
+        -100,
+        -100,
+        200,
+        200
+      ]
     }
   },
   "texts": {
     "line0": {
-      "rect": [-600, -84.0, 1200, 168.0],
-      "size": 120,
+      "rect": [
+        -580,
+        -64,
+        1160,
+        128
+      ],
+      "size": 84,
       "align": "center",
-      "color": "#edf5f4",
-      "font": "rounded"
+      "color": "#241c16",
+      "font": "rounded",
+      "fit": "shrink"
     },
     "line1": {
-      "rect": [-600, -30.799999999999997, 1200, 61.599999999999994],
-      "size": 44,
+      "rect": [
+        -580,
+        -32,
+        1160,
+        64
+      ],
+      "size": 34,
       "align": "center",
-      "color": "#7de2c0",
-      "font": "rounded"
+      "color": "#e23b2c",
+      "font": "rounded",
+      "fit": "shrink"
     }
   },
   "sprites": {
     "main": {
       "frames": 3,
-      "labels": {
-        "init": 0,
-        "check": 1,
-        "proc": 2
-      },
       "scripts": {
         "0": "scripts/main.as"
       },
@@ -49,28 +71,47 @@
           ]
         },
         {
-          "character": "line0",
-          "name": "line0",
+          "character": "emblem",
           "keys": [
             {
               "frame": 0,
               "x": 640,
-              "y": 280
+              "y": 210,
+              "scaleX": 0.65,
+              "scaleY": 0.65
+            }
+          ]
+        },
+        {
+          "character": "line0",
+          "name": "line0",
+          "text": "WADDAMBURO",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 640,
+              "y": 370
             }
           ]
         },
         {
           "character": "line1",
           "name": "line1",
+          "text": "Hit DON to play",
           "keys": [
             {
               "frame": 0,
               "x": 640,
-              "y": 470
+              "y": 462
             }
           ]
         }
-      ]
+      ],
+      "labels": {
+        "init": 0,
+        "check": 1,
+        "proc": 2
+      }
     }
   }
 }

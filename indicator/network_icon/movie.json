@@ -1,39 +1,135 @@
 {
   "format": 2,
+  "frameRate": 60,
   "root": "main",
+  "textures": {
+    "pill": "textures/pill.svg",
+    "circle": "textures/circle.svg"
+  },
+  "shapes": {
+    "pill": {
+      "texture": "pill",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        14,
+        14,
+        14,
+        14
+      ]
+    },
+    "dot": {
+      "texture": "circle",
+      "rect": [
+        -5,
+        -5,
+        10,
+        10
+      ]
+    }
+  },
   "texts": {
     "status": {
       "rect": [
         0,
         0,
-        265,
-        32
+        88,
+        20
       ],
-      "size": 18, "font": "rounded",
-      "color": "#7de2c0",
-      "fit": "shrink",
-      "text": ""
+      "size": 13,
+      "align": "left",
+      "color": "#6e5e50",
+      "font": "rounded",
+      "fit": "shrink"
+    },
+    "clock": {
+      "rect": [
+        0,
+        0,
+        52,
+        20
+      ],
+      "size": 13,
+      "align": "right",
+      "color": "#241c16",
+      "font": "rounded"
     }
   },
   "sprites": {
-    "main": {
+    "chip": {
       "frames": 1,
       "layers": [
+        {
+          "character": "pill",
+          "name": "bg",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0,
+              "scaleX": 5.25,
+              "scaleY": 0.875
+            }
+          ]
+        },
+        {
+          "character": "dot",
+          "name": "dot",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 16,
+              "y": 14
+            }
+          ]
+        },
         {
           "character": "status",
           "name": "status",
           "keys": [
             {
               "frame": 0,
-              "x": 44,
-              "y": 32
+              "x": 28,
+              "y": 6
+            }
+          ]
+        },
+        {
+          "character": "clock",
+          "name": "clock",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 106,
+              "y": 6
             }
           ]
         }
-      ],
+      ]
+    },
+    "main": {
+      "frames": 1,
       "scripts": {
         "0": "scripts/main.as"
-      }
+      },
+      "layers": [
+        {
+          "character": "chip",
+          "name": "chip",
+          "anchor": "right",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 1098,
+              "y": 14
+            }
+          ]
+        }
+      ]
     }
   }
 }

@@ -1,30 +1,242 @@
 {
   "format": 2,
+  "frameRate": 60,
   "root": "main",
+  "textures": {
+    "left": "textures/left.svg",
+    "right": "textures/right.svg",
+    "card": "textures/card.svg"
+  },
+  "shapes": {
+    "left": {
+      "texture": "left",
+      "rect": [
+        0,
+        0,
+        640,
+        720
+      ]
+    },
+    "right": {
+      "texture": "right",
+      "rect": [
+        0,
+        0,
+        640,
+        720
+      ]
+    },
+    "card": {
+      "texture": "card",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        10,
+        10,
+        10,
+        10
+      ]
+    }
+  },
   "texts": {
-    "songTitle": {"rect": [0, 0, 880, 72], "size": 42, "font": "rounded", "align": "center", "color": "#ffffff", "fit": "shrink", "bind": "song.title"}
+    "songTitle": {
+      "rect": [
+        -420,
+        -34,
+        840,
+        68
+      ],
+      "size": 44,
+      "font": "rounded",
+      "align": "center",
+      "color": "#241c16",
+      "fit": "shrink",
+      "bind": "song.title"
+    },
+    "songSub": {
+      "rect": [
+        -400,
+        -18,
+        800,
+        36
+      ],
+      "size": 24,
+      "font": "rounded",
+      "align": "center",
+      "color": "#6e5e50",
+      "fit": "shrink",
+      "bind": "song.subtitle"
+    }
   },
   "sprites": {
     "main": {
       "frames": 48,
+      "labels": {
+        "wait": 0,
+        "in": 1,
+        "out": 25,
+        "in_extra": 1,
+        "out_extra": 25,
+        "in_intrusion1p": 1,
+        "in_intrusion2p": 1,
+        "out_intrusion2p": 25
+      },
+      "scripts": {
+        "0": "scripts/transition.as",
+        "24": "scripts/stop.as",
+        "47": "scripts/stop.as"
+      },
       "layers": [
-        {"character": "left", "anchor": "stretch", "keys": [{"frame": 0, "x": -640}, {"frame": 1, "x": -640, "ease": "inOut"}, {"frame": 24, "x": 0}, {"frame": 25, "x": 0, "ease": "inOut"}, {"frame": 47, "x": -640}]},
-        {"character": "right", "anchor": "stretch", "keys": [{"frame": 0, "x": 1280}, {"frame": 1, "x": 1280, "ease": "inOut"}, {"frame": 24, "x": 640}, {"frame": 25, "x": 640, "ease": "inOut"}, {"frame": 47, "x": 1280}]},
-        {"character":"songTitle","name":"scene_change_song_name","from":21,"until":29,"show":{"transition.title":"true"},"keys":[{"frame":21,"x":200,"y":324,"alpha":0},{"frame":24,"alpha":1},{"frame":25,"alpha":1},{"frame":29,"alpha":0}]}
-      ],
-      "labels": {"wait": 0, "in": 1, "out": 25, "in_extra": 1, "out_extra": 25, "in_intrusion1p": 1, "in_intrusion2p": 1, "out_intrusion2p": 25},
-      "scripts": {"0": "scripts/main.as", "24": "scripts/stop.as", "47": "scripts/stop.as"}
-    }
-  },
-  "textures": {"blocks": "textures/blocks.svg", "card": "textures/card.svg"},
-  "shapes": {
-    "left": {
-      "texture": "blocks",
-      "rect": [0, 0, 640, 720]
-    },
-    "right": {
-      "texture": "card",
-      "rect": [0, 0, 640, 720]
+        {
+          "character": "left",
+          "anchor": "stretch",
+          "keys": [
+            {
+              "frame": 0,
+              "x": -640
+            },
+            {
+              "frame": 1,
+              "x": -640,
+              "ease": "inOut"
+            },
+            {
+              "frame": 22,
+              "x": 0
+            },
+            {
+              "frame": 25,
+              "x": 0,
+              "ease": "inOut"
+            },
+            {
+              "frame": 47,
+              "x": -640
+            }
+          ]
+        },
+        {
+          "character": "right",
+          "anchor": "stretch",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 1280
+            },
+            {
+              "frame": 1,
+              "x": 1280,
+              "ease": "inOut"
+            },
+            {
+              "frame": 22,
+              "x": 640
+            },
+            {
+              "frame": 25,
+              "x": 640,
+              "ease": "inOut"
+            },
+            {
+              "frame": 47,
+              "x": 1280
+            }
+          ]
+        },
+        {
+          "character": "card",
+          "tint": "surface",
+          "from": 18,
+          "until": 31,
+          "show": {
+            "transition.title": "true"
+          },
+          "keys": [
+            {
+              "frame": 18,
+              "x": 190,
+              "y": 286,
+              "scaleX": 28.125,
+              "scaleY": 4.625,
+              "alpha": 0
+            },
+            {
+              "frame": 22,
+              "alpha": 1
+            },
+            {
+              "frame": 25,
+              "alpha": 1
+            },
+            {
+              "frame": 31,
+              "alpha": 0
+            }
+          ]
+        },
+        {
+          "character": "songTitle",
+          "name": "scene_change_song_name",
+          "from": 18,
+          "until": 31,
+          "show": {
+            "transition.title": "true"
+          },
+          "keys": [
+            {
+              "frame": 18,
+              "x": 640,
+              "y": 336,
+              "alpha": 0
+            },
+            {
+              "frame": 22,
+              "alpha": 1
+            },
+            {
+              "frame": 25,
+              "alpha": 1
+            },
+            {
+              "frame": 31,
+              "alpha": 0
+            }
+          ]
+        },
+        {
+          "character": "songSub",
+          "name": "scene_change_song_sub",
+          "from": 18,
+          "until": 31,
+          "show": {
+            "transition.title": "true"
+          },
+          "keys": [
+            {
+              "frame": 18,
+              "x": 640,
+              "y": 392,
+              "alpha": 0
+            },
+            {
+              "frame": 22,
+              "alpha": 1
+            },
+            {
+              "frame": 25,
+              "alpha": 1
+            },
+            {
+              "frame": 31,
+              "alpha": 0
+            }
+          ]
+        }
+      ]
     }
   }
 }

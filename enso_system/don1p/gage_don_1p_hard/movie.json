@@ -1,81 +1,128 @@
 {
   "format": 2,
+  "frameRate": 60,
   "root": "main",
   "textures": {
-    "track": "textures/track.svg",
-    "fill": "textures/fill.svg",
-    "line": "textures/line.svg"
+    "rect": "textures/rect.svg",
+    "circle": "textures/circle.svg"
   },
   "shapes": {
-    "track": {
-      "texture": "track",
+    "rect": {
+      "texture": "rect",
       "rect": [
         0,
         0,
-        780,
+        16,
         16
       ]
     },
-    "fill": {
-      "texture": "fill",
+    "circle": {
+      "texture": "circle",
       "rect": [
-        0,
-        0,
-        776,
-        12
+        -18,
+        -18,
+        36,
+        36
       ]
-    },
-    "line": {
-      "texture": "line",
+    }
+  },
+  "texts": {
+    "soul": {
       "rect": [
-        -2,
-        -4,
-        4,
+        -14,
+        -12,
+        28,
         24
-      ]
+      ],
+      "size": 18,
+      "align": "center",
+      "color": "#fffbf2",
+      "font": "rounded"
     }
   },
   "sprites": {
     "main": {
       "frames": 1,
+      "scripts": {
+        "0": "scripts/main.as"
+      },
       "layers": [
         {
+          "character": "rect",
           "name": "track",
-          "character": "track",
           "keys": [
             {
               "frame": 0,
               "x": 250,
-              "y": -131
+              "y": -131,
+              "scaleX": 48.75,
+              "scaleY": 1.75
             }
           ]
         },
         {
-          "name": "fill",
-          "character": "fill",
+          "character": "rect",
+          "name": "bar",
           "keys": [
             {
               "frame": 0,
               "x": 252,
-              "y": -129
+              "y": -129,
+              "scaleX": 0.01,
+              "scaleY": 1.5
             }
           ]
         },
         {
-          "name": "line",
-          "character": "line",
+          "character": "rect",
+          "name": "over",
           "keys": [
             {
               "frame": 0,
-              "x": 252,
-              "y": -131
+              "x": 872,
+              "y": -129,
+              "scaleX": 0.01,
+              "scaleY": 1.5
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "tick",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 872,
+              "y": -133,
+              "scaleX": 0.25,
+              "scaleY": 2.0
+            }
+          ]
+        },
+        {
+          "character": "circle",
+          "name": "soulBg",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 1058,
+              "y": -117
+            }
+          ]
+        },
+        {
+          "character": "soul",
+          "name": "soul",
+          "text": "魂",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 1058,
+              "y": -117
             }
           ]
         }
-      ],
-      "scripts": {
-        "0": "scripts/main.as"
-      }
+      ]
     }
   }
 }

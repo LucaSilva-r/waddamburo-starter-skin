@@ -7,21 +7,21 @@
       "rect": [-60, -22, 120, 44],
       "size": 36,
       "align": "center",
-      "color": "#f3bd65",
+      "color": "#e59c14",
       "font": "rounded"
     },
     "white": {
       "rect": [-60, -22, 120, 44],
       "size": 36,
       "align": "center",
-      "color": "#edf5f4",
+      "color": "#fffbf2",
       "font": "rounded"
     },
     "blue": {
       "rect": [-60, -22, 120, 44],
       "size": 36,
       "align": "center",
-      "color": "#aec2cf",
+      "color": "#d8c7ad",
       "font": "rounded"
     }
   },

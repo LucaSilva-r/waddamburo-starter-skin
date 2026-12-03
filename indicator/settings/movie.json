@@ -1,0 +1,605 @@
+{
+  "format": 2,
+  "frameRate": 60,
+  "root": "main",
+  "textures": {
+    "card": "textures/card.svg",
+    "rect": "textures/rect.svg"
+  },
+  "shapes": {
+    "rect": {
+      "texture": "rect",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    "card": {
+      "texture": "card",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        10,
+        10,
+        10,
+        10
+      ]
+    }
+  },
+  "texts": {
+    "kicker": {
+      "rect": [
+        0,
+        0,
+        260,
+        24
+      ],
+      "size": 15,
+      "align": "left",
+      "color": "#e23b2c",
+      "font": "rounded"
+    },
+    "secLbl": {
+      "rect": [
+        0,
+        0,
+        220,
+        28
+      ],
+      "size": 19,
+      "align": "left",
+      "color": "#241c16",
+      "font": "rounded",
+      "fit": "shrink"
+    },
+    "pageTitle": {
+      "rect": [
+        0,
+        0,
+        560,
+        36
+      ],
+      "size": 28,
+      "align": "left",
+      "color": "#241c16",
+      "font": "rounded",
+      "fit": "shrink"
+    },
+    "pos": {
+      "rect": [
+        0,
+        0,
+        120,
+        24
+      ],
+      "size": 15,
+      "align": "right",
+      "color": "#6e5e50",
+      "font": "rounded"
+    },
+    "headLbl": {
+      "rect": [
+        0,
+        0,
+        700,
+        26
+      ],
+      "size": 15,
+      "align": "left",
+      "color": "#e23b2c",
+      "font": "rounded"
+    },
+    "rowLbl": {
+      "rect": [
+        0,
+        0,
+        440,
+        28
+      ],
+      "size": 19,
+      "align": "left",
+      "color": "#241c16",
+      "font": "rounded",
+      "fit": "shrink"
+    },
+    "rowVal": {
+      "rect": [
+        0,
+        0,
+        260,
+        28
+      ],
+      "size": 19,
+      "align": "right",
+      "color": "#241c16",
+      "font": "rounded",
+      "fit": "shrink"
+    },
+    "hint": {
+      "rect": [
+        0,
+        0,
+        720,
+        24
+      ],
+      "size": 14,
+      "align": "left",
+      "color": "#6e5e50",
+      "font": "rounded",
+      "fit": "shrink"
+    },
+    "foot": {
+      "rect": [
+        0,
+        0,
+        520,
+        22
+      ],
+      "size": 13,
+      "align": "left",
+      "color": "#6e5e50",
+      "font": "rounded"
+    },
+    "legend": {
+      "rect": [
+        0,
+        0,
+        560,
+        22
+      ],
+      "size": 14,
+      "align": "right",
+      "color": "#241c16",
+      "font": "rounded"
+    },
+    "askHeadTxt": {
+      "rect": [
+        -260,
+        -14,
+        520,
+        28
+      ],
+      "size": 18,
+      "align": "center",
+      "color": "#e23b2c",
+      "font": "rounded"
+    },
+    "askTextTxt": {
+      "rect": [
+        -260,
+        -24,
+        520,
+        48
+      ],
+      "size": 20,
+      "align": "center",
+      "color": "#241c16",
+      "font": "rounded"
+    },
+    "choiceLbl": {
+      "rect": [
+        -160,
+        -16,
+        320,
+        32
+      ],
+      "size": 24,
+      "align": "center",
+      "color": "#241c16",
+      "font": "rounded"
+    },
+    "askNoteTxt": {
+      "rect": [
+        -260,
+        -12,
+        520,
+        24
+      ],
+      "size": 14,
+      "align": "center",
+      "color": "#6e5e50",
+      "font": "rounded"
+    }
+  },
+  "sprites": {
+    "emptyHolder": {
+      "frames": 1,
+      "layers": []
+    },
+    "section": {
+      "frames": 1,
+      "export": "section",
+      "layers": [
+        {
+          "character": "rect",
+          "name": "tick",
+          "keys": [
+            {
+              "frame": 0,
+              "x": -12,
+              "y": 4,
+              "scaleX": 0.25,
+              "scaleY": 1.4
+            }
+          ]
+        },
+        {
+          "character": "secLbl",
+          "name": "label",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 4,
+              "y": 2
+            }
+          ]
+        }
+      ]
+    },
+    "pageHead": {
+      "frames": 1,
+      "export": "pageHead",
+      "layers": [
+        {
+          "character": "pageTitle",
+          "name": "label",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "character": "pos",
+          "name": "pos",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 600,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "line",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 44,
+              "scaleX": 45.0,
+              "scaleY": 0.125
+            }
+          ]
+        }
+      ]
+    },
+    "head": {
+      "frames": 1,
+      "export": "head",
+      "layers": [
+        {
+          "character": "headLbl",
+          "name": "label",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 18
+            }
+          ]
+        }
+      ]
+    },
+    "row": {
+      "frames": 1,
+      "export": "row",
+      "layers": [
+        {
+          "character": "rect",
+          "name": "tick",
+          "keys": [
+            {
+              "frame": 0,
+              "x": -12,
+              "y": 10,
+              "scaleX": 0.25,
+              "scaleY": 1.6
+            }
+          ]
+        },
+        {
+          "character": "rowLbl",
+          "name": "label",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 4,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "character": "rowVal",
+          "name": "value",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 460,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "line",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 46,
+              "scaleX": 45.0,
+              "scaleY": 0.0625
+            }
+          ]
+        }
+      ]
+    },
+    "hintLine": {
+      "frames": 1,
+      "export": "hintLine",
+      "layers": [
+        {
+          "character": "hint",
+          "name": "label",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ]
+    },
+    "askHead": {
+      "frames": 1,
+      "export": "askHead",
+      "layers": [
+        {
+          "character": "askHeadTxt",
+          "name": "label",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        }
+      ]
+    },
+    "askText": {
+      "frames": 1,
+      "export": "askText",
+      "layers": [
+        {
+          "character": "askTextTxt",
+          "name": "label",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        }
+      ]
+    },
+    "rule": {
+      "frames": 1,
+      "export": "rule",
+      "layers": [
+        {
+          "character": "rect",
+          "name": "bar",
+          "keys": [
+            {
+              "frame": 0,
+              "x": -60,
+              "y": 0,
+              "scaleX": 7.5,
+              "scaleY": 0.25
+            }
+          ]
+        }
+      ]
+    },
+    "choice": {
+      "frames": 1,
+      "export": "choice",
+      "layers": [
+        {
+          "character": "choiceLbl",
+          "name": "label",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "mark",
+          "keys": [
+            {
+              "frame": 0,
+              "x": -48,
+              "y": 18,
+              "scaleX": 6.0,
+              "scaleY": 0.1875
+            }
+          ]
+        }
+      ]
+    },
+    "askNote": {
+      "frames": 1,
+      "export": "askNote",
+      "layers": [
+        {
+          "character": "askNoteTxt",
+          "name": "label",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        }
+      ]
+    },
+    "main": {
+      "frames": 1,
+      "scripts": {
+        "0": "scripts/main.as"
+      },
+      "layers": [
+        {
+          "anchor": "stretch",
+          "character": "rect",
+          "name": "veil",
+          "keys": [
+            {
+              "frame": 0,
+              "scaleX": 80,
+              "scaleY": 45
+            }
+          ]
+        },
+        {
+          "character": "card",
+          "name": "panel",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 100,
+              "y": 38,
+              "scaleX": 33.75,
+              "scaleY": 20.125
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "topBar",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 100,
+              "y": 38,
+              "scaleX": 67.5,
+              "scaleY": 0.45
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "divider",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 382,
+              "y": 70,
+              "scaleX": 0.125,
+              "scaleY": 35.5
+            }
+          ]
+        },
+        {
+          "character": "kicker",
+          "name": "kicker",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 134,
+              "y": 78
+            }
+          ]
+        },
+        {
+          "character": "emptyHolder",
+          "name": "groups",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 134,
+              "y": 124
+            }
+          ]
+        },
+        {
+          "character": "emptyHolder",
+          "name": "page",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "character": "card",
+          "name": "askCard",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 330,
+              "y": 170,
+              "scaleX": 19.375,
+              "scaleY": 11.875
+            }
+          ]
+        },
+        {
+          "character": "emptyHolder",
+          "name": "ask",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 640,
+              "y": 360
+            }
+          ]
+        },
+        {
+          "character": "foot",
+          "name": "railFoot",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 134,
+              "y": 646
+            }
+          ]
+        },
+        {
+          "character": "legend",
+          "name": "legend",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 586,
+              "y": 646
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

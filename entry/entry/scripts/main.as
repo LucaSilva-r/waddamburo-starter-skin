@@ -1,54 +1,296 @@
-// The engine handles drum input during seat setup. The movie draws each drum's choices.
-var dan = false, account = -1;
+// Starter Entry (Festival Paper): beat-synced drum emblem, blurred song background + paper_glow shader,
+// account picker with avatars, 1P/2P seat cards, Play / Dan Dojo mode cards, entry.back, and music player pill.
+var self = this;
+var MODES = [
+    { name: "Play", desc: "Browse songs and play a chart", mode: "normal", color: "red" },
+    { name: "Dan Dojo", desc: "Course exams, songs back to back", mode: "dan", color: "blue" }
+];
+var FACES = [self.guest, self.acct0, self.acct1, self.acct2, self.acct3, self.acct4, self.acct5, self.acct6, self.acct7, self.acct8, self.acct9];
+
+var joined = [false, false];
+var setup = false;
+var choosing = false;
+var mode = 0;
+var done = false;
+var picking = false;
+var picked = false;
+var names = [];
+var faceCount = 1;
+var face = 0;
+var defaulted = false;
 var pulse = 0;
-function shown(value) { return value == undefined ? "" : value; }
-function beginMode() { Wd.request("session.start", dan ? "dan" : "normal"); }
-function hit(d, side, part) {
-    pulse = 18;
-    if (Wd.get("seat.open")) return;
-    if (Wd.get("account.picking")) {
-        var count = Wd.get("account.count")+1;
-        if (part == "don") {
-            if (Wd.request("account.pick", account)) Wd.request("player.join", d);
-        } else account = (account+1+(side == "left" ? -1 : 1)+count)%count-1;
-    } else if (part == "don") {
-        if (Wd.get("player.joined", d)) beginMode();
-        else Wd.request("player.join", d);
-    } else if (Wd.get("player.joined", d)) dan = !dan;
+var rippleAge = 1;
+var lastBeat = -1;
+var bgAlpha = [0, 0];
+var washPhase = 0;
+self.songBg0._visible = self.songBg1._visible = false;
+
+self.atmos._shader = "paper_glow";
+self.atmos.setShaderParam(0, 0.89, 0.23, 0.17, 0.72);
+self.atmos.setShaderParam(1, 0.5, 0.34, 0.25, 0.28);
+
+Wd.tint(self.bg, "background");
+Wd.tint(self.paperVeil, "background", 0.72);
+Wd.tint(self.topRed, "red");
+Wd.tint(self.topGold, "gold");
+Wd.tint(self.botBlue, "blue");
+Wd.tint(self.botTeal, "genre.jpop");
+Wd.tint(self.ripple, "gold");
+Wd.tint(self.modeCard0.bg, "surface");
+Wd.tint(self.modeCard1.bg, "surface");
+Wd.tint(self.modeCard0.bar, "red");
+Wd.tint(self.modeCard1.bar, "blue");
+Wd.tint(self.seat1.bg, "surface");
+Wd.tint(self.seat2.bg, "surface");
+Wd.tint(self.seat1.bar, "player.1");
+Wd.tint(self.seat2.bar, "player.2");
+Wd.tint(self.npGroup.npBg, "surface", 0.94);
+Wd.tint(self.npGroup.npDisc, "red");
+Wd.tint(self.hintBg, "surface", 0.92);
+
+self.modeCard0.title.text = MODES[0].name;
+self.modeCard0.sub.text = MODES[0].desc;
+self.modeCard1.title.text = MODES[1].name;
+self.modeCard1.sub.text = MODES[1].desc;
+
+for (var f = 0; f < FACES.length; f++) {
+    FACES[f]._visible = false;
+    Wd.tint(FACES[f].plate, "surface");
+    Wd.tint(FACES[f].ring, f == 0 ? "gold" : "blue");
 }
-Wd.on("drum.hit", function(side, part) { hit(1,side,part); }, 1);
-Wd.on("drum.hit", function(side, part) { hit(2,side,part); }, 2);
-Wd.on("entry.setup", function(open) { if (!open && Wd.get("seat.next") == "songs") beginMode(); });
-Wd.on("entry.timeLeft", function(left) { if (left == 0 && (Wd.get("player.joined",1) || Wd.get("player.joined",2))) beginMode(); });
-function seat(d) {
-    if (!Wd.get("seat.open")) return "";
-    var prefix = "P" + d + "    ";
-    if (Wd.get("seat.waiting", d) == true) return prefix + "Open seat    Don to join   ·   Ka to choose";
-    var kind = Wd.get("seat.choice", d), code = Wd.get("seat.code", d);
-    var label = shown(Wd.get("seat.label", d)), message = Wd.get("seat.message", d);
-    if (code != undefined) {
-        var seconds = Wd.get("seat.codeSeconds", d);
-        return prefix + (kind == "signIn" ? "Sign in" : "Join") + "    " + code + "    "
-            + shown(Wd.get("seat.codeUrl", d)) + (seconds == undefined ? "" : "    " + seconds + "s") + "    " + shown(message);
+FACES[0].initial.text = "G";
+
+function shown(v) { return v == undefined ? "" : v; }
+
+function initial(text) {
+    for (var c = 0; c < text.length; c++) {
+        var ch = text.charAt(c);
+        if (" []()【】「」<>{}._-~*#@!?".indexOf(ch) < 0) return ch.toUpperCase();
     }
-    if (message != undefined) return prefix + label + "    " + message;
-    if (Wd.get("seat.ready", d) == true) return prefix + label + "    Ready";
-    if (kind == "signIn") return prefix + "Add account    Don to sign in   ·   Ka to change";
-    if (kind == "code") return prefix + "Join by code    Don to get a code   ·   Ka to change";
-    return prefix + label + "    Don to confirm   ·   Ka to change";
+    return "?";
 }
+
+function faceName(i) {
+    return i == 0 ? "Guest" : (names[i - 1] == undefined ? "" : names[i - 1]);
+}
+
+function beginMode() {
+    if (done) return;
+    done = true;
+    Wd.request("sound.play", "ui.enter");
+    Wd.request("session.start", MODES[mode].mode);
+}
+
+function hit(d, side, part) {
+    if (done) return;
+    pulse = 14;
+    rippleAge = 0;
+    if (setup || Wd.get("seat.open") == true) return;
+    if (picking) {
+        if (part == "don") {
+            if (Wd.request("account.pick", face - 1)) {
+                picked = true;
+                Wd.request("sound.play", "ui.decide");
+                Wd.request("player.join", d);
+            }
+        } else {
+            face = (face + (side == "left" ? -1 : 1) + faceCount) % faceCount;
+            Wd.request("sound.play", "ui.move");
+        }
+        return;
+    }
+    if (part == "don") {
+        if (!joined[d - 1]) {
+            Wd.request("sound.play", "ui.decide");
+            Wd.request("player.join", d);
+        } else if (!choosing) {
+            choosing = true;
+            Wd.request("sound.play", "ui.decide");
+        } else {
+            beginMode();
+        }
+    } else if (choosing) {
+        mode = 1 - mode;
+        Wd.request("sound.play", "ui.move");
+    }
+}
+
+Wd.on("drum.hit", function(side, part) { hit(1, side, part); }, 1);
+Wd.on("drum.hit", function(side, part) { hit(2, side, part); }, 2);
+Wd.on("player.joined", function(v) { joined[0] = v == true; if (v == true) picked = false; }, 1);
+Wd.on("player.joined", function(v) { joined[1] = v == true; if (v == true) picked = false; }, 2);
+Wd.on("account.picking", function(v) { picking = v == true; if (!picking) picked = false; });
+Wd.on("account.count", function(n) {
+    faceCount = Math.min(FACES.length, (n == undefined ? 0 : n) + 1);
+    for (var i = 1; i < faceCount; i++) {
+        var nm = shown(Wd.get("account.name", i - 1));
+        names[i - 1] = nm;
+        FACES[i].initial.text = initial(nm);
+    }
+});
+Wd.on("account.default", function(i) {
+    if (!defaulted && i != undefined && i >= -1 && i + 1 < faceCount) {
+        face = i + 1;
+        defaulted = true;
+    }
+});
+Wd.on("entry.setup", function(open) {
+    setup = open == true;
+    if (!setup && Wd.get("seat.next") == "songs") beginMode();
+});
+Wd.on("entry.back", function() {
+    if (choosing && !done) {
+        choosing = false;
+        Wd.request("sound.play", "ui.cancel");
+    }
+});
+Wd.on("entry.timeLeft", function(left) {
+    if (left == 0 && (joined[0] || joined[1])) beginMode();
+});
+
+function updateSeat(card, d) {
+    var open = Wd.get("seat.open") == true;
+    card._visible = open;
+    if (!open) return;
+    card.tag.text = d + "P";
+    var waiting = Wd.get("seat.waiting", d) == true;
+    var kind = Wd.get("seat.choice", d);
+    var code = Wd.get("seat.code", d);
+    var label = shown(Wd.get("seat.label", d));
+    var message = shown(Wd.get("seat.message", d));
+    var hasAv = Wd.get("seat.avatar", d) == true;
+    card.avatar._visible = hasAv;
+    card.initial._visible = !hasAv;
+    card.initial.text = waiting ? "+" : initial(label == "" ? (d + "P") : label);
+    if (waiting) {
+        card.title.text = "Open seat";
+        card.sub.text = "DON to join  ·  KA to choose";
+    } else if (code != undefined) {
+        var secs = Wd.get("seat.codeSeconds", d);
+        card.title.text = (kind == "signIn" ? "Sign in: " : "Join: ") + code + (secs == undefined ? "" : " (" + secs + "s)");
+        card.sub.text = shown(Wd.get("seat.codeUrl", d)) + (message == "" ? "" : "  ·  " + message);
+    } else if (message != "") {
+        card.title.text = label;
+        card.sub.text = message;
+    } else if (Wd.get("seat.ready", d) == true) {
+        card.title.text = label;
+        card.sub.text = "Ready!";
+    } else if (kind == "signIn") {
+        card.title.text = "Add account";
+        card.sub.text = "DON to sign in  ·  KA to change";
+    } else if (kind == "code") {
+        card.title.text = "Join by code";
+        card.sub.text = "DON for code  ·  KA to change";
+    } else {
+        card.title.text = label;
+        card.sub.text = "DON to confirm  ·  KA to change";
+    }
+}
+
 this.onEnterFrame = function() {
-    // A hit swells the badge briefly. The panel also follows the selected mode.
-    pulse *= 0.84;
-    this.badge._xscale = this.badge._yscale = 100 + pulse;
-    var target = dan ? 115 : 87;
-    this.modeCard._x += (target - this.modeCard._x) * 0.2;
-    this.logo.text = "Waddamburo";
-    var joined = Wd.get("player.joined",1) || Wd.get("player.joined",2);
-    this.mode.text = Wd.get("account.picking") ? (account < 0 ? "Guest" : shown(Wd.get("account.name",account))) :
-        Wd.get("seat.open") ? "Who is playing?" : joined ? (dan ? "Play     [Dan]" : "[Play]     Dan") : "Hit DON to join";
-    this.seatOne.text = seat(1);
-    this.seatTwo.text = seat(2);
-    this.music.text = (Wd.get("music.paused") ? "Paused    " : "")+shown(Wd.get("music.title"))+"    "+shown(Wd.get("music.artist"))+"    "+shown(Wd.get("music.category"));
+    washPhase += 0.008;
+    self.atmos.setShaderParam(1, 0.5, 0.34, 0.5 + Math.cos(washPhase) * 0.28, 0.45 + Math.sin(washPhase * 0.7) * 0.22);
+
+    // Crossfade blurred song background when available
+    var hasBg = Wd.get("music.background") == true;
+    var slot = Wd.get("music.background.slot");
+    var t0 = hasBg && slot == 0 ? 1 : 0;
+    var t1 = hasBg && slot == 1 ? 1 : 0;
+    bgAlpha[0] += (t0 - bgAlpha[0]) * 0.06;
+    bgAlpha[1] += (t1 - bgAlpha[1]) * 0.06;
+    if (bgAlpha[0] < 0.005) bgAlpha[0] = 0; else if (bgAlpha[0] > 0.995) bgAlpha[0] = 1;
+    if (bgAlpha[1] < 0.005) bgAlpha[1] = 0; else if (bgAlpha[1] > 0.995) bgAlpha[1] = 1;
+    self.songBg0._visible = bgAlpha[0] > 0;
+    self.songBg1._visible = bgAlpha[1] > 0;
+    self.songBg0._alpha = bgAlpha[0] * 100;
+    self.songBg1._alpha = bgAlpha[1] * 100;
+    self.paperVeil._alpha = (bgAlpha[0] > 0 || bgAlpha[1] > 0) ? 72 : 100;
+
+    // Beat pulse
+    var beat = Wd.get("music.beat");
+    if (beat != undefined) {
+        var b = Math.floor(beat);
+        if (b != lastBeat) {
+            lastBeat = b;
+            pulse = Math.max(pulse, 6);
+            rippleAge = 0;
+        }
+    }
+    pulse *= 0.86;
+    self.emblem._xscale = self.emblem._yscale = 100 + pulse;
+    if (rippleAge < 1) {
+        rippleAge = Math.min(1, rippleAge + 0.03);
+        self.ripple._visible = true;
+        self.ripple._xscale = self.ripple._yscale = 75 + rippleAge * 95;
+        self.ripple._alpha = (1 - rippleAge) * 55;
+    } else {
+        self.ripple._visible = false;
+    }
+
+    var seatOpen = Wd.get("seat.open") == true;
+    var anyone = joined[0] || joined[1];
+    updateSeat(self.seat1, 1);
+    updateSeat(self.seat2, 2);
+
+    // Account picker strip
+    for (var i = 0; i < FACES.length; i++) {
+        var showFace = picking && !seatOpen && i < faceCount;
+        FACES[i]._visible = showFace;
+        if (!showFace) continue;
+        var off = i - face;
+        if (off > faceCount / 2) off -= faceCount;
+        if (off < -faceCount / 2) off += faceCount;
+        var active = i == face;
+        FACES[i]._x += (640 + off * 124 - FACES[i]._x) * 0.25;
+        FACES[i]._y = active ? 470 : 482;
+        var sc = active ? 112 : 84;
+        FACES[i]._xscale += (sc - FACES[i]._xscale) * 0.25;
+        FACES[i]._yscale = FACES[i]._xscale;
+        FACES[i]._alpha = Math.abs(off) > 3 ? 0 : (active ? 100 : 65);
+        FACES[i].ring._visible = active;
+    }
+
+    // Play / Dan mode cards
+    var showModes = choosing && !picking && !seatOpen;
+    self.modeCard0._visible = showModes;
+    self.modeCard1._visible = showModes;
+    if (showModes) {
+        var s0 = mode == 0 ? 104 : 94;
+        var s1 = mode == 1 ? 104 : 94;
+        self.modeCard0._xscale += (s0 - self.modeCard0._xscale) * 0.24;
+        self.modeCard0._yscale = self.modeCard0._xscale;
+        self.modeCard0._alpha = mode == 0 ? 100 : 68;
+        self.modeCard1._xscale += (s1 - self.modeCard1._xscale) * 0.24;
+        self.modeCard1._yscale = self.modeCard1._xscale;
+        self.modeCard1._alpha = mode == 1 ? 100 : 68;
+    }
+
+    // Status heading & hints
+    if (seatOpen) {
+        self.heading.text = "Who is playing?";
+        self.sub.text = "Each drum chooses its player";
+        self.hint.text = "KA · change     DON · ready";
+    } else if (picking) {
+        self.heading.text = faceName(face);
+        self.sub.text = "Who is playing?";
+        self.hint.text = "KA · choose     DON · play";
+    } else if (choosing) {
+        self.heading.text = MODES[mode].name;
+        self.sub.text = MODES[mode].desc;
+        self.hint.text = "KA · switch mode     DON · start     Esc · back";
+    } else {
+        self.heading.text = picked ? "Joining..." : (anyone ? "Hit DON to choose mode" : "Hit DON to join");
+        self.sub.text = anyone ? "1P / 2P ready" : "Each drum joins with its center hit";
+        self.hint.text = anyone ? "DON · continue" : "DON · join";
+    }
+
+    // Now playing pill (bottom-left)
+    var title = shown(Wd.get("music.title"));
+    var artist = shown(Wd.get("music.artist"));
+    var paused = Wd.get("music.paused") == true;
+    self.npGroup._visible = title != "";
+    self.npGroup.npTitle.text = (paused ? "Paused · " : "") + title;
+    self.npGroup.npSub.text = artist + (shown(Wd.get("music.category")) == "" ? "" : "  ·  " + shown(Wd.get("music.category")));
+    if (!paused) self.npGroup.npDisc._rotation = (self.npGroup.npDisc._rotation + 2) % 360;
 };
 stop();

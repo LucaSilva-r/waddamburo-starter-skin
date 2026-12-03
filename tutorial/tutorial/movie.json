@@ -3,37 +3,93 @@
   "frameRate": 60,
   "root": "main",
   "textures": {
-    "surface": "textures/surface.svg"
+    "bg": "textures/bg.svg",
+    "card": "textures/card.svg",
+    "circle": "textures/circle.svg"
   },
   "shapes": {
-    "surface": {
-      "texture": "surface",
-      "rect": [0, 0, 1280, 720]
+    "bg": {
+      "texture": "bg",
+      "rect": [
+        0,
+        0,
+        1280,
+        720
+      ]
+    },
+    "card": {
+      "texture": "card",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "dot": {
+      "texture": "circle",
+      "rect": [
+        -22,
+        -22,
+        44,
+        44
+      ]
+    }
+  },
+  "texts": {
+    "h1": {
+      "rect": [
+        -500,
+        -40,
+        1000,
+        80
+      ],
+      "size": 56,
+      "align": "center",
+      "color": "#241c16",
+      "font": "rounded"
+    },
+    "row": {
+      "rect": [
+        0,
+        -24,
+        720,
+        48
+      ],
+      "size": 34,
+      "align": "left",
+      "color": "#241c16",
+      "font": "rounded"
+    },
+    "foot": {
+      "rect": [
+        -400,
+        -22,
+        800,
+        44
+      ],
+      "size": 28,
+      "align": "center",
+      "color": "#6e5e50",
+      "font": "rounded"
     }
   },
   "sprites": {
     "main": {
-      "frames": 140,
-      "labels": {
-        "init": 0,
-        "fadeIn": 10,
-        "scene_1": 20,
-        "scene_2": 30,
-        "scene_3": 40,
-        "scene_4": 50,
-        "scene_5": 60,
-        "scene_6": 70,
-        "scene_7": 80,
-        "scene_8": 90,
-        "scene_9": 100,
-        "scene_10": 110,
-        "fadeOut": 120,
-        "end": 130
+      "frames": 1,
+      "scripts": {
+        "0": "scripts/main.as"
       },
       "layers": [
         {
-          "character": "surface",
           "anchor": "stretch",
+          "character": "bg",
           "keys": [
             {
               "frame": 0
@@ -41,76 +97,85 @@
           ]
         },
         {
-          "character": "line",
+          "character": "card",
+          "tint": "surface",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 200,
+              "y": 140,
+              "scaleX": 27.5,
+              "scaleY": 13.75
+            }
+          ]
+        },
+        {
+          "character": "h1",
           "name": "line0",
           "keys": [
             {
               "frame": 0,
               "x": 640,
-              "y": 240
+              "y": 210
             }
           ]
         },
         {
-          "character": "line",
+          "character": "dot",
+          "name": "donDot",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 295,
+              "y": 324
+            }
+          ]
+        },
+        {
+          "character": "row",
           "name": "line1",
           "keys": [
             {
               "frame": 0,
-              "x": 640,
-              "y": 320
+              "x": 340,
+              "y": 324
             }
           ]
         },
         {
-          "character": "line",
+          "character": "dot",
+          "name": "kaDot",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 295,
+              "y": 412
+            }
+          ]
+        },
+        {
+          "character": "row",
           "name": "line2",
           "keys": [
             {
               "frame": 0,
-              "x": 640,
-              "y": 400
+              "x": 340,
+              "y": 412
             }
           ]
         },
         {
-          "character": "line",
+          "character": "foot",
           "name": "line3",
           "keys": [
             {
               "frame": 0,
               "x": 640,
-              "y": 480
+              "y": 520
             }
           ]
         }
-      ],
-      "scripts": {
-        "9": "scripts/stop.as",
-        "19": "scripts/stop.as",
-        "29": "scripts/stop.as",
-        "39": "scripts/stop.as",
-        "49": "scripts/stop.as",
-        "59": "scripts/stop.as",
-        "69": "scripts/stop.as",
-        "79": "scripts/stop.as",
-        "89": "scripts/stop.as",
-        "99": "scripts/stop.as",
-        "109": "scripts/stop.as",
-        "119": "scripts/stop.as",
-        "129": "scripts/stop.as",
-        "139": "scripts/stop.as",
-        "0": "scripts/main.as"
-      }
-    }
-  },
-  "texts": {
-    "line": {
-      "rect": [-560, -28, 1120, 56],
-      "size": 40,
-      "align": "center",
-      "color": "#edf5f4",
-      "font": "rounded"
+      ]
     }
   }
 }

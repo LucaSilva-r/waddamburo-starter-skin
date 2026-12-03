@@ -9,7 +9,20 @@
       "size": 32,
       "layers": [
         {
-          "color": "#edf5f4"
+          "color": "#241c16"
+        }
+      ]
+    },
+    "outlined": {
+      "font": "rounded",
+      "size": 32,
+      "layers": [
+        {
+          "grow": 4.5,
+          "color": "#241c16"
+        },
+        {
+          "color": "#fffbf2"
         }
       ]
     }

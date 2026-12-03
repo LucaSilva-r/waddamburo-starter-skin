@@ -8,16 +8,31 @@
   "shapes": {
     "plate": {
       "texture": "plate",
-      "rect": [0, 0, 420, 40],
-      "slice": [9, 9, 9, 9]
+      "rect": [
+        0,
+        0,
+        420,
+        40
+      ],
+      "slice": [
+        9,
+        9,
+        9,
+        9
+      ]
     }
   },
   "texts": {
     "line": {
-      "rect": [0, -16, 400, 32],
+      "rect": [
+        0,
+        -16,
+        400,
+        32
+      ],
       "size": 22,
       "align": "left",
-      "color": "#edf5f4",
+      "color": "#241c16",
       "font": "rounded"
     }
   },

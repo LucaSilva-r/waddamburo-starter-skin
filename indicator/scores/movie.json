@@ -1,0 +1,650 @@
+{
+  "format": 2,
+  "frameRate": 60,
+  "root": "main",
+  "textures": {
+    "card": "textures/card.svg",
+    "rect": "textures/rect.svg",
+    "circle": "textures/circle.svg",
+    "vanish": "textures/vanish.svg",
+    "inverse": "textures/inverse.svg",
+    "random": "textures/random.svg",
+    "shinuchi": "textures/shinuchi.svg"
+  },
+  "shapes": {
+    "rect": {
+      "texture": "rect",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    "card": {
+      "texture": "card",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "dot": {
+      "texture": "circle",
+      "rect": [
+        -5,
+        -5,
+        10,
+        10
+      ]
+    },
+    "vanishShape": {
+      "texture": "vanish",
+      "rect": [
+        -8,
+        -8,
+        16,
+        16
+      ]
+    },
+    "inverseShape": {
+      "texture": "inverse",
+      "rect": [
+        -8,
+        -8,
+        16,
+        16
+      ]
+    },
+    "randomShape": {
+      "texture": "random",
+      "rect": [
+        -8,
+        -8,
+        16,
+        16
+      ]
+    },
+    "shinuchiShape": {
+      "texture": "shinuchi",
+      "rect": [
+        -8,
+        -8,
+        16,
+        16
+      ]
+    }
+  },
+  "texts": {
+    "kind": {
+      "rect": [
+        0,
+        0,
+        360,
+        26
+      ],
+      "size": 16,
+      "align": "left",
+      "color": "#241c16",
+      "font": "rounded"
+    },
+    "close": {
+      "rect": [
+        0,
+        0,
+        140,
+        26
+      ],
+      "size": 16,
+      "align": "right",
+      "color": "#6e5e50",
+      "font": "rounded"
+    },
+    "title": {
+      "rect": [
+        0,
+        0,
+        960,
+        40
+      ],
+      "size": 28,
+      "align": "left",
+      "color": "#241c16",
+      "font": "rounded",
+      "fit": "shrink"
+    },
+    "tabLbl": {
+      "rect": [
+        0,
+        0,
+        148,
+        24
+      ],
+      "size": 16,
+      "align": "left",
+      "color": "#241c16",
+      "font": "rounded",
+      "fit": "shrink"
+    },
+    "msg": {
+      "rect": [
+        0,
+        0,
+        960,
+        36
+      ],
+      "size": 20,
+      "align": "center",
+      "color": "#6e5e50",
+      "font": "rounded"
+    },
+    "rank": {
+      "rect": [
+        0,
+        0,
+        56,
+        26
+      ],
+      "size": 17,
+      "align": "left",
+      "color": "#6e5e50",
+      "font": "rounded"
+    },
+    "who": {
+      "rect": [
+        0,
+        0,
+        240,
+        26
+      ],
+      "size": 18,
+      "align": "left",
+      "color": "#241c16",
+      "font": "rounded",
+      "fit": "shrink"
+    },
+    "crown": {
+      "rect": [
+        0,
+        0,
+        140,
+        26
+      ],
+      "size": 17,
+      "align": "left",
+      "color": "#e59c14",
+      "font": "rounded"
+    },
+    "score": {
+      "rect": [
+        0,
+        0,
+        150,
+        26
+      ],
+      "size": 20,
+      "align": "right",
+      "color": "#241c16",
+      "font": "rounded"
+    },
+    "judges": {
+      "rect": [
+        0,
+        0,
+        170,
+        24
+      ],
+      "size": 14,
+      "align": "right",
+      "color": "#6e5e50",
+      "font": "rounded"
+    },
+    "speedArt": {
+      "rect": [
+        0,
+        0,
+        40,
+        20
+      ],
+      "size": 13,
+      "align": "right",
+      "color": "#e59c14",
+      "font": "rounded"
+    },
+    "foot": {
+      "rect": [
+        0,
+        0,
+        960,
+        22
+      ],
+      "size": 14,
+      "align": "left",
+      "color": "#6e5e50",
+      "font": "rounded"
+    },
+    "legend": {
+      "rect": [
+        0,
+        0,
+        960,
+        22
+      ],
+      "size": 14,
+      "align": "right",
+      "color": "#241c16",
+      "font": "rounded"
+    }
+  },
+  "sprites": {
+    "emptyHolder": {
+      "frames": 1,
+      "layers": []
+    },
+    "speed": {
+      "frames": 1,
+      "export": "speed",
+      "layers": [
+        {
+          "character": "speedArt",
+          "name": "art",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": -9
+            }
+          ]
+        }
+      ]
+    },
+    "vanish": {
+      "frames": 1,
+      "export": "vanish",
+      "layers": [
+        {
+          "character": "vanishShape",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        }
+      ]
+    },
+    "inverse": {
+      "frames": 1,
+      "export": "inverse",
+      "layers": [
+        {
+          "character": "inverseShape",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        }
+      ]
+    },
+    "random": {
+      "frames": 1,
+      "export": "random",
+      "layers": [
+        {
+          "character": "randomShape",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        }
+      ]
+    },
+    "shinuchi": {
+      "frames": 1,
+      "export": "shinuchi",
+      "layers": [
+        {
+          "character": "shinuchiShape",
+          "keys": [
+            {
+              "frame": 0
+            }
+          ]
+        }
+      ]
+    },
+    "tab": {
+      "frames": 1,
+      "export": "tab",
+      "layers": [
+        {
+          "character": "dot",
+          "name": "dot",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 8,
+              "y": 13
+            }
+          ]
+        },
+        {
+          "character": "tabLbl",
+          "name": "label",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 20,
+              "y": 2
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "mark",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 28,
+              "scaleX": 9.5,
+              "scaleY": 0.1875
+            }
+          ]
+        }
+      ]
+    },
+    "play": {
+      "frames": 1,
+      "export": "play",
+      "layers": [
+        {
+          "character": "rect",
+          "name": "tick",
+          "keys": [
+            {
+              "frame": 0,
+              "x": -12,
+              "y": 8,
+              "scaleX": 0.25,
+              "scaleY": 1.8
+            }
+          ]
+        },
+        {
+          "character": "rank",
+          "name": "rank",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 4,
+              "y": 11
+            }
+          ]
+        },
+        {
+          "character": "who",
+          "name": "who",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 64,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "character": "crown",
+          "name": "crown",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 318,
+              "y": 11
+            }
+          ]
+        },
+        {
+          "character": "emptyHolder",
+          "name": "mods",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 22
+            }
+          ]
+        },
+        {
+          "character": "score",
+          "name": "score",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 672,
+              "y": 9
+            }
+          ]
+        },
+        {
+          "character": "judges",
+          "name": "judges",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 828,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "line",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 44,
+              "scaleX": 62.5,
+              "scaleY": 0.0625
+            }
+          ]
+        }
+      ]
+    },
+    "main": {
+      "frames": 1,
+      "scripts": {
+        "0": "scripts/main.as"
+      },
+      "layers": [
+        {
+          "anchor": "stretch",
+          "character": "rect",
+          "name": "veil",
+          "keys": [
+            {
+              "frame": 0,
+              "scaleX": 80,
+              "scaleY": 45
+            }
+          ]
+        },
+        {
+          "character": "card",
+          "name": "card",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 110,
+              "y": 38,
+              "scaleX": 33.125,
+              "scaleY": 20.125
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "topBar",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 110,
+              "y": 38,
+              "scaleX": 66.25,
+              "scaleY": 0.45
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "kindTick",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 134,
+              "y": 62,
+              "scaleX": 0.25,
+              "scaleY": 1.4
+            }
+          ]
+        },
+        {
+          "character": "kind",
+          "name": "kind",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 146,
+              "y": 62
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "closeTick",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 1134,
+              "y": 62,
+              "scaleX": 0.25,
+              "scaleY": 1.4
+            }
+          ]
+        },
+        {
+          "character": "close",
+          "name": "close",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 986,
+              "y": 62
+            }
+          ]
+        },
+        {
+          "character": "title",
+          "name": "title",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 146,
+              "y": 96
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "tabTick",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 134,
+              "y": 146,
+              "scaleX": 0.25,
+              "scaleY": 1.6
+            }
+          ]
+        },
+        {
+          "character": "emptyHolder",
+          "name": "tabs",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 146,
+              "y": 144
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "rule",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 146,
+              "y": 180,
+              "scaleX": 62.5,
+              "scaleY": 0.125
+            }
+          ]
+        },
+        {
+          "character": "msg",
+          "name": "message",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 146,
+              "y": 360
+            }
+          ]
+        },
+        {
+          "character": "emptyHolder",
+          "name": "list",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 146,
+              "y": 192
+            }
+          ]
+        },
+        {
+          "character": "foot",
+          "name": "keys",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 146,
+              "y": 636
+            }
+          ]
+        },
+        {
+          "character": "legend",
+          "name": "legend",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 180,
+              "y": 636
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -3,38 +3,62 @@
   "frameRate": 60,
   "root": "main",
   "textures": {
-    "bg": "textures/bg.svg"
+    "bg": "textures/bg.svg",
+    "emblem": "textures/emblem.svg"
   },
   "shapes": {
     "bg": {
       "texture": "bg",
-      "rect": [0, 0, 1280, 720]
+      "rect": [
+        0,
+        0,
+        1280,
+        720
+      ]
+    },
+    "emblem": {
+      "texture": "emblem",
+      "rect": [
+        -100,
+        -100,
+        200,
+        200
+      ]
     }
   },
   "texts": {
     "line0": {
-      "rect": [-600, -30.799999999999997, 1200, 61.599999999999994],
-      "size": 44,
+      "rect": [
+        -580,
+        -64,
+        1160,
+        128
+      ],
+      "size": 84,
       "align": "center",
-      "color": "#edf5f4",
-      "font": "rounded"
+      "color": "#241c16",
+      "font": "rounded",
+      "fit": "shrink"
     },
     "line1": {
-      "rect": [-600, -22.4, 1200, 44.8],
-      "size": 32,
+      "rect": [
+        -580,
+        -32,
+        1160,
+        64
+      ],
+      "size": 34,
       "align": "center",
-      "color": "#aec2cf",
-      "font": "rounded"
+      "color": "#e23b2c",
+      "font": "rounded",
+      "fit": "shrink"
     }
   },
   "sprites": {
     "main": {
-      "frames": 1,
-      "labels": {
-        "end": 0
-      },
+      "frames": 120,
       "scripts": {
-        "0": "scripts/main.as"
+        "119": "scripts/end.as"
       },
       "layers": [
         {
@@ -47,24 +71,38 @@
           ]
         },
         {
-          "character": "line0",
-          "name": "line0",
+          "character": "emblem",
           "keys": [
             {
               "frame": 0,
               "x": 640,
-              "y": 320
+              "y": 210,
+              "scaleX": 0.65,
+              "scaleY": 0.65
+            }
+          ]
+        },
+        {
+          "character": "line0",
+          "name": "line0",
+          "text": "Enjoy the rhythm!",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 640,
+              "y": 370
             }
           ]
         },
         {
           "character": "line1",
           "name": "line1",
+          "text": "Watch your volume and have fun",
           "keys": [
             {
               "frame": 0,
               "x": 640,
-              "y": 400
+              "y": 462
             }
           ]
         }

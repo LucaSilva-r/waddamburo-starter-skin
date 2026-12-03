@@ -1,43 +1,48 @@
+// Starter skin palette (Festival Paper): warm cream surfaces, sumi ink text, and vivid festival accents.
+// Scripts read these via Wd.color("course.oni") and Wd.tint(clip, "genre.anime"); movie layers use "tint": "surface".
 {
   "format": 1,
   "colors": {
-    "background": "#121e32",
-    "surface": "#253852",
-    "surfaceHigh": "#30485e",
-    "line": "#55718c",
-    "text": "#edf5f4",
-    "muted": "#aec2cf",
-    "red": "#ff886b",
-    "blue": "#70d4ee",
-    "gold": "#f3bd65",
-    "roll": "#eeb457",
+    "background": "#f6efe2",
+    "surface": "#fffbf2",
+    "surfaceHigh": "#efe4d0",
+    "line": "#d8c7ad",
+    "text": "#241c16",
+    "muted": "#6e5e50",
+    "red": "#e23b2c",
+    "blue": "#1c8fc7",
+    "gold": "#e59c14",
+    "roll": "#f0a91c",
     "don": "red",
-    "ka": "blue"
+    "ka": "blue",
+    "lane": "#2a221d",
+    "laneLight": "#3b3029",
+    "paper": "#fffdf8"
   },
   "sets": {
     "course": {
-      "easy": "#ff9856",
-      "normal": "#a5d361",
-      "hard": "#75cde7",
-      "oni": "#ff83b8",
-      "ura": "#bf98fa"
+      "easy": "#f07d22",
+      "normal": "#4da83b",
+      "hard": "#1e88c7",
+      "oni": "#d92b6b",
+      "ura": "#7d44d6"
     },
     "genre": {
-      "jpop": "#42c9ce",
-      "anime": "#ff9856",
-      "vocaloid": "#b2bbef",
-      "doyo": "#ff83b8",
-      "variety": "#a5d361",
-      "classic": "#e8bd60",
-      "game": "#bf98fa",
-      "namco": "#ff7668",
+      "jpop": "#16a6a0",
+      "anime": "#f06f24",
+      "vocaloid": "#5d6bd4",
+      "doyo": "#e34b87",
+      "variety": "#52ad36",
+      "classic": "#c48a2c",
+      "game": "#804ad6",
+      "namco": "#e23b2c",
       "none": "muted"
     },
     "crown": {
-      "none": "text",
-      "clear": "#aec2cf",
-      "fullCombo": "#f3bd65",
-      "dondaful": "#7de2c0"
+      "none": "muted",
+      "clear": "#7a8896",
+      "fullCombo": "#e59c14",
+      "dondaful": "#15a8b8"
     },
     "player": {
       "1": "red",

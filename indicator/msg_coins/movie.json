@@ -1,39 +1,74 @@
 {
   "format": 2,
+  "frameRate": 60,
   "root": "main",
-  "texts": {
-    "credits": {
+  "textures": {
+    "pill": "textures/pill.svg"
+  },
+  "shapes": {
+    "pill": {
+      "texture": "pill",
       "rect": [
         0,
         0,
-        260,
+        32,
         32
       ],
-      "size": 18, "font": "rounded",
-      "color": "#7de2c0",
-      "fit": "shrink",
-      "text": ""
+      "slice": [
+        14,
+        14,
+        14,
+        14
+      ]
+    }
+  },
+  "texts": {
+    "line": {
+      "rect": [
+        -180,
+        -11,
+        360,
+        22
+      ],
+      "size": 14,
+      "align": "center",
+      "color": "#6e5e50",
+      "font": "rounded",
+      "fit": "shrink"
     }
   },
   "sprites": {
     "main": {
       "frames": 1,
+      "scripts": {
+        "0": "scripts/main.as"
+      },
       "layers": [
         {
-          "character": "credits",
-          "name": "credits",
+          "character": "pill",
+          "name": "bg",
           "keys": [
             {
               "frame": 0,
-              "x": 46,
-              "y": 660
+              "x": 470,
+              "y": 656,
+              "scaleX": 10.625,
+              "scaleY": 0.75
+            }
+          ]
+        },
+        {
+          "character": "line",
+          "name": "line",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 640,
+              "y": 668
             }
           ]
         }
-      ],
-      "scripts": {
-        "0": "scripts/main.as"
-      }
+      ]
     }
   }
 }

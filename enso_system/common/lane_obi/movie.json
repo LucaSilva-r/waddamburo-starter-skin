@@ -1,41 +1,300 @@
 {
   "format": 2,
+  "frameRate": 60,
   "root": "main",
-  "sprites": {
-    "main": {
-      "frames": 1,
-      "layers": [
-        {"character": "panel", "name": "panel", "keys": [{"frame": 0, "x": 0, "y": 17, "scaleX": 9.96875, "scaleY": 4.3125}]},
-        {"character": "score", "name": "score", "keys": [{"frame": 0, "x": 24, "y": 31}]},
-        {"character": "combo", "name": "combo", "keys": [{"frame": 0, "x": 132, "y": 83}]},
-        {"character": "bar", "name": "bar", "keys": [{"frame": 0, "x": 24, "y": 133}]}
-      ],
-      "scripts": {"0": "scripts/main.as"}
-    }
+  "textures": {
+    "card": "textures/card.svg",
+    "rect": "textures/rect.svg",
+    "drumBase": "textures/drumBase.svg",
+    "kaLeft": "textures/kaLeft.svg",
+    "kaRight": "textures/kaRight.svg",
+    "donLeft": "textures/donLeft.svg",
+    "donRight": "textures/donRight.svg"
   },
-  "textures": {"card": "textures/card.svg", "accent": "textures/accent.svg"},
   "shapes": {
     "panel": {
       "texture": "card",
-      "rect": [0, 0, 32, 32],
-      "slice": [12, 12, 12, 12]
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        10,
+        10,
+        10,
+        10
+      ]
     },
-    "bar": {
-      "texture": "accent",
-      "rect": [0, 0, 270, 5]
+    "rect": {
+      "texture": "rect",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    "drumBase": {
+      "texture": "drumBase",
+      "rect": [
+        -46,
+        -46,
+        92,
+        92
+      ]
+    },
+    "kaLeft": {
+      "texture": "kaLeft",
+      "rect": [
+        -46,
+        -46,
+        92,
+        92
+      ]
+    },
+    "kaRight": {
+      "texture": "kaRight",
+      "rect": [
+        -46,
+        -46,
+        92,
+        92
+      ]
+    },
+    "donLeft": {
+      "texture": "donLeft",
+      "rect": [
+        -46,
+        -46,
+        92,
+        92
+      ]
+    },
+    "donRight": {
+      "texture": "donRight",
+      "rect": [
+        -46,
+        -46,
+        92,
+        92
+      ]
     }
   },
   "texts": {
+    "course": {
+      "rect": [
+        0,
+        0,
+        180,
+        22
+      ],
+      "size": 14,
+      "align": "left",
+      "color": "#d92b6b",
+      "font": "rounded"
+    },
     "score": {
-      "rect": [0, 0, 270, 55],
-      "size": 35, "font": "rounded",
-      "color": "#ffffff",
+      "rect": [
+        0,
+        0,
+        200,
+        42
+      ],
+      "size": 32,
+      "align": "left",
+      "color": "#241c16",
+      "font": "rounded",
       "bind": "play.score"
     },
     "combo": {
-      "rect": [0, 0, 163, 38],
-      "size": 24, "font": "rounded",
-      "color": "#7de2c0"
+      "rect": [
+        -48,
+        -24,
+        96,
+        48
+      ],
+      "size": 36,
+      "align": "center",
+      "color": "#ffffff",
+      "font": "rounded",
+      "fit": "shrink"
+    },
+    "counts": {
+      "rect": [
+        0,
+        0,
+        290,
+        20
+      ],
+      "size": 12,
+      "align": "left",
+      "color": "#6e5e50",
+      "font": "rounded",
+      "fit": "shrink"
+    }
+  },
+  "sprites": {
+    "main": {
+      "frames": 1,
+      "scripts": {
+        "0": "scripts/main.as"
+      },
+      "layers": [
+        {
+          "character": "rect",
+          "name": "maskBand",
+          "tint": "background",
+          "keys": [
+            {
+              "frame": 0,
+              "x": -260,
+              "y": -8,
+              "scaleX": 37.0,
+              "scaleY": 12.0
+            }
+          ]
+        },
+        {
+          "character": "panel",
+          "name": "panel",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 14,
+              "scaleX": 10.0,
+              "scaleY": 4.625
+            }
+          ]
+        },
+        {
+          "character": "drumBase",
+          "name": "drumBase",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 266,
+              "y": 88
+            }
+          ]
+        },
+        {
+          "character": "kaLeft",
+          "name": "ka_left",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 266,
+              "y": 88
+            }
+          ]
+        },
+        {
+          "character": "kaRight",
+          "name": "ka_right",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 266,
+              "y": 88
+            }
+          ]
+        },
+        {
+          "character": "donLeft",
+          "name": "don_left",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 266,
+              "y": 88
+            }
+          ]
+        },
+        {
+          "character": "donRight",
+          "name": "don_right",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 266,
+              "y": 88
+            }
+          ]
+        },
+        {
+          "character": "course",
+          "name": "course",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 16,
+              "y": 92
+            }
+          ]
+        },
+        {
+          "character": "score",
+          "name": "score",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 16,
+              "y": 46
+            }
+          ]
+        },
+        {
+          "character": "combo",
+          "name": "combo",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 266,
+              "y": 88
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "track",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 16,
+              "y": 122,
+              "scaleX": 12.75,
+              "scaleY": 0.375
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "bar",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 16,
+              "y": 122,
+              "scaleX": 0.01,
+              "scaleY": 0.375
+            }
+          ]
+        },
+        {
+          "character": "counts",
+          "name": "counts",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 16,
+              "y": 134
+            }
+          ]
+        }
+      ]
     }
   }
 }

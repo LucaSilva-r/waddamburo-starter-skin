@@ -8,42 +8,70 @@
   "shapes": {
     "bg": {
       "texture": "bg",
-      "rect": [0, 0, 1280, 720]
+      "rect": [
+        0,
+        0,
+        1280,
+        720
+      ]
     }
   },
   "texts": {
     "heading": {
-      "rect": [-500, -44, 1000, 89],
-      "size": 64,
+      "rect": [
+        -500,
+        -44,
+        1000,
+        88
+      ],
+      "size": 58,
       "align": "center",
-      "color": "#7de2c0",
+      "color": "#e23b2c",
       "font": "rounded"
     },
     "count": {
-      "rect": [-400, -84, 800, 168],
-      "size": 120,
+      "rect": [
+        -400,
+        -84,
+        800,
+        168
+      ],
+      "size": 112,
       "align": "center",
-      "color": "#edf5f4",
+      "color": "#241c16",
       "font": "rounded"
     },
     "time": {
-      "rect": [-300, -33, 600, 67],
-      "size": 48,
+      "rect": [
+        -300,
+        -33,
+        600,
+        66
+      ],
+      "size": 44,
       "align": "center",
-      "color": "#edf5f4",
+      "color": "#6e5e50",
       "font": "rounded"
     },
     "hint": {
-      "rect": [-500, -28, 1000, 56],
-      "size": 40,
+      "rect": [
+        -500,
+        -28,
+        1000,
+        56
+      ],
+      "size": 34,
       "align": "center",
-      "color": "#7de2c0",
+      "color": "#1c8fc7",
       "font": "rounded"
     }
   },
   "sprites": {
     "main": {
       "frames": 1,
+      "scripts": {
+        "0": "scripts/main.as"
+      },
       "layers": [
         {
           "anchor": "stretch",
@@ -62,7 +90,7 @@
             {
               "frame": 0,
               "x": 640,
-              "y": 150
+              "y": 170
             }
           ]
         },
@@ -84,7 +112,7 @@
             {
               "frame": 0,
               "x": 640,
-              "y": 470
+              "y": 460
             }
           ]
         },
@@ -95,14 +123,11 @@
             {
               "frame": 0,
               "x": 640,
-              "y": 590
+              "y": 570
             }
           ]
         }
-      ],
-      "scripts": {
-        "0": "scripts/main.as"
-      }
+      ]
     }
   }
 }

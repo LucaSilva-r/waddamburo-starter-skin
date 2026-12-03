@@ -2,16 +2,154 @@
   "format": 2,
   "frameRate": 60,
   "root": "main",
-  "texts": {
+  "textures": {
+    "card": "textures/card.svg",
+    "rect": "textures/rect.svg"
+  },
+  "shapes": {
     "card": {
-      "rect": [-450, -26, 900, 52],
-      "size": 40,
+      "texture": "card",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "rect": {
+      "texture": "rect",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ]
+    }
+  },
+  "texts": {
+    "kicker": {
+      "rect": [
+        0,
+        0,
+        600,
+        22
+      ],
+      "size": 15,
       "align": "center",
-      "color": "#edf5f4",
+      "color": "#e23b2c",
       "font": "rounded"
+    },
+    "title": {
+      "rect": [
+        0,
+        0,
+        600,
+        38
+      ],
+      "size": 28,
+      "align": "center",
+      "color": "#241c16",
+      "font": "rounded",
+      "fit": "shrink"
+    },
+    "sub": {
+      "rect": [
+        0,
+        0,
+        600,
+        24
+      ],
+      "size": 16,
+      "align": "center",
+      "color": "#6e5e50",
+      "font": "rounded",
+      "fit": "shrink"
     }
   },
   "sprites": {
+    "banner": {
+      "frames": 1,
+      "layers": [
+        {
+          "character": "card",
+          "name": "bg",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0,
+              "scaleX": 20.0,
+              "scaleY": 3.5
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "bar",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0,
+              "scaleX": 40.0,
+              "scaleY": 0.4
+            }
+          ]
+        },
+        {
+          "character": "kicker",
+          "name": "kicker",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 20,
+              "y": 14
+            }
+          ]
+        },
+        {
+          "character": "title",
+          "name": "title",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 20,
+              "y": 38
+            }
+          ]
+        },
+        {
+          "character": "sub",
+          "name": "sub",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 20,
+              "y": 76
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "prog",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 20,
+              "y": 102,
+              "scaleX": 37.5,
+              "scaleY": 0.25
+            }
+          ]
+        }
+      ]
+    },
     "main": {
       "frames": 1,
       "scripts": {
@@ -19,13 +157,13 @@
       },
       "layers": [
         {
-          "character": "card",
-          "name": "card",
+          "character": "banner",
+          "name": "banner",
           "keys": [
             {
               "frame": 0,
-              "x": 640,
-              "y": 230
+              "x": 320,
+              "y": 40
             }
           ]
         }

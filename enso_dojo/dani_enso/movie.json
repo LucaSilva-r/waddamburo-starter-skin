@@ -3,119 +3,157 @@
   "frameRate": 60,
   "root": "main",
   "textures": {
-    "row": "textures/row.svg",
-    "fill": "textures/fill.svg",
-    "plate": "textures/plate.svg"
+    "card": "textures/card.svg",
+    "rect": "textures/rect.svg",
+    "circle": "textures/circle.svg"
   },
   "shapes": {
-    "row_art": {
-      "texture": "row",
-      "rect": [0, 0, 950, 88],
-      "slice": [9, 9, 9, 9]
+    "card": {
+      "texture": "card",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        10,
+        10,
+        10,
+        10
+      ]
     },
-    "fill_art": {
-      "texture": "fill",
-      "rect": [0, 0, 926, 20]
+    "rect": {
+      "texture": "rect",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ]
     },
-    "plate_art": {
-      "texture": "plate",
-      "rect": [0, 0, 240, 260],
-      "slice": [9, 9, 9, 9]
+    "dot": {
+      "texture": "circle",
+      "rect": [
+        -6,
+        -6,
+        12,
+        12
+      ]
     }
   },
   "texts": {
-    "value": {
-      "rect": [0, -20, 200, 40],
-      "size": 30,
-      "align": "center",
-      "color": "#edf5f4",
-      "font": "rounded"
-    },
-    "label": {
-      "rect": [-500, -18, 500, 36],
-      "size": 26,
-      "align": "right",
-      "color": "#edf5f4",
-      "font": "rounded"
-    },
-    "name": {
-      "rect": [-110, -26, 220, 52],
-      "size": 40,
-      "align": "center",
-      "color": "#edf5f4",
-      "font": "rounded"
-    },
-    "caption": {
-      "rect": [-96, -14, 192, 28],
+    "rank": {
+      "rect": [
+        -30,
+        -14,
+        60,
+        28
+      ],
       "size": 20,
       "align": "center",
-      "color": "#233855",
+      "color": "#fffbf2",
       "font": "rounded"
     },
-    "left": {
-      "rect": [-96, -32, 192, 64],
-      "size": 52,
-      "align": "center",
-      "color": "#edf5f4",
+    "course": {
+      "rect": [
+        0,
+        0,
+        380,
+        28
+      ],
+      "size": 22,
+      "align": "left",
+      "color": "#241c16",
+      "font": "rounded",
+      "fit": "shrink"
+    },
+    "notes": {
+      "rect": [
+        0,
+        0,
+        220,
+        24
+      ],
+      "size": 16,
+      "align": "right",
+      "color": "#6e5e50",
+      "font": "rounded"
+    },
+    "exLbl": {
+      "rect": [
+        0,
+        0,
+        150,
+        22
+      ],
+      "size": 16,
+      "align": "left",
+      "color": "#241c16",
+      "font": "rounded"
+    },
+    "exVal": {
+      "rect": [
+        0,
+        0,
+        220,
+        22
+      ],
+      "size": 15,
+      "align": "right",
+      "color": "#6e5e50",
       "font": "rounded"
     }
   },
   "sprites": {
-    "fill": {
+    "examRow": {
       "frames": 1,
       "layers": [
         {
-          "character": "fill_art",
-          "keys": [
-            {
-              "frame": 0
-            }
-          ]
-        }
-      ]
-    },
-    "row": {
-      "frames": 1,
-      "export": "row",
-      "layers": [
-        {
-          "character": "row_art",
-          "keys": [
-            {
-              "frame": 0
-            }
-          ]
-        },
-        {
-          "character": "fill",
-          "name": "fill",
-          "keys": [
-            {
-              "frame": 0,
-              "x": 12,
-              "y": 56
-            }
-          ]
-        },
-        {
-          "character": "value",
-          "name": "value",
-          "keys": [
-            {
-              "frame": 0,
-              "x": 80,
-              "y": 30
-            }
-          ]
-        },
-        {
-          "character": "label",
+          "character": "exLbl",
           "name": "label",
           "keys": [
             {
               "frame": 0,
-              "x": 932,
-              "y": 30
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "character": "exVal",
+          "name": "val",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 160,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "track",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 24,
+              "scaleX": 23.75,
+              "scaleY": 0.625
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "fill",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 24,
+              "scaleX": 0.1,
+              "scaleY": 0.625
             }
           ]
         }
@@ -123,54 +161,182 @@
     },
     "main": {
       "frames": 1,
+      "scripts": {
+        "0": "scripts/main.as"
+      },
       "layers": [
         {
-          "character": "plate_art",
+          "character": "card",
+          "name": "panel",
           "keys": [
             {
               "frame": 0,
-              "x": 28,
-              "y": 378
+              "x": 180,
+              "y": 468,
+              "scaleX": 28.75,
+              "scaleY": 6.875
             }
           ]
         },
         {
-          "character": "name",
-          "name": "name",
+          "character": "rect",
+          "name": "topBar",
           "keys": [
             {
               "frame": 0,
-              "x": 148,
-              "y": 423
+              "x": 180,
+              "y": 468,
+              "scaleX": 57.5,
+              "scaleY": 0.4
             }
           ]
         },
         {
-          "character": "caption",
-          "name": "caption",
+          "character": "rect",
+          "name": "rankBg",
           "keys": [
             {
               "frame": 0,
-              "x": 148,
-              "y": 496
+              "x": 202,
+              "y": 486,
+              "scaleX": 4.25,
+              "scaleY": 1.875
             }
           ]
         },
         {
-          "character": "left",
-          "name": "left",
+          "character": "rank",
+          "name": "rankText",
           "keys": [
             {
               "frame": 0,
-              "x": 148,
-              "y": 560
+              "x": 236,
+              "y": 500
+            }
+          ]
+        },
+        {
+          "character": "course",
+          "name": "courseName",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 282,
+              "y": 488
+            }
+          ]
+        },
+        {
+          "character": "dot",
+          "name": "d0",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 690,
+              "y": 500
+            }
+          ]
+        },
+        {
+          "character": "dot",
+          "name": "d1",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 710,
+              "y": 500
+            }
+          ]
+        },
+        {
+          "character": "dot",
+          "name": "d2",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 730,
+              "y": 500
+            }
+          ]
+        },
+        {
+          "character": "dot",
+          "name": "d3",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 750,
+              "y": 500
+            }
+          ]
+        },
+        {
+          "character": "dot",
+          "name": "d4",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 770,
+              "y": 500
+            }
+          ]
+        },
+        {
+          "character": "notes",
+          "name": "notesLeft",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 856,
+              "y": 490
+            }
+          ]
+        },
+        {
+          "character": "examRow",
+          "name": "e0",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 210,
+              "y": 534
+            }
+          ]
+        },
+        {
+          "character": "examRow",
+          "name": "e1",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 640,
+              "y": 534
+            }
+          ]
+        },
+        {
+          "character": "examRow",
+          "name": "e2",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 210,
+              "y": 598
+            }
+          ]
+        },
+        {
+          "character": "examRow",
+          "name": "e3",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 640,
+              "y": 598
             }
           ]
         }
-      ],
-      "scripts": {
-        "0": "scripts/main.as"
-      }
+      ]
     }
   }
 }

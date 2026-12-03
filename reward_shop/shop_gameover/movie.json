@@ -8,28 +8,46 @@
   "shapes": {
     "bg": {
       "texture": "bg",
-      "rect": [0, 0, 1280, 720]
+      "rect": [
+        0,
+        0,
+        1280,
+        720
+      ]
     }
   },
   "texts": {
     "heading": {
-      "rect": [-550, -44, 1100, 89],
-      "size": 64,
+      "rect": [
+        -550,
+        -44,
+        1100,
+        88
+      ],
+      "size": 60,
       "align": "center",
-      "color": "#7de2c0",
+      "color": "#e23b2c",
       "font": "rounded"
     },
     "names": {
-      "rect": [-550, -28, 1100, 56],
-      "size": 40,
+      "rect": [
+        -550,
+        -28,
+        1100,
+        56
+      ],
+      "size": 36,
       "align": "center",
-      "color": "#edf5f4",
+      "color": "#241c16",
       "font": "rounded"
     }
   },
   "sprites": {
     "main": {
       "frames": 1,
+      "scripts": {
+        "0": "scripts/main.as"
+      },
       "layers": [
         {
           "anchor": "stretch",
@@ -48,7 +66,7 @@
             {
               "frame": 0,
               "x": 640,
-              "y": 300
+              "y": 310
             }
           ]
         },
@@ -59,14 +77,11 @@
             {
               "frame": 0,
               "x": 640,
-              "y": 420
+              "y": 410
             }
           ]
         }
-      ],
-      "scripts": {
-        "0": "scripts/main.as"
-      }
+      ]
     }
   }
 }

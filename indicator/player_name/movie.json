@@ -1,39 +1,290 @@
 {
   "format": 2,
+  "frameRate": 60,
   "root": "main",
+  "textures": {
+    "card": "textures/card.svg",
+    "rect": "textures/rect.svg",
+    "circle": "textures/circle.svg",
+    "vanish": "textures/vanish.svg",
+    "inverse": "textures/inverse.svg",
+    "random": "textures/random.svg",
+    "shinuchi": "textures/shinuchi.svg"
+  },
+  "shapes": {
+    "card": {
+      "texture": "card",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "rect": {
+      "texture": "rect",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    "circle": {
+      "texture": "circle",
+      "rect": [
+        -16,
+        -16,
+        32,
+        32
+      ]
+    },
+    "avatar": {
+      "rect": [
+        -14,
+        -14,
+        28,
+        28
+      ]
+    },
+    "vanish": {
+      "texture": "vanish",
+      "rect": [
+        -9,
+        -9,
+        18,
+        18
+      ]
+    },
+    "inverse": {
+      "texture": "inverse",
+      "rect": [
+        -9,
+        -9,
+        18,
+        18
+      ]
+    },
+    "random": {
+      "texture": "random",
+      "rect": [
+        -9,
+        -9,
+        18,
+        18
+      ]
+    },
+    "shinuchi": {
+      "texture": "shinuchi",
+      "rect": [
+        -9,
+        -9,
+        18,
+        18
+      ]
+    }
+  },
   "texts": {
+    "initial": {
+      "rect": [
+        -14,
+        -10,
+        28,
+        20
+      ],
+      "size": 15,
+      "align": "center",
+      "color": "#241c16",
+      "font": "rounded"
+    },
+    "tag": {
+      "rect": [
+        0,
+        0,
+        28,
+        20
+      ],
+      "size": 13,
+      "align": "left",
+      "color": "#e23b2c",
+      "font": "rounded"
+    },
     "label": {
       "rect": [
         0,
         0,
-        240,
-        32
+        146,
+        26
       ],
-      "size": 18, "font": "rounded",
-      "color": "#7de2c0",
-      "fit": "shrink",
-      "text": ""
+      "size": 18,
+      "align": "left",
+      "color": "#241c16",
+      "font": "rounded",
+      "fit": "shrink"
+    },
+    "speed": {
+      "rect": [
+        0,
+        0,
+        44,
+        20
+      ],
+      "size": 13,
+      "align": "right",
+      "color": "#e23b2c",
+      "font": "rounded"
     }
   },
   "sprites": {
     "main": {
       "frames": 1,
+      "scripts": {
+        "0": "scripts/main.as"
+      },
       "layers": [
+        {
+          "character": "card",
+          "name": "board",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0,
+              "scaleX": 8.5,
+              "scaleY": 1.25
+            }
+          ]
+        },
+        {
+          "character": "rect",
+          "name": "stripe",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 4,
+              "scaleX": 0.375,
+              "scaleY": 2.0
+            }
+          ]
+        },
+        {
+          "character": "circle",
+          "name": "avBg",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 26,
+              "y": 20
+            }
+          ]
+        },
+        {
+          "character": "initial",
+          "name": "initial",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 26,
+              "y": 20
+            }
+          ]
+        },
+        {
+          "character": "avatar",
+          "name": "avatar",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 26,
+              "y": 20
+            }
+          ]
+        },
+        {
+          "character": "tag",
+          "name": "tag",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 46,
+              "y": 2
+            }
+          ]
+        },
         {
           "character": "label",
           "name": "label",
           "keys": [
             {
               "frame": 0,
-              "x": 0,
-              "y": 0
+              "x": 46,
+              "y": 15
+            }
+          ]
+        },
+        {
+          "character": "speed",
+          "name": "speedText",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 160,
+              "y": 11
+            }
+          ]
+        },
+        {
+          "character": "vanish",
+          "name": "icVanish",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 192,
+              "y": 20
+            }
+          ]
+        },
+        {
+          "character": "inverse",
+          "name": "icInverse",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 214,
+              "y": 20
+            }
+          ]
+        },
+        {
+          "character": "random",
+          "name": "icRandom",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 236,
+              "y": 20
+            }
+          ]
+        },
+        {
+          "character": "shinuchi",
+          "name": "icShinuchi",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 258,
+              "y": 20
             }
           ]
         }
-      ],
-      "scripts": {
-        "0": "scripts/main.as"
-      }
+      ]
     }
   }
 }

@@ -3,47 +3,85 @@
   "frameRate": 60,
   "root": "main",
   "textures": {
-    "bg": "textures/bg.svg"
+    "rect": "textures/rect.svg",
+    "emblem": "textures/emblem.svg",
+    "ring": "textures/ring.svg"
   },
   "shapes": {
     "bg": {
-      "texture": "bg",
-      "rect": [0, 0, 1280, 720]
+      "texture": "rect",
+      "rect": [
+        0,
+        0,
+        1280,
+        720
+      ]
+    },
+    "bar": {
+      "texture": "rect",
+      "rect": [
+        0,
+        0,
+        1280,
+        10
+      ]
+    },
+    "emblem": {
+      "texture": "emblem",
+      "rect": [
+        -100,
+        -100,
+        200,
+        200
+      ]
+    },
+    "ring": {
+      "texture": "ring",
+      "rect": [
+        -120,
+        -120,
+        240,
+        240
+      ]
     }
   },
   "texts": {
-    "line0": {
-      "rect": [-600, -50.4, 1200, 100.8],
-      "size": 72,
+    "wordmark": {
+      "rect": [
+        -500,
+        -52,
+        1000,
+        104
+      ],
+      "size": 76,
       "align": "center",
-      "color": "#edf5f4",
+      "color": "#241c16",
       "font": "rounded"
     },
-    "line1": {
-      "rect": [-600, -21.0, 1200, 42.0],
-      "size": 30,
+    "sub": {
+      "rect": [
+        -500,
+        -24,
+        1000,
+        48
+      ],
+      "size": 26,
       "align": "center",
-      "color": "#aec2cf",
+      "color": "#6e5e50",
       "font": "rounded"
     }
   },
   "sprites": {
     "main": {
-      "frames": 5,
-      "labels": {
-        "start": 0,
-        "notice": 1,
-        "bng": 2,
-        "kenri": 3,
-        "end": 4
-      },
+      "frames": 150,
       "scripts": {
-        "0": "scripts/main.as"
+        "149": "scripts/end.as"
       },
       "layers": [
         {
           "anchor": "stretch",
           "character": "bg",
+          "tint": "background",
           "keys": [
             {
               "frame": 0
@@ -51,24 +89,147 @@
           ]
         },
         {
-          "character": "line0",
-          "name": "line0",
+          "anchor": "stretch",
+          "character": "bar",
+          "tint": "red",
           "keys": [
             {
               "frame": 0,
-              "x": 640,
-              "y": 300
+              "y": -10,
+              "ease": "out"
+            },
+            {
+              "frame": 20,
+              "y": 0
             }
           ]
         },
         {
-          "character": "line1",
-          "name": "line1",
+          "anchor": "stretch",
+          "character": "bar",
+          "tint": "blue",
+          "keys": [
+            {
+              "frame": 0,
+              "y": 720,
+              "ease": "out"
+            },
+            {
+              "frame": 20,
+              "y": 710
+            }
+          ]
+        },
+        {
+          "character": "ring",
+          "tint": "gold",
           "keys": [
             {
               "frame": 0,
               "x": 640,
-              "y": 400
+              "y": 270,
+              "scaleX": 0.4,
+              "scaleY": 0.4,
+              "alpha": 0
+            },
+            {
+              "frame": 34,
+              "x": 640,
+              "y": 270,
+              "scaleX": 0.75,
+              "scaleY": 0.75,
+              "alpha": 0.9,
+              "ease": "out"
+            },
+            {
+              "frame": 76,
+              "x": 640,
+              "y": 270,
+              "scaleX": 1.9,
+              "scaleY": 1.9,
+              "alpha": 0
+            }
+          ]
+        },
+        {
+          "character": "emblem",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 640,
+              "y": 270,
+              "scaleX": 0.01,
+              "scaleY": 0.01,
+              "alpha": 0,
+              "ease": "out"
+            },
+            {
+              "frame": 34,
+              "x": 640,
+              "y": 270,
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "alpha": 1
+            },
+            {
+              "frame": 149,
+              "x": 640,
+              "y": 270,
+              "scaleX": 1.0,
+              "scaleY": 1.0,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "character": "wordmark",
+          "name": "line0",
+          "text": "WADDAMBURO",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 640,
+              "y": 468,
+              "alpha": 0
+            },
+            {
+              "frame": 28,
+              "x": 640,
+              "y": 468,
+              "alpha": 0,
+              "ease": "out"
+            },
+            {
+              "frame": 54,
+              "x": 640,
+              "y": 442,
+              "alpha": 1
+            }
+          ]
+        },
+        {
+          "character": "sub",
+          "name": "line1",
+          "text": "Starter Skin  ·  Festival Paper",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 640,
+              "y": 518,
+              "alpha": 0
+            },
+            {
+              "frame": 42,
+              "x": 640,
+              "y": 518,
+              "alpha": 0,
+              "ease": "out"
+            },
+            {
+              "frame": 66,
+              "x": 640,
+              "y": 502,
+              "alpha": 1
             }
           ]
         }

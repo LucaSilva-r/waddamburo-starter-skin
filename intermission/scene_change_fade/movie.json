@@ -1,21 +1,153 @@
 {
   "format": 2,
+  "frameRate": 60,
   "root": "main",
+  "textures": {
+    "rect": "textures/rect.svg"
+  },
+  "shapes": {
+    "cover": {
+      "texture": "rect",
+      "rect": [
+        0,
+        0,
+        1280,
+        720
+      ]
+    }
+  },
+  "texts": {
+    "songTitle": {
+      "rect": [
+        -420,
+        -34,
+        840,
+        68
+      ],
+      "size": 44,
+      "font": "rounded",
+      "align": "center",
+      "color": "#241c16",
+      "fit": "shrink",
+      "bind": "song.title"
+    },
+    "songSub": {
+      "rect": [
+        -400,
+        -18,
+        800,
+        36
+      ],
+      "size": 24,
+      "font": "rounded",
+      "align": "center",
+      "color": "#6e5e50",
+      "fit": "shrink",
+      "bind": "song.subtitle"
+    }
+  },
   "sprites": {
     "main": {
       "frames": 48,
+      "labels": {
+        "wait": 0,
+        "in": 1,
+        "out": 25,
+        "in_extra": 1,
+        "out_extra": 25
+      },
+      "scripts": {
+        "0": "scripts/transition.as",
+        "24": "scripts/stop.as",
+        "47": "scripts/stop.as"
+      },
       "layers": [
-        {"character": "cover", "anchor": "stretch", "keys": [{"frame": 0, "alpha": 0}, {"frame": 1, "alpha": 0}, {"frame": 24, "alpha": 1}, {"frame": 25, "alpha": 1}, {"frame": 47, "alpha": 0}]}
-      ],
-      "labels": {"wait": 0, "in": 1, "out": 25},
-      "scripts": {"0": "scripts/main.as", "24": "scripts/stop.as", "47": "scripts/stop.as"}
-    }
-  },
-  "textures": {"blocks": "textures/blocks.svg"},
-  "shapes": {
-    "cover": {
-      "texture": "blocks",
-      "rect": [0, 0, 1280, 720]
+        {
+          "character": "cover",
+          "anchor": "stretch",
+          "tint": "background",
+          "keys": [
+            {
+              "frame": 0,
+              "alpha": 0
+            },
+            {
+              "frame": 1,
+              "alpha": 0
+            },
+            {
+              "frame": 22,
+              "alpha": 1
+            },
+            {
+              "frame": 25,
+              "alpha": 1
+            },
+            {
+              "frame": 47,
+              "alpha": 0
+            }
+          ]
+        },
+        {
+          "character": "songTitle",
+          "name": "scene_change_song_name",
+          "from": 18,
+          "until": 31,
+          "show": {
+            "transition.title": "true"
+          },
+          "keys": [
+            {
+              "frame": 18,
+              "x": 640,
+              "y": 336,
+              "alpha": 0
+            },
+            {
+              "frame": 22,
+              "alpha": 1
+            },
+            {
+              "frame": 25,
+              "alpha": 1
+            },
+            {
+              "frame": 31,
+              "alpha": 0
+            }
+          ]
+        },
+        {
+          "character": "songSub",
+          "name": "scene_change_song_sub",
+          "from": 18,
+          "until": 31,
+          "show": {
+            "transition.title": "true"
+          },
+          "keys": [
+            {
+              "frame": 18,
+              "x": 640,
+              "y": 392,
+              "alpha": 0
+            },
+            {
+              "frame": 22,
+              "alpha": 1
+            },
+            {
+              "frame": 25,
+              "alpha": 1
+            },
+            {
+              "frame": 31,
+              "alpha": 0
+            }
+          ]
+        }
+      ]
     }
   }
 }
