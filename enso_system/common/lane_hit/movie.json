@@ -7,30 +7,232 @@
     "gogo": "textures/gogo.svg",
     "expert": "textures/expert.svg",
     "master": "textures/master.svg",
-    "ring": "textures/ring.svg",
-    "target": "textures/target.svg"
+    "target": "textures/target.svg",
+    "glow_gold": "textures/glow_gold.svg",
+    "glow_silver": "textures/glow_silver.svg"
   },
   "shapes": {
-    "don": {"texture": "don", "rect": [0, 0, 32, 32], "slice": [8, 8, 8, 8]},
-    "ka": {"texture": "ka", "rect": [0, 0, 32, 32], "slice": [8, 8, 8, 8]},
-    "gogo": {"texture": "gogo", "rect": [0, 0, 32, 32], "slice": [8, 8, 8, 8]},
-    "expert": {"texture": "expert", "rect": [0, 0, 32, 32], "slice": [8, 8, 8, 8]},
-    "master": {"texture": "master", "rect": [0, 0, 32, 32], "slice": [8, 8, 8, 8]},
-    "ring": {"texture": "ring", "rect": [-72, -72, 144, 144]},
-    "target": {"texture": "target", "rect": [-42, -42, 84, 84]}
+    "don": {
+      "texture": "don",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "ka": {
+      "texture": "ka",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "gogo": {
+      "texture": "gogo",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "expert": {
+      "texture": "expert",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "master": {
+      "texture": "master",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "slice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "target": {
+      "texture": "target",
+      "rect": [
+        -42,
+        -42,
+        84,
+        84
+      ]
+    },
+    "glow_gold": {
+      "texture": "glow_gold",
+      "rect": [
+        -62,
+        -62,
+        124,
+        124
+      ]
+    },
+    "glow_silver": {
+      "texture": "glow_silver",
+      "rect": [
+        -62,
+        -62,
+        124,
+        124
+      ]
+    }
   },
   "sprites": {
     "main": {
       "frames": 1,
-      "scripts": {"0": "scripts/main.as"},
+      "scripts": {
+        "0": "scripts/main.as"
+      },
       "layers": [
-        {"character": "expert", "name": "expert", "anchor": "stretch-right", "keys": [{"frame": 0, "x": 340, "y": 9, "scaleX": 29.125, "scaleY": 4, "alpha": 0}]},
-        {"character": "master", "name": "master", "anchor": "stretch-right", "keys": [{"frame": 0, "x": 340, "y": 9, "scaleX": 29.125, "scaleY": 4, "alpha": 0}]},
-        {"character": "gogo", "name": "gogo", "anchor": "stretch-right", "keys": [{"frame": 0, "x": 340, "y": 9, "scaleX": 29.125, "scaleY": 4, "alpha": 0}]},
-        {"character": "don", "name": "don", "anchor": "stretch-right", "keys": [{"frame": 0, "x": 340, "y": 9, "scaleX": 29.125, "scaleY": 4, "alpha": 0}]},
-        {"character": "ka", "name": "ka", "anchor": "stretch-right", "keys": [{"frame": 0, "x": 340, "y": 9, "scaleX": 29.125, "scaleY": 4, "alpha": 0}]},
-        {"character": "target", "name": "target", "keys": [{"frame": 0, "x": 413, "y": 73, "alpha": 0.6}]},
-        {"character": "ring", "name": "hit_effect", "keys": [{"frame": 0, "x": 413, "y": 73, "alpha": 0}]}
+        {
+          "character": "expert",
+          "name": "expert",
+          "anchor": "stretch-right",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 340,
+              "y": 9,
+              "scaleX": 29.125,
+              "scaleY": 4,
+              "alpha": 0
+            }
+          ]
+        },
+        {
+          "character": "master",
+          "name": "master",
+          "anchor": "stretch-right",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 340,
+              "y": 9,
+              "scaleX": 29.125,
+              "scaleY": 4,
+              "alpha": 0
+            }
+          ]
+        },
+        {
+          "character": "gogo",
+          "name": "gogo",
+          "anchor": "stretch-right",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 340,
+              "y": 9,
+              "scaleX": 29.125,
+              "scaleY": 4,
+              "alpha": 0
+            }
+          ]
+        },
+        {
+          "character": "don",
+          "name": "don",
+          "anchor": "stretch-right",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 340,
+              "y": 9,
+              "scaleX": 29.125,
+              "scaleY": 4,
+              "alpha": 0
+            }
+          ]
+        },
+        {
+          "character": "ka",
+          "name": "ka",
+          "anchor": "stretch-right",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 340,
+              "y": 9,
+              "scaleX": 29.125,
+              "scaleY": 4,
+              "alpha": 0
+            }
+          ]
+        },
+        {
+          "character": "target",
+          "name": "target",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 413,
+              "y": 73,
+              "alpha": 0.6
+            }
+          ]
+        },
+        {
+          "character": "glow_gold",
+          "name": "glowGood",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 413,
+              "y": 73,
+              "alpha": 0
+            }
+          ]
+        },
+        {
+          "character": "glow_silver",
+          "name": "glowOk",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 413,
+              "y": 73,
+              "alpha": 0
+            }
+          ]
+        }
       ]
     }
   }
