@@ -13,6 +13,7 @@ Open **Components** and choose `song_select/song_select`. Its `movie.json` place
 - **Complete skinned overlays:** `indicator/notices` (toasts, background tasks, notification inbox), `indicator/scores` (leaderboard with difficulty tabs, crowns, play mod icons, and replays), and `indicator/settings` (settings and pause dialogs supporting both `sidebar` and `pages` via `skin.json`'s `settingsLayout` option).
 - **Unified Song Select & Dan Dojo:** `scenes.json` reuses `song_select/song_select` for `dani-select` and `enso_result/result` for `dani-result`, with 2P independent course selection, in-screen play options (`options.step`, `player.*`), and play-option icons on `indicator/player_name`.
 - **Nine-slice cards & gameplay HUD:** Cards use 32 × 32 quads with `"slice": [10, 10, 10, 10]` so corners stay crisp at any size. `enso_system/common/lane_obi` shows animated drum hit pads, course badges, score/combo, progress bar, and live judgement tallies; `gage_don_1p_*` demonstrates dual-segment clear-line gauges.
+- **Combo- & beat-animated notes:** `enso_system/common/onp_don`, `onp_don_dai`, `onp_katsu`, and `onp_katsu_dai` subscribe to `play.combo` and `play.beat` to animate 4 SVG face frames across combo tiers (still up to 50, opening once per beat past 50, twice per beat past 150, and fierce past 300).
 
 Open the skin folder in VS Code to edit ActionScript. The engine repository’s `tools/vscode-waddamburo` extension provides names and completions. A movie reads state, subscribes to events and requests game actions. For example, a Results screen can use:
 

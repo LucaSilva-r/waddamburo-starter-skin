@@ -1,12 +1,43 @@
 {
   "format": 2,
+  "frameRate": 60,
   "root": "main",
   "textures": {
-    "face": "textures/face.svg"
+    "closed": "textures/closed.svg",
+    "open": "textures/open.svg",
+    "fierce_closed": "textures/fierce_closed.svg",
+    "fierce_open": "textures/fierce_open.svg"
   },
   "shapes": {
-    "face": {
-      "texture": "face",
+    "closed": {
+      "texture": "closed",
+      "rect": [
+        -40,
+        -40,
+        80,
+        80
+      ]
+    },
+    "open": {
+      "texture": "open",
+      "rect": [
+        -40,
+        -40,
+        80,
+        80
+      ]
+    },
+    "fierce_closed": {
+      "texture": "fierce_closed",
+      "rect": [
+        -40,
+        -40,
+        80,
+        80
+      ]
+    },
+    "fierce_open": {
+      "texture": "fierce_open",
       "rect": [
         -40,
         -40,
@@ -17,18 +48,64 @@
   },
   "sprites": {
     "main": {
-      "frames": 1,
+      "frames": 4,
+      "labels": {
+        "closed": 0,
+        "open": 1,
+        "fierce_closed": 2,
+        "fierce_open": 3
+      },
+      "scripts": {
+        "0": "scripts/main.as"
+      },
       "layers": [
         {
-          "name": "face",
-          "character": "face",
+          "name": "closed",
+          "character": "closed",
           "keys": [
             {
               "frame": 0,
               "x": 0,
               "y": 0
             }
-          ]
+          ],
+          "until": 1
+        },
+        {
+          "name": "open",
+          "character": "open",
+          "keys": [
+            {
+              "frame": 1,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "until": 2
+        },
+        {
+          "name": "fierce_closed",
+          "character": "fierce_closed",
+          "keys": [
+            {
+              "frame": 2,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "until": 3
+        },
+        {
+          "name": "fierce_open",
+          "character": "fierce_open",
+          "keys": [
+            {
+              "frame": 3,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "until": 4
         }
       ]
     }
