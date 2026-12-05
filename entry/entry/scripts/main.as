@@ -1,4 +1,4 @@
-// Starter Entry (Festival Paper): beat-synced drum emblem, blurred song background + paper_glow shader,
+// Starter Entry (Festival Paper): beat-synced drum emblem, blurred song background,
 // account picker with avatars, 1P/2P seat cards, Play / Dan Dojo mode cards, entry.back, and music player pill.
 var self = this;
 var MODES = [
@@ -22,12 +22,7 @@ var pulse = 0;
 var rippleAge = 1;
 var lastBeat = -1;
 var bgAlpha = [0, 0];
-var washPhase = 0;
 self.songBg0._visible = self.songBg1._visible = false;
-
-self.atmos._shader = "paper_glow";
-self.atmos.setShaderParam(0, 0.89, 0.23, 0.17, 0.72);
-self.atmos.setShaderParam(1, 0.5, 0.34, 0.25, 0.28);
 
 Wd.tint(self.bg, "background");
 Wd.tint(self.paperVeil, "background", 0.72);
@@ -52,6 +47,8 @@ self.modeCard0.title.text = MODES[0].name;
 self.modeCard0.sub.text = MODES[0].desc;
 self.modeCard1.title.text = MODES[1].name;
 self.modeCard1.sub.text = MODES[1].desc;
+self.seat1.left.text = self.seat2.left.text = "<";
+self.seat1.right.text = self.seat2.right.text = ">";
 
 for (var f = 0; f < FACES.length; f++) {
     FACES[f]._visible = false;
@@ -117,8 +114,20 @@ function hit(d, side, part) {
 
 Wd.on("drum.hit", function(side, part) { hit(1, side, part); }, 1);
 Wd.on("drum.hit", function(side, part) { hit(2, side, part); }, 2);
-Wd.on("player.joined", function(v) { joined[0] = v == true; if (v == true) picked = false; }, 1);
-Wd.on("player.joined", function(v) { joined[1] = v == true; if (v == true) picked = false; }, 2);
+Wd.on("player.joined", function(v) {
+    joined[0] = v == true;
+    if (joined[0] && !setup) {
+        picked = false;
+        choosing = true;
+    }
+}, 1);
+Wd.on("player.joined", function(v) {
+    joined[1] = v == true;
+    if (joined[1] && !setup && !joined[0]) {
+        picked = false;
+        choosing = true;
+    }
+}, 2);
 Wd.on("account.picking", function(v) { picking = v == true; if (!picking) picked = false; });
 Wd.on("account.count", function(n) {
     faceCount = Math.min(FACES.length, (n == undefined ? 0 : n) + 1);
@@ -135,8 +144,15 @@ Wd.on("account.default", function(i) {
     }
 });
 Wd.on("entry.setup", function(open) {
+    var closed = setup && open != true;
     setup = open == true;
-    if (!setup && Wd.get("seat.next") == "songs") beginMode();
+    if (closed && (joined[0] || joined[1])) {
+        if (Wd.get("seat.next") == "songs") {
+            beginMode();
+        } else {
+            choosing = true;
+        }
+    }
 });
 Wd.on("entry.back", function() {
     if (choosing && !done) {
@@ -156,9 +172,12 @@ function updateSeat(card, d) {
     var waiting = Wd.get("seat.waiting", d) == true;
     var kind = Wd.get("seat.choice", d);
     var code = Wd.get("seat.code", d);
+    var ready = Wd.get("seat.ready", d) == true;
     var label = shown(Wd.get("seat.label", d));
     var message = shown(Wd.get("seat.message", d));
     var hasAv = Wd.get("seat.avatar", d) == true;
+    var arrows = !waiting && !ready;
+    card.left._visible = card.right._visible = card.leftBg._visible = card.rightBg._visible = arrows;
     card.avatar._visible = hasAv;
     card.initial._visible = !hasAv;
     card.initial.text = waiting ? "+" : initial(label == "" ? (d + "P") : label);
@@ -172,7 +191,7 @@ function updateSeat(card, d) {
     } else if (message != "") {
         card.title.text = label;
         card.sub.text = message;
-    } else if (Wd.get("seat.ready", d) == true) {
+    } else if (ready) {
         card.title.text = label;
         card.sub.text = "Ready!";
     } else if (kind == "signIn") {
@@ -188,8 +207,6 @@ function updateSeat(card, d) {
 }
 
 this.onEnterFrame = function() {
-    washPhase += 0.008;
-    self.atmos.setShaderParam(1, 0.5, 0.34, 0.5 + Math.cos(washPhase) * 0.28, 0.45 + Math.sin(washPhase * 0.7) * 0.22);
 
     // Crossfade blurred song background when available
     var hasBg = Wd.get("music.background") == true;
@@ -204,7 +221,8 @@ this.onEnterFrame = function() {
     self.songBg1._visible = bgAlpha[1] > 0;
     self.songBg0._alpha = bgAlpha[0] * 100;
     self.songBg1._alpha = bgAlpha[1] * 100;
-    self.paperVeil._alpha = (bgAlpha[0] > 0 || bgAlpha[1] > 0) ? 72 : 100;
+    // ponytail: the veil only tones down song art; without it the bg alone (one full-screen layer less)
+    self.paperVeil._visible = bgAlpha[0] > 0 || bgAlpha[1] > 0;
 
     // Beat pulse
     var beat = Wd.get("music.beat");
@@ -284,6 +302,15 @@ this.onEnterFrame = function() {
         self.hint.text = anyone ? "DON: continue" : "DON: join";
     }
 
+    // Hide subtitle and bottom-right key hint when interface size is large so nothing overlaps.
+    var ui = Wd.get("ui.scale");
+    var k = ui > 1 ? ui : 1;
+    var sw = Wd.get("stage.width");
+    if (sw == undefined || sw < 800) sw = 1280;
+    self.sub._visible = !(k >= 1.35);
+    var hideHint = k >= 1.35 || (360 + 440 + 80) * k > sw;
+    self.hintBg._visible = self.hint._visible = !hideHint;
+
     // Now playing pill (bottom-left)
     var title = shown(Wd.get("music.title"));
     var artist = shown(Wd.get("music.artist"));
@@ -293,4 +320,92 @@ this.onEnterFrame = function() {
     self.npGroup.npSub.text = artist + (shown(Wd.get("music.category")) == "" ? "" : "  |  " + shown(Wd.get("music.category")));
     if (!paused) self.npGroup.npDisc._rotation = (self.npGroup.npDisc._rotation + 2) % 360;
 };
+
+// ---- Pointer (mouse & touch) ----------------------------------------------------------------------------------------
+function pointerDon() {
+    if (setup && Wd.get("seat.open") == true) {
+        Wd.request("seat.press", 1, "don");
+        return;
+    }
+    hit(joined[0] || !joined[1] ? 1 : 2, "left", "don");
+}
+
+function seatTap(d) {
+    return function() {
+        // An open (waiting) seat: tap joins the player to choose their account instead of immediately readying.
+        if (Wd.get("seat.waiting", d) == true || Wd.get("seat.ready", d) == true) {
+            Wd.request("seat.press", d, "right");
+            return;
+        }
+        var x = this._xmouse;
+        var arrows = this.left._visible;
+        Wd.request("seat.press", d, arrows && x < 0 ? "left" : arrows && x > 380 ? "right" : "don");
+    };
+}
+self.seat1.onRelease = seatTap(1);
+self.seat2.onRelease = seatTap(2);
+
+function modeTap(i) {
+    return function() {
+        if (!choosing || done) return;
+        if (i == mode) {
+            pointerDon();
+            return;
+        }
+        mode = i;
+        Wd.request("sound.play", "ui.move");
+    };
+}
+self.modeCard0.onRelease = modeTap(0);
+self.modeCard1.onRelease = modeTap(1);
+
+function faceTap(i) {
+    return function() {
+        if (!picking || i >= faceCount) return;
+        if (i == face) {
+            pointerDon();
+            return;
+        }
+        face = i;
+        Wd.request("sound.play", "ui.move");
+    };
+}
+for (var fi = 0; fi < FACES.length; fi++) {
+    FACES[fi].onRelease = faceTap(fi);
+}
+
+self.emblem.onRelease = pointerDon;
+
+var wheel = new Object();
+wheel.onMouseWheel = function(delta) {
+    if (delta == 0) return;
+    var side = delta > 0 ? "left" : "right";
+    if (setup && Wd.get("seat.open") == true) {
+        Wd.request("seat.press", self.seat2.hitTest(_root._xmouse, _root._ymouse, false) ? 2 : 1, side);
+        return;
+    }
+    hit(joined[0] || !joined[1] ? 1 : 2, side, "ka");
+};
+Mouse.addListener(wheel);
+
+// Top-right pause button (app.back) and notices bell (notices.open).
+var pauseButton = self.pauseButton;
+Wd.tint(pauseButton.disc, "surface");
+Wd.tint(pauseButton.ring, "line");
+Wd.tint(pauseButton.icon, "muted");
+pauseButton.onRelease = function() { Wd.request("app.back"); };
+pauseButton.onRollOver = function() { Wd.tint(pauseButton.ring, "red"); Wd.tint(pauseButton.icon, "text"); };
+pauseButton.onRollOut = function() { Wd.tint(pauseButton.ring, "line"); Wd.tint(pauseButton.icon, "muted"); };
+
+var bellButton = self.bellButton;
+Wd.tint(bellButton.disc, "surface");
+Wd.tint(bellButton.ring, "line");
+Wd.tint(bellButton.icon, "muted");
+Wd.tint(bellButton.badge, "red");
+bellButton.onRelease = function() { Wd.request("notices.open"); };
+bellButton.onRollOver = function() { Wd.tint(bellButton.ring, "red"); Wd.tint(bellButton.icon, "text"); };
+bellButton.onRollOut = function() { Wd.tint(bellButton.ring, "line"); Wd.tint(bellButton.icon, "muted"); };
+Wd.on("notices.count", function(count) { bellButton.badge._visible = count > 0; });
+bellButton.badge._visible = Wd.get("notices.count") > 0;
+
 stop();

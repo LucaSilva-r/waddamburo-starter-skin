@@ -167,8 +167,11 @@ function onHit(side, part) {
 }
 Wd.on("drum.hit", onHit, 1);
 Wd.on("drum.hit", onHit, 2);
+var pointer = new Object();
+pointer.onMouseUp = function() { onHit("left", "don"); };
+Mouse.addListener(pointer);
 
-self.hint.text = "Hit DON to continue";
+self.hint.text = "Hit DON or tap to continue";
 
 this.onEnterFrame = function() {
     if (IS_DAN) return;

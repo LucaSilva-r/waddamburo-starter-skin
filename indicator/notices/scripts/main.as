@@ -4,6 +4,7 @@ var CARD = 82, PILL = 44, TASK = 40, ENTRY = 82, CLEAR = 42, GAP = 10, BOTTOM = 
 var RIPPLE = 60;
 var SEVERITY = { info: "blue", warning: "gold", critical: "red" };
 var drawn = -1;
+var drawnScale = -1;
 var cards = 0;
 var busy = [];
 var toastClips = [];
@@ -39,6 +40,7 @@ function severity(list, i) {
 
 function task(holder, open, i, y) {
     var clip = attach(holder, open ? "task" : "pill", y);
+    if (!open) clip.onRelease = function() { Wd.request("inbox.press", "open"); };
     var width = open ? 372 : 332;
     clip.title.text = Wd.get("task.title", i);
     var state = Wd.get("task.state", i);
@@ -56,6 +58,7 @@ function task(holder, open, i, y) {
 
 function toast(i, y) {
     var clip = attach(self.toasts, "toast", y);
+    clip.onRelease = function() { Wd.request("inbox.press", "open"); };
     Wd.tint(clip.bg, "surface", 0.97);
     clip.from.text = Wd.get("toast.from", i);
     clip.message.text = Wd.get("toast.text", i);
@@ -68,8 +71,15 @@ function toast(i, y) {
     return clip;
 }
 
+function pressable(clip, what) {
+    clip.hit._visible = false;
+    clip.hitArea = clip.hit;
+    clip.onRelease = function() { Wd.request("inbox.press", what); };
+}
+
 function entry(i, y, selected) {
     var clip = attach(self.list, "entry", y);
+    pressable(clip, i);
     clip.from.text = Wd.get("inbox.from", i);
     clip.message.text = Wd.get("inbox.text", i);
     Wd.tint(clip.dot, severity("inbox", i));
@@ -96,6 +106,7 @@ function draw() {
         if (count > 0) {
             y += GAP;
             var clear = attach(holder, "clearRow", y);
+            pressable(clear, "clear");
             clear.label.text = Wd.get("inbox.clearAll");
             clear.tick._visible = selected == -1;
             Wd.tint(clear.tick, "red");
@@ -104,7 +115,9 @@ function draw() {
             y += CLEAR;
         }
         self.empty._y = 92 + y + 28;
-        for (var n = 0; n < count && 92 + y + ENTRY <= BOTTOM; n++) {
+        var grown = Wd.get("ui.scale");
+        var room = BOTTOM / (grown > 1 ? grown : 1);
+        for (var n = 0; n < count && 92 + y + ENTRY <= room; n++) {
             entry(n, y, selected);
             y += ENTRY;
         }
@@ -119,10 +132,18 @@ function draw() {
     }
 }
 
+self.away._visible = false;
+self.dim.hitArea = self.away;
+self.dim.onRelease = function() { Wd.request("inbox.press", "close"); };
+self.panel.onRelease = function() {};
+
 this.onEnterFrame = function() {
     frame++;
     var revision = Wd.get("inbox.revision");
-    if (revision != drawn) {
+    var s = Wd.get("ui.scale");
+    var scale = s > 1 ? s : 1;
+    if (revision != drawn || scale != drawnScale) {
+        drawnScale = scale;
         draw();
         drawn = revision;
         Wd.request("inbox.drawn", revision);

@@ -9,7 +9,7 @@ Open **Components** and choose `song_select/song_select`. Its `movie.json` place
 ## What Starter demonstrates
 
 - **Full `theme.json` tinting:** Starter ships neutral white/outlined SVGs tinted via `theme.json` (`"tint": "surface"`, `Wd.tint(clip, "genre.anime")`, `Wd.color(...)`), so editing `theme.json` recolors the whole skin.
-- **Custom GPU shader (`shaders/paper_glow.slang`):** An audio-reactive watercolor wash and spectrum ribbon attached to `atmos` in Entry and Song Select alongside blurred song backgrounds (`music.background`). Compile with `Waddamburo.App --compile-shaders=<folder>`.
+- **Blurred song backgrounds:** Entry and Song Select crossfade the song's art (`music.background`, two slots) under a paper veil. No shaders: Starter stays cheap on old phones.
 - **Complete skinned overlays:** `indicator/notices` (toasts, background tasks, notification inbox), `indicator/scores` (leaderboard with difficulty tabs, crowns, play mod icons, and replays), and `indicator/settings` (settings and pause dialogs supporting both `sidebar` and `pages` via `skin.json`'s `settingsLayout` option).
 - **Unified Song Select & Dan Dojo:** `scenes.json` reuses `song_select/song_select` for `dani-select` and `enso_result/result` for `dani-result`, with 2P independent course selection, in-screen play options (`options.step`, `player.*`), and play-option icons on `indicator/player_name`.
 - **Nine-slice cards & gameplay HUD:** Cards use 32 × 32 quads with `"slice": [10, 10, 10, 10]` so corners stay crisp at any size. `enso_system/common/lane_obi` shows animated drum hit pads, course badges, score/combo, progress bar, and live judgement tallies; `gage_don_1p_*` demonstrates dual-segment clear-line gauges.

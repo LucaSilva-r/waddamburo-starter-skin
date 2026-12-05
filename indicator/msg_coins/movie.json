@@ -47,6 +47,7 @@
         {
           "character": "pill",
           "name": "bg",
+          "fit": { "ui": true, "about": [640, 720] },
           "keys": [
             {
               "frame": 0,
@@ -60,6 +61,7 @@
         {
           "character": "line",
           "name": "line",
+          "fit": { "ui": true, "about": [640, 720] },
           "keys": [
             {
               "frame": 0,

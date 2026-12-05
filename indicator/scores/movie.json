@@ -328,6 +328,19 @@
       "export": "tab",
       "layers": [
         {
+          "character": "rect",
+          "name": "hit",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0,
+              "scaleX": 9.75,
+              "scaleY": 2.0
+            }
+          ]
+        },
+        {
           "character": "dot",
           "name": "dot",
           "keys": [
@@ -368,6 +381,19 @@
       "frames": 1,
       "export": "play",
       "layers": [
+        {
+          "character": "rect",
+          "name": "hit",
+          "keys": [
+            {
+              "frame": 0,
+              "x": -10,
+              "y": 0,
+              "scaleX": 54.5,
+              "scaleY": 2.875
+            }
+          ]
+        },
         {
           "character": "rect",
           "name": "tick",
@@ -462,24 +488,9 @@
         }
       ]
     },
-    "main": {
+    "block": {
       "frames": 1,
-      "scripts": {
-        "0": "scripts/main.as"
-      },
       "layers": [
-        {
-          "anchor": "stretch",
-          "character": "rect",
-          "name": "veil",
-          "keys": [
-            {
-              "frame": 0,
-              "scaleX": 80,
-              "scaleY": 45
-            }
-          ]
-        },
         {
           "character": "card",
           "name": "card",
@@ -643,6 +654,36 @@
               "frame": 0,
               "x": 630,
               "y": 636
+            }
+          ]
+        }
+      ]
+    },
+    "main": {
+      "frames": 1,
+      "scripts": {
+        "0": "scripts/main.as"
+      },
+      "layers": [
+        {
+          "anchor": "stretch",
+          "character": "rect",
+          "name": "veil",
+          "keys": [
+            {
+              "frame": 0,
+              "scaleX": 80,
+              "scaleY": 45
+            }
+          ]
+        },
+        {
+          "character": "block",
+          "name": "block",
+          "fit": { "span": [180, 1100], "y": 38, "minScale": 0.65, "ui": true },
+          "keys": [
+            {
+              "frame": 0
             }
           ]
         }

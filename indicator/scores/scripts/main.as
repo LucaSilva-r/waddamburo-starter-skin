@@ -4,15 +4,16 @@ var ROW = 46, VISIBLE = 9, TAB = 156;
 var CLOSE = -3, KIND = -2, TABS = -1;
 var CROWN = { allGreat: "crown.dondaful", fullCombo: "crown.fullCombo", clear: "crown.clear", local: "muted", none: "muted" };
 var drawn = -1;
+var drawnScale = -1;
 var made = 0;
 
 Wd.tint(self.veil, "text", 0.35);
-Wd.tint(self.card, "surface", 0.98);
-Wd.tint(self.topBar, "red");
-Wd.tint(self.rule, "line");
-Wd.tint(self.kindTick, "red");
-Wd.tint(self.closeTick, "red");
-Wd.tint(self.tabTick, "red");
+Wd.tint(self.block.card, "surface", 0.98);
+Wd.tint(self.block.topBar, "red");
+Wd.tint(self.block.rule, "line");
+Wd.tint(self.block.kindTick, "red");
+Wd.tint(self.block.closeTick, "red");
+Wd.tint(self.block.tabTick, "red");
 
 function attach(holder, id, x, y) {
     var clip = holder.attachMovie(id, "c" + made, made);
@@ -24,8 +25,8 @@ function attach(holder, id, x, y) {
 
 function clearAll() {
     for (var i = 0; i < made; i++) {
-        if (self.tabs["c" + i] != undefined) self.tabs["c" + i].removeMovieClip();
-        if (self.list["c" + i] != undefined) self.list["c" + i].removeMovieClip();
+        if (self.block.tabs["c" + i] != undefined) self.block.tabs["c" + i].removeMovieClip();
+        if (self.block.list["c" + i] != undefined) self.block.list["c" + i].removeMovieClip();
     }
     made = 0;
 }
@@ -60,8 +61,15 @@ function mods(holder, i) {
     }
 }
 
+function pressable(clip, part, index) {
+    clip.hit._visible = false;
+    clip.hitArea = clip.hit;
+    clip.onRelease = function() { Wd.request("board.press", part, index); };
+}
+
 function play(i, y, selected) {
-    var clip = attach(self.list, "play", 0, y);
+    var clip = attach(self.block.list, "play", 0, y);
+    pressable(clip, "play", i);
     var on = i == selected;
     clip.tick._visible = on;
     Wd.tint(clip.tick, "red");
@@ -81,20 +89,22 @@ function play(i, y, selected) {
 
 function draw() {
     clearAll();
+    var b = self.block;
     var selected = Wd.get("board.selected");
     var kind = ("" + Wd.get("board.listName")).toUpperCase();
-    self.kind.text = selected == KIND ? "<  " + kind + "  >" : kind;
-    Wd.tint(self.kind, selected == KIND ? "red" : "text");
-    self.kindTick._visible = selected == KIND;
-    self.close.text = Wd.get("board.close");
-    Wd.tint(self.close, selected == CLOSE ? "red" : "muted");
-    self.closeTick._visible = selected == CLOSE;
-    self.title.text = Wd.get("board.title");
-    self.tabTick._visible = selected == TABS;
+    b.kind.text = selected == KIND ? "<  " + kind + "  >" : kind;
+    Wd.tint(b.kind, selected == KIND ? "red" : "text");
+    b.kindTick._visible = selected == KIND;
+    b.close.text = Wd.get("board.close");
+    Wd.tint(b.close, selected == CLOSE ? "red" : "muted");
+    b.closeTick._visible = selected == CLOSE;
+    b.title.text = Wd.get("board.title");
+    b.tabTick._visible = selected == TABS;
     var tabs = Wd.get("board.tabCount");
     var tab = Wd.get("board.tab");
     for (var t = 0; t < tabs; t++) {
-        var clip = attach(self.tabs, "tab", t * TAB, 0);
+        var clip = attach(b.tabs, "tab", t * TAB, 0);
+        pressable(clip, "tab", t);
         var level = Wd.get("board.tabLevel", t);
         clip.label.text = Wd.get("board.tabName", t) + (level == undefined ? "" : "  ★" + level);
         var colour = "course." + Wd.get("board.tabCourse", t);
@@ -104,21 +114,41 @@ function draw() {
         Wd.tint(clip.label, t == tab ? "text" : "muted");
     }
     var message = Wd.get("board.message");
-    self.message.text = message == undefined ? "" : message;
+    b.message.text = message == undefined ? "" : message;
     var count = message == undefined ? Wd.get("board.count") : 0;
-    var first = Math.max(0, Math.min(selected - Math.floor(VISIBLE / 2), count - VISIBLE));
-    for (var i = first; i < count && i < first + VISIBLE; i++) {
+    var grown = Wd.get("ui.scale");
+    var stage = Wd.get("stage.width");
+    var k = Math.max(0.65, Math.min(grown > 1 ? grown : 1, stage > 0 ? stage / 920 : 1));
+    var maxBottom = Math.min(682, 38 + 666 / k);
+    b.card._yscale = (maxBottom - 38) / 32 * 100;
+    b.keys._y = b.legend._y = maxBottom - 46;
+    var visible = Math.max(3, Math.min(VISIBLE, Math.floor((maxBottom - 240) / ROW)));
+    var first = Math.max(0, Math.min(selected - Math.floor(visible / 2), count - visible));
+    for (var i = first; i < count && i < first + visible; i++) {
         play(i, (i - first) * ROW, selected);
     }
-    self.keys.text = Wd.get("board.keys");
+    b.keys.text = Wd.get("board.keys");
     var does = selected == CLOSE ? "close" : selected == TABS ? "next difficulty" : selected == KIND ? "next list"
         : Wd.get("board.replays") == true && count > 0 ? "watch replay" : "";
-    self.legend.text = "KA: move" + (does == "" ? "" : "    DON: " + does) + "    Esc: close";
+    b.legend.text = "KA: move" + (does == "" ? "" : "    DON: " + does) + "    Esc: close";
 }
+
+self.block.kind.onRelease = function() { Wd.request("board.press", "kind"); };
+self.block.close.onRelease = function() { Wd.request("board.press", "close"); };
+self.block.card.onRelease = function() {};
+self.veil.onRelease = function() { Wd.request("board.press", "close"); };
+var wheel = new Object();
+wheel.onMouseWheel = function(delta) {
+    if (delta != 0) Wd.request("board.press", "move", delta > 0 ? -1 : 1);
+};
+Mouse.addListener(wheel);
 
 this.onEnterFrame = function() {
     var revision = Wd.get("board.revision");
-    if (revision != drawn) {
+    var s = Wd.get("ui.scale");
+    var scale = s > 1 ? s : 1;
+    if (revision != drawn || scale != drawnScale) {
+        drawnScale = scale;
         draw();
         drawn = revision;
         Wd.request("board.drawn", revision);

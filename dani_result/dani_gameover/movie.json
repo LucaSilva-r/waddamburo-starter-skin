@@ -49,6 +49,7 @@
         {
           "character": "heading",
           "name": "heading",
+          "fit": { "ui": true },
           "keys": [
             {
               "frame": 0,

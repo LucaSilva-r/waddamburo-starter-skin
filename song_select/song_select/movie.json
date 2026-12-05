@@ -7,9 +7,21 @@
     "card": "textures/card.svg",
     "focus": "textures/focus.svg",
     "pill": "textures/pill.svg",
-    "ribbon": "textures/ribbon.svg"
+    "ribbon": "textures/ribbon.svg",
+    "btn_disc": "textures/btn_disc.svg",
+    "btn_ring": "textures/btn_ring.svg",
+    "pause": "textures/pause.svg",
+    "bell": "textures/bell.svg",
+    "search": "textures/search.svg",
+    "btn_dot": "textures/btn_dot.svg"
   },
   "shapes": {
+    "btnDisc": { "texture": "btn_disc", "rect": [-15, -15, 30, 30] },
+    "btnRing": { "texture": "btn_ring", "rect": [-15, -15, 30, 30] },
+    "pauseIcon": { "texture": "pause", "rect": [-9, -9, 18, 18] },
+    "bellIcon": { "texture": "bell", "rect": [-9, -9, 18, 18] },
+    "searchIcon": { "texture": "search", "rect": [-9, -9, 18, 18] },
+    "bellBadge": { "texture": "btn_dot", "rect": [-4, -4, 8, 8] },
     "bg": {
       "texture": "rect",
       "rect": [
@@ -344,9 +356,9 @@
     },
     "optVal": {
       "rect": [
+        -120,
         0,
-        0,
-        136,
+        120,
         26
       ],
       "size": 18,
@@ -354,6 +366,18 @@
       "color": "#241c16",
       "font": "rounded",
       "fit": "shrink"
+    },
+    "optArrow": {
+      "rect": [
+        -14,
+        -2,
+        28,
+        30
+      ],
+      "size": 24,
+      "align": "center",
+      "color": "#6e5e50",
+      "font": "rounded"
     },
     "modalTitle": {
       "rect": [
@@ -527,6 +551,19 @@
       "layers": [
         {
           "character": "rect",
+          "name": "hit",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 0,
+              "y": 0,
+              "scaleX": 18.25,
+              "scaleY": 2.25
+            }
+          ]
+        },
+        {
+          "character": "rect",
           "name": "tick",
           "keys": [
             {
@@ -555,8 +592,30 @@
           "keys": [
             {
               "frame": 0,
-              "x": 146,
+              "x": 266,
               "y": 4
+            }
+          ]
+        },
+        {
+          "character": "optArrow",
+          "name": "less",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 170,
+              "y": 2
+            }
+          ]
+        },
+        {
+          "character": "optArrow",
+          "name": "more",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 280,
+              "y": 2
             }
           ]
         },
@@ -849,6 +908,31 @@
         }
       ]
     },
+    "bellButton": {
+      "frames": 1,
+      "layers": [
+        { "character": "btnDisc", "name": "disc", "keys": [{ "frame": 0 }] },
+        { "character": "btnRing", "name": "ring", "keys": [{ "frame": 0 }] },
+        { "character": "bellIcon", "name": "icon", "keys": [{ "frame": 0 }] },
+        { "character": "bellBadge", "name": "badge", "keys": [{ "frame": 0, "x": 11, "y": -11 }] }
+      ]
+    },
+    "pauseButton": {
+      "frames": 1,
+      "layers": [
+        { "character": "btnDisc", "name": "disc", "keys": [{ "frame": 0 }] },
+        { "character": "btnRing", "name": "ring", "keys": [{ "frame": 0 }] },
+        { "character": "pauseIcon", "name": "icon", "keys": [{ "frame": 0 }] }
+      ]
+    },
+    "searchButton": {
+      "frames": 1,
+      "layers": [
+        { "character": "btnDisc", "name": "disc", "keys": [{ "frame": 0 }] },
+        { "character": "btnRing", "name": "ring", "keys": [{ "frame": 0 }] },
+        { "character": "searchIcon", "name": "icon", "keys": [{ "frame": 0 }] }
+      ]
+    },
     "main": {
       "frames": 1,
       "scripts": {
@@ -891,16 +975,6 @@
           "anchor": "stretch",
           "character": "bg",
           "name": "paperVeil",
-          "keys": [
-            {
-              "frame": 0
-            }
-          ]
-        },
-        {
-          "anchor": "stretch",
-          "character": "bg",
-          "name": "atmos",
           "keys": [
             {
               "frame": 0
@@ -1222,6 +1296,19 @@
           ]
         },
         {
+          "character": "rect",
+          "name": "listMask", "masks": 14,
+          "keys": [
+            {
+              "frame": 0,
+              "x": 460,
+              "y": 56,
+              "scaleX": 48.5,
+              "scaleY": 36.5
+            }
+          ]
+        },
+        {
           "character": "rowCard",
           "name": "r0",
           "keys": [
@@ -1354,6 +1441,28 @@
           ]
         },
         {
+          "character": "rowCard",
+          "name": "r12",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 468,
+              "y": 680
+            }
+          ]
+        },
+        {
+          "character": "rowCard",
+          "name": "r13",
+          "keys": [
+            {
+              "frame": 0,
+              "x": 468,
+              "y": 730
+            }
+          ]
+        },
+        {
           "character": "pill",
           "name": "hintBg",
           "keys": [
@@ -1381,6 +1490,7 @@
           "character": "optPanel",
           "name": "opt1",
           "anchor": "left",
+          "fit": { "ui": true, "about": [0, 360], "height": [80, 640] },
           "keys": [
             {
               "frame": 0,
@@ -1393,6 +1503,7 @@
           "character": "optPanel",
           "name": "opt2",
           "anchor": "right",
+          "fit": { "ui": true, "about": [1280, 360], "height": [80, 640] },
           "keys": [
             {
               "frame": 0,
@@ -1404,6 +1515,7 @@
         {
           "character": "danAsk",
           "name": "danAsk",
+          "fit": { "ui": true },
           "keys": [
             {
               "frame": 0,
@@ -1415,11 +1527,51 @@
         {
           "character": "emptyCard",
           "name": "emptyCard",
+          "fit": { "ui": true },
           "keys": [
             {
               "frame": 0,
               "x": 310,
               "y": 210
+            }
+          ]
+        },
+        {
+          "character": "searchButton",
+          "name": "searchButton",
+          "anchor": "right",
+          "fit": { "ui": true, "about": [1280, 0] },
+          "keys": [
+            {
+              "frame": 0,
+              "x": 1068,
+              "y": 28
+            }
+          ]
+        },
+        {
+          "character": "pauseButton",
+          "name": "pauseButton",
+          "anchor": "right",
+          "fit": { "ui": true, "about": [1280, 0] },
+          "keys": [
+            {
+              "frame": 0,
+              "x": 1024,
+              "y": 28
+            }
+          ]
+        },
+        {
+          "character": "bellButton",
+          "name": "bellButton",
+          "anchor": "right",
+          "fit": { "ui": true, "about": [1280, 0] },
+          "keys": [
+            {
+              "frame": 0,
+              "x": 980,
+              "y": 28
             }
           ]
         }

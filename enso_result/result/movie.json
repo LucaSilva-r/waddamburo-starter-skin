@@ -507,22 +507,24 @@
         {
           "character": "title",
           "name": "title",
+          "fit": { "span": [140, 1140], "y": 48, "height": [20, 110], "minScale": 0.7, "ui": true },
           "keys": [
             {
               "frame": 0,
               "x": 640,
-              "y": 62
+              "y": 54
             }
           ]
         },
         {
           "character": "sub",
           "name": "sub",
+          "fit": { "span": [140, 1140], "y": 98, "height": [82, 134], "minScale": 0.7, "ui": true },
           "keys": [
             {
               "frame": 0,
               "x": 640,
-              "y": 106
+              "y": 102
             }
           ]
         },
@@ -551,6 +553,7 @@
         {
           "character": "danCard",
           "name": "danCard",
+          "fit": { "span": [200, 1080], "y": 148, "height": [148, 636], "minScale": 0.65, "ui": true },
           "keys": [
             {
               "frame": 0,
@@ -562,11 +565,12 @@
         {
           "character": "hint",
           "name": "hint",
+          "fit": { "ui": true, "about": [640, 720] },
           "keys": [
             {
               "frame": 0,
               "x": 640,
-              "y": 668
+              "y": 686
             }
           ]
         }

@@ -313,6 +313,19 @@
       "layers": [
         {
           "character": "rect",
+          "name": "hit",
+          "keys": [
+            {
+              "frame": 0,
+              "x": -10,
+              "y": 0,
+              "scaleX": 24,
+              "scaleY": 2.625
+            }
+          ]
+        },
+        {
+          "character": "rect",
           "name": "tick",
           "keys": [
             {
@@ -354,6 +367,19 @@
       "frames": 1,
       "export": "entry",
       "layers": [
+        {
+          "character": "rect",
+          "name": "hit",
+          "keys": [
+            {
+              "frame": 0,
+              "x": -10,
+              "y": 0,
+              "scaleX": 24,
+              "scaleY": 5.125
+            }
+          ]
+        },
         {
           "character": "rect",
           "name": "tick",
@@ -424,6 +450,18 @@
         {
           "anchor": "stretch",
           "character": "rect",
+          "name": "away",
+          "keys": [
+            {
+              "frame": 0,
+              "scaleX": 80,
+              "scaleY": 45
+            }
+          ]
+        },
+        {
+          "anchor": "stretch",
+          "character": "rect",
           "name": "dim",
           "keys": [
             {
@@ -437,6 +475,7 @@
           "anchor": "right",
           "character": "rect",
           "name": "panel",
+          "fit": { "ui": true, "about": [1280, 0] },
           "keys": [
             {
               "frame": 0,
@@ -451,6 +490,7 @@
           "anchor": "right",
           "character": "rect",
           "name": "edge",
+          "fit": { "ui": true, "about": [1280, 0] },
           "keys": [
             {
               "frame": 0,
@@ -465,6 +505,7 @@
           "anchor": "right",
           "character": "heading",
           "name": "heading",
+          "fit": { "ui": true, "about": [1280, 0] },
           "keys": [
             {
               "frame": 0,
@@ -477,6 +518,7 @@
           "anchor": "right",
           "character": "hint",
           "name": "hint",
+          "fit": { "ui": true, "about": [1280, 0] },
           "keys": [
             {
               "frame": 0,
@@ -489,6 +531,7 @@
           "anchor": "right",
           "character": "empty",
           "name": "empty",
+          "fit": { "ui": true, "about": [1280, 0] },
           "keys": [
             {
               "frame": 0,
@@ -501,6 +544,7 @@
           "anchor": "right",
           "character": "emptyHolder",
           "name": "list",
+          "fit": { "ui": true, "about": [1280, 0] },
           "keys": [
             {
               "frame": 0,
@@ -513,11 +557,12 @@
           "anchor": "right",
           "character": "emptyHolder",
           "name": "toasts",
+          "fit": { "ui": true, "about": [1280, 0] },
           "keys": [
             {
               "frame": 0,
               "x": 902,
-              "y": 20
+              "y": 64
             }
           ]
         }

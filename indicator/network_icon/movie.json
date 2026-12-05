@@ -121,6 +121,7 @@
           "character": "chip",
           "name": "chip",
           "anchor": "right",
+          "fit": { "ui": true, "about": [1280, 0] },
           "keys": [
             {
               "frame": 0,
