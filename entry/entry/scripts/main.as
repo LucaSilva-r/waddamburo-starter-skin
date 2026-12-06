@@ -71,11 +71,18 @@ function faceName(i) {
     return i == 0 ? "Guest" : (names[i - 1] == undefined ? "" : names[i - 1]);
 }
 
+// Dan Dojo is one player only: greyed out while both drums are in (the engine refuses it too).
+function locked(i) { return MODES[i].mode == "dan" && joined[0] && joined[1]; }
+
 function beginMode() {
     if (done) return;
+    if (locked(mode)) mode = 0;
+    if (!Wd.request("session.start", MODES[mode].mode)) {
+        Wd.request("sound.play", "ui.error");
+        return;
+    }
     done = true;
-    Wd.request("sound.play", "ui.enter");
-    Wd.request("session.start", MODES[mode].mode);
+    Wd.request("sound.play", "enter." + (MODES[mode].mode == "dan" ? "dan" : "songs"));
 }
 
 function hit(d, side, part) {
@@ -87,7 +94,7 @@ function hit(d, side, part) {
         if (part == "don") {
             if (Wd.request("account.pick", face - 1)) {
                 picked = true;
-                Wd.request("sound.play", "ui.decide");
+                Wd.request("sound.play", "ui.confirm");
                 Wd.request("player.join", d);
             }
         } else {
@@ -98,11 +105,13 @@ function hit(d, side, part) {
     }
     if (part == "don") {
         if (!joined[d - 1]) {
-            Wd.request("sound.play", "ui.decide");
+            Wd.request("sound.play", "ui.confirm");
             Wd.request("player.join", d);
         } else if (!choosing) {
             choosing = true;
-            Wd.request("sound.play", "ui.decide");
+            Wd.request("sound.play", "ui.confirm");
+        } else if (locked(mode)) {
+            Wd.request("sound.play", "ui.error");
         } else {
             beginMode();
         }
@@ -157,7 +166,7 @@ Wd.on("entry.setup", function(open) {
 Wd.on("entry.back", function() {
     if (choosing && !done) {
         choosing = false;
-        Wd.request("sound.play", "ui.cancel");
+        Wd.request("sound.play", "ui.back");
     }
 });
 Wd.on("entry.timeLeft", function(left) {
@@ -280,7 +289,7 @@ this.onEnterFrame = function() {
         self.modeCard0._alpha = mode == 0 ? 100 : 68;
         self.modeCard1._xscale += (s1 - self.modeCard1._xscale) * 0.24;
         self.modeCard1._yscale = self.modeCard1._xscale;
-        self.modeCard1._alpha = mode == 1 ? 100 : 68;
+        self.modeCard1._alpha = (mode == 1 ? 100 : 68) * (locked(1) ? 0.4 : 1);
     }
 
     // Status heading & hints
@@ -294,7 +303,7 @@ this.onEnterFrame = function() {
         self.hint.text = "KA: choose  |  DON: play";
     } else if (choosing) {
         self.heading.text = MODES[mode].name;
-        self.sub.text = MODES[mode].desc;
+        self.sub.text = locked(mode) ? "One player only" : MODES[mode].desc;
         self.hint.text = "KA: switch  |  DON: start  |  Esc: back";
     } else {
         self.heading.text = picked ? "Joining..." : (anyone ? "Hit DON to choose mode" : "Hit DON to join");

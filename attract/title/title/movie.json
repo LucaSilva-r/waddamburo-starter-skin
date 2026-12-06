@@ -38,7 +38,8 @@
       "align": "center",
       "color": "#241c16",
       "font": "rounded",
-      "fit": "shrink"
+      "fit": "shrink",
+      "text": "WADDAMBURO"
     },
     "line1": {
       "rect": [
@@ -51,7 +52,8 @@
       "align": "center",
       "color": "#e23b2c",
       "font": "rounded",
-      "fit": "shrink"
+      "fit": "shrink",
+      "text": "Hit DON to play"
     }
   },
   "sprites": {
@@ -85,7 +87,6 @@
         {
           "character": "line0",
           "name": "line0",
-          "text": "WADDAMBURO",
           "keys": [
             {
               "frame": 0,
@@ -97,7 +98,6 @@
         {
           "character": "line1",
           "name": "line1",
-          "text": "Hit DON to play",
           "keys": [
             {
               "frame": 0,

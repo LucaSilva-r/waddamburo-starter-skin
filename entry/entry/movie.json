@@ -141,6 +141,7 @@
   },
   "texts": {
     "brand": {
+      "text": "WADDAMBURO",
       "rect": [
         -320,
         -24,
@@ -796,7 +797,6 @@
         {
           "character": "brand",
           "name": "brand",
-          "text": "WADDAMBURO",
           "fit": { "shift": [0, -32] },
           "keys": [
             {

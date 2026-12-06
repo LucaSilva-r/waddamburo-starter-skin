@@ -37,7 +37,8 @@
       "size": 18,
       "align": "center",
       "color": "#fffbf2",
-      "font": "rounded"
+      "font": "rounded",
+      "text": "魂"
     }
   },
   "sprites": {
@@ -113,7 +114,6 @@
         {
           "character": "soul",
           "name": "soul",
-          "text": "魂",
           "keys": [
             {
               "frame": 0,

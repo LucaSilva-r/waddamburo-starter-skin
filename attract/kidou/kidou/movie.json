@@ -56,7 +56,8 @@
       "size": 76,
       "align": "center",
       "color": "#241c16",
-      "font": "rounded"
+      "font": "rounded",
+      "text": "WADDAMBURO"
     },
     "sub": {
       "rect": [
@@ -68,7 +69,8 @@
       "size": 26,
       "align": "center",
       "color": "#6e5e50",
-      "font": "rounded"
+      "font": "rounded",
+      "text": "Starter Skin  ·  Festival Paper"
     }
   },
   "sprites": {
@@ -184,7 +186,6 @@
         {
           "character": "wordmark",
           "name": "line0",
-          "text": "WADDAMBURO",
           "keys": [
             {
               "frame": 0,
@@ -210,7 +211,6 @@
         {
           "character": "sub",
           "name": "line1",
-          "text": "Starter Skin  ·  Festival Paper",
           "keys": [
             {
               "frame": 0,

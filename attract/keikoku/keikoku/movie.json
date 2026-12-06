@@ -38,7 +38,8 @@
       "align": "center",
       "color": "#241c16",
       "font": "rounded",
-      "fit": "shrink"
+      "fit": "shrink",
+      "text": "Enjoy the rhythm!"
     },
     "line1": {
       "rect": [
@@ -51,7 +52,8 @@
       "align": "center",
       "color": "#e23b2c",
       "font": "rounded",
-      "fit": "shrink"
+      "fit": "shrink",
+      "text": "Watch your volume and have fun"
     }
   },
   "sprites": {
@@ -85,7 +87,6 @@
         {
           "character": "line0",
           "name": "line0",
-          "text": "Enjoy the rhythm!",
           "keys": [
             {
               "frame": 0,
@@ -97,7 +98,6 @@
         {
           "character": "line1",
           "name": "line1",
-          "text": "Watch your volume and have fun",
           "keys": [
             {
               "frame": 0,
