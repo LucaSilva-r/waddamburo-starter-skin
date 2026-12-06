@@ -1,0 +1,122 @@
+// Starter online lobby: the lobby's page as a list of rows on the left, the room and the other player on the right, the
+// prompt (a room's name, password or code) as a modal. Places and sizes live here; scripts/main.as says what shows.
+{
+  "format": 2,
+  "frameRate": 60,
+  "root": "main",
+  "textures": {
+    "rect": "textures/rect.svg",
+    "card": "textures/card.svg",
+    "focus": "textures/focus.svg",
+    "pill": "textures/pill.svg"
+  },
+  "shapes": {
+    "bg": {"texture": "rect", "rect": [0, 0, 1280, 720]},
+    "strip": {"texture": "rect", "rect": [0, 0, 1280, 8]},
+    "stripThin": {"texture": "rect", "rect": [0, 0, 1280, 4]},
+    "rect": {"texture": "rect", "rect": [0, 0, 16, 16]},
+    "card": {"texture": "card", "rect": [0, 0, 32, 32], "slice": [10, 10, 10, 10]},
+    "focus": {"texture": "focus", "rect": [0, 0, 32, 32], "slice": [10, 10, 10, 10]},
+    "pill": {"texture": "pill", "rect": [0, 0, 32, 32], "slice": [14, 14, 14, 14]}
+  },
+  "texts": {
+    "path": {"rect": [0, 0, 364, 26], "font": "rounded", "size": 17, "color": "#fffbf2", "fit": "ellipsis"},
+    "heading": {"rect": [0, 0, 520, 40], "font": "rounded", "size": 30, "color": "#241c16", "fit": "shrink"},
+    "status": {"rect": [0, 0, 520, 26], "font": "rounded", "size": 18, "color": "#6e5e50", "fit": "ellipsis", "bind": "lobby.status"},
+    "body": {"rect": [0, 0, 520, 110], "font": "rounded", "size": 18, "color": "#241c16", "fit": "wrap", "maxLines": 5},
+    "rowLabel": {"rect": [0, 0, 480, 30], "font": "rounded", "size": 22, "color": "#241c16", "fit": "ellipsis"},
+    "roomName": {"rect": [0, 0, 520, 40], "font": "rounded", "size": 28, "color": "#241c16", "fit": "shrink", "bind": "room.name", "empty": "Not in a room"},
+    "code": {"rect": [0, 0, 520, 30], "font": "rounded", "size": 22, "color": "#e23b2c", "bind": "room.code", "format": "Room code  {}", "empty": ""},
+    "line": {"rect": [0, 0, 520, 26], "font": "rounded", "size": 18, "color": "#6e5e50", "fit": "ellipsis"},
+    "partnerName": {"rect": [0, 0, 400, 36], "font": "rounded", "size": 26, "color": "#241c16", "fit": "ellipsis", "bind": "partner.name", "empty": "Waiting for someone..."},
+    "partnerTitle": {"rect": [0, 0, 400, 24], "font": "rounded", "size": 17, "color": "#e59c14", "fit": "ellipsis", "bind": "partner.title", "empty": ""},
+    "turn": {"rect": [0, 0, 520, 30], "font": "rounded", "size": 22, "color": "#241c16", "fit": "shrink"},
+    "previewPath": {"rect": [0, 0, 520, 24], "font": "rounded", "size": 16, "color": "#6e5e50", "fit": "ellipsis", "bind": "preview.path", "empty": ""},
+    "previewTitle": {"rect": [0, 0, 520, 64], "font": "rounded", "size": 28, "color": "#241c16", "fit": "wrap", "maxLines": 2, "minSize": 20, "bind": "preview.title", "empty": ""},
+    "previewSub": {"rect": [0, 0, 520, 26], "font": "rounded", "size": 18, "color": "#6e5e50", "fit": "ellipsis", "bind": "preview.subtitle", "empty": ""},
+    "previewLevels": {"rect": [0, 0, 520, 26], "font": "rounded", "size": 18, "color": "#e23b2c", "fit": "shrink"},
+    "help": {"rect": [0, 0, 560, 24], "font": "rounded", "size": 16, "color": "#241c16", "fit": "shrink"},
+    "modalTitle": {"rect": [0, 0, 560, 40], "font": "rounded", "size": 28, "align": "center", "color": "#241c16", "fit": "shrink", "bind": "lobby.field"},
+    "modalBody": {"rect": [0, 0, 560, 26], "font": "rounded", "size": 18, "align": "center", "color": "#6e5e50", "fit": "shrink", "bind": "lobby.fieldHint"},
+    "modalOption": {"rect": [0, 0, 260, 34], "font": "rounded", "size": 22, "align": "center", "color": "#e23b2c"}
+  },
+  "sprites": {
+    "holder": {"frames": 1, "layers": []},
+
+    // One row of the lobby's list (the script attaches nine and fills them).
+    "row": {"frames": 1, "export": "row", "layers": [
+      {"name": "bg", "character": "card", "tint": "surface", "keys": [{"frame": 0, "scaleX": 16.25, "scaleY": 1.625}]},
+      {"name": "focus", "character": "focus", "keys": [{"frame": 0, "scaleX": 16.25, "scaleY": 1.625}]},
+      {"name": "label", "character": "rowLabel", "keys": [{"frame": 0, "x": 22, "y": 11}]}
+    ]},
+
+    // The lobby's menu: what it asks, how things stand, the rows.
+    "menu": {"frames": 1, "layers": [
+      {"name": "bg", "character": "card", "tint": "surface", "keys": [{"frame": 0, "scaleX": 18.75, "scaleY": 17.5}]},
+      {"name": "heading", "character": "heading", "keys": [{"frame": 0, "x": 20, "y": 20}]},
+      {"name": "status", "character": "status", "keys": [{"frame": 0, "x": 20, "y": 64}]},
+      {"name": "body", "character": "body", "keys": [{"frame": 0, "x": 20, "y": 100}]},
+      {"name": "list", "character": "holder", "keys": [{"frame": 0, "x": 20, "y": 100}]}
+    ]},
+
+    "previewCard": {"frames": 1, "layers": [
+      {"name": "bg", "character": "card", "tint": "background", "keys": [{"frame": 0, "scaleX": 16.25, "scaleY": 5.0}]},
+      {"name": "path", "character": "previewPath", "keys": [{"frame": 0, "x": 16, "y": 10}]},
+      {"name": "title", "character": "previewTitle", "keys": [{"frame": 0, "x": 16, "y": 36}]},
+      {"name": "sub", "character": "previewSub", "keys": [{"frame": 0, "x": 16, "y": 100}]},
+      {"name": "levels", "character": "previewLevels", "keys": [{"frame": 0, "x": 16, "y": 128}]}
+    ]},
+
+    // The room: its name and code, the other player, whose pick it is.
+    "room": {"frames": 1, "layers": [
+      {"name": "bg", "character": "card", "tint": "surface", "keys": [{"frame": 0, "scaleX": 18.75, "scaleY": 17.5}]},
+      {"name": "name", "character": "roomName", "keys": [{"frame": 0, "x": 20, "y": 20}]},
+      {"name": "code", "character": "code", "keys": [{"frame": 0, "x": 20, "y": 64}]},
+      {"name": "rule", "character": "rect", "tint": "line", "keys": [{"frame": 0, "x": 20, "y": 108, "scaleX": 32.5, "scaleY": 0.125}]},
+      {"name": "partnerBar", "character": "rect", "tint": "player.2", "keys": [{"frame": 0, "x": 20, "y": 128, "scaleX": 0.375, "scaleY": 4.5}]},
+      {"name": "partner", "character": "partnerName", "keys": [{"frame": 0, "x": 40, "y": 128}]},
+      {"name": "partnerTitle", "character": "partnerTitle", "keys": [{"frame": 0, "x": 40, "y": 168}]},
+      {"name": "link", "character": "line", "keys": [{"frame": 0, "x": 20, "y": 214}]},
+      {"name": "turn", "character": "turn", "keys": [{"frame": 0, "x": 20, "y": 260}]},
+      // The other player's Song Select cursor while they pick (preview.*).
+      {"name": "preview", "character": "previewCard", "keys": [{"frame": 0, "x": 20, "y": 304}]},
+      {"name": "about", "character": "body", "keys": [{"frame": 0, "x": 20, "y": 420}]}
+    ]},
+
+    "modal": {"frames": 1,
+      "layout": {"direction": "column", "box": [0, 0, 560, 220], "align": "center", "gap": 14, "background": "bg", "padding": [30, 30, 30, 30]},
+      "layers": [
+        {"name": "bg", "character": "card", "tint": "surface", "keys": [{"frame": 0}]},
+        {"name": "field", "character": "modalTitle", "keys": [{"frame": 0}]},
+        {"name": "hint", "character": "modalBody", "keys": [{"frame": 0}]},
+        {"name": "ok", "character": "modalOption", "keys": [{"frame": 0}]},
+        {"name": "cancel", "character": "modalOption", "keys": [{"frame": 0}]}
+      ]},
+
+    "hint": {"frames": 1,
+      "layout": {"direction": "row", "box": [340, 658, 600, 36], "justify": "center", "align": "center", "background": "bg", "padding": [24, 6, 24, 6]},
+      "layers": [
+        {"name": "bg", "character": "pill", "tint": "surface", "keys": [{"frame": 0}]},
+        {"name": "words", "character": "help", "keys": [{"frame": 0}]}
+      ]},
+
+    "page": {"frames": 1, "layers": [
+      {"name": "pathPill", "character": "pill", "tint": "gold", "keys": [{"frame": 0, "x": 36, "y": 28, "scaleX": 12.5, "scaleY": 1.125}]},
+      {"name": "path", "character": "path", "keys": [{"frame": 0, "x": 54, "y": 34}]},
+      {"name": "menu", "character": "menu", "keys": [{"frame": 0, "x": 36, "y": 76}]},
+      {"name": "room", "character": "room", "keys": [{"frame": 0, "x": 664, "y": 76}]},
+      {"name": "hint", "character": "hint", "keys": [{"frame": 0}]}
+    ]},
+
+    "main": {"frames": 1, "scripts": {"0": "scripts/main.as"}, "layers": [
+      {"name": "bg", "character": "bg", "anchor": "stretch", "tint": "background", "keys": [{"frame": 0}]},
+      {"name": "topRed", "character": "strip", "anchor": "stretch", "tint": "red", "keys": [{"frame": 0}]},
+      {"name": "topGold", "character": "stripThin", "anchor": "stretch", "tint": "gold", "keys": [{"frame": 0, "y": 8}]},
+      {"name": "botTeal", "character": "stripThin", "anchor": "stretch", "tint": "genre.jpop", "keys": [{"frame": 0, "y": 708}]},
+      {"name": "botBlue", "character": "strip", "anchor": "stretch", "tint": "blue", "keys": [{"frame": 0, "y": 712}]},
+      {"name": "page", "character": "page", "fit": {"ui": true, "span": [28, 1252], "height": [20, 704]}, "keys": [{"frame": 0}]},
+      {"name": "veil", "character": "bg", "anchor": "stretch", "tint": "background", "show": "lobby.field", "keys": [{"frame": 0, "alpha": 0.7}]},
+      {"name": "prompt", "character": "modal", "show": "lobby.field", "fit": {"ui": true}, "keys": [{"frame": 0, "x": 360, "y": 240}]}
+    ]}
+  }
+}

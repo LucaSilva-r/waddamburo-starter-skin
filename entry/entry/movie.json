@@ -833,11 +833,11 @@
         {
           "character": "modeCard",
           "name": "modeCard0",
-          "fit": { "span": [220, 1060], "y": 500, "height": [420, 580], "minScale": 0.65, "ui": true, "about": [640, 500], "shift": [0, -40] },
+          "fit": { "span": [56, 1224], "y": 500, "height": [420, 580], "minScale": 0.65, "ui": true, "about": [640, 500], "shift": [0, -40] },
           "keys": [
             {
               "frame": 0,
-              "x": 442,
+              "x": 252,
               "y": 500
             }
           ]
@@ -845,11 +845,23 @@
         {
           "character": "modeCard",
           "name": "modeCard1",
-          "fit": { "span": [220, 1060], "y": 500, "height": [420, 580], "minScale": 0.65, "ui": true, "about": [640, 500], "shift": [0, -40] },
+          "fit": { "span": [56, 1224], "y": 500, "height": [420, 580], "minScale": 0.65, "ui": true, "about": [640, 500], "shift": [0, -40] },
           "keys": [
             {
               "frame": 0,
-              "x": 838,
+              "x": 640,
+              "y": 500
+            }
+          ]
+        },
+        {
+          "character": "modeCard",
+          "name": "modeCard2",
+          "fit": { "span": [56, 1224], "y": 500, "height": [420, 580], "minScale": 0.65, "ui": true, "about": [640, 500], "shift": [0, -40] },
+          "keys": [
+            {
+              "frame": 0,
+              "x": 1028,
               "y": 500
             }
           ]

@@ -68,6 +68,14 @@
         "result"
       ]
     },
+    "online": {
+      "layers": [
+        {
+          "movie": "online/lobby",
+          "role": "online-lobby"
+        }
+      ]
+    },
     "tutorial": {
       "layers": [
         {

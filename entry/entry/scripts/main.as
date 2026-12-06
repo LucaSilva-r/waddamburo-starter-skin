@@ -1,10 +1,12 @@
 // Starter Entry (Festival Paper): beat-synced drum emblem, blurred song background,
-// account picker with avatars, 1P/2P seat cards, Play / Dan Dojo mode cards, entry.back, and music player pill.
+// account picker with avatars, 1P/2P seat cards, Play / Dan Dojo / Online mode cards, entry.back, and music player pill.
 var self = this;
 var MODES = [
     { name: "Play", desc: "Browse songs and play a chart", mode: "normal", color: "red" },
-    { name: "Dan Dojo", desc: "Course exams, songs back to back", mode: "dan", color: "blue" }
+    { name: "Dan Dojo", desc: "Course exams, songs back to back", mode: "dan", color: "blue" },
+    { name: "Online", desc: "Play a song with someone far away", mode: "online", color: "gold" }
 ];
+var CARDS = [self.modeCard0, self.modeCard1, self.modeCard2];
 var FACES = [self.guest, self.acct0, self.acct1, self.acct2, self.acct3, self.acct4, self.acct5, self.acct6, self.acct7, self.acct8, self.acct9];
 
 var joined = [false, false];
@@ -31,10 +33,12 @@ Wd.tint(self.topGold, "gold");
 Wd.tint(self.botBlue, "blue");
 Wd.tint(self.botTeal, "genre.jpop");
 Wd.tint(self.ripple, "gold");
-Wd.tint(self.modeCard0.bg, "surface");
-Wd.tint(self.modeCard1.bg, "surface");
-Wd.tint(self.modeCard0.bar, "red");
-Wd.tint(self.modeCard1.bar, "blue");
+for (var c = 0; c < CARDS.length; c++) {
+    Wd.tint(CARDS[c].bg, "surface");
+    Wd.tint(CARDS[c].bar, MODES[c].color);
+    CARDS[c].title.text = MODES[c].name;
+    CARDS[c].sub.text = MODES[c].desc;
+}
 Wd.tint(self.seat1.bg, "surface");
 Wd.tint(self.seat2.bg, "surface");
 Wd.tint(self.seat1.bar, "player.1");
@@ -43,10 +47,6 @@ Wd.tint(self.npGroup.npBg, "surface", 0.94);
 Wd.tint(self.npGroup.npDisc, "red");
 Wd.tint(self.hintBg, "surface", 0.92);
 
-self.modeCard0.title.text = MODES[0].name;
-self.modeCard0.sub.text = MODES[0].desc;
-self.modeCard1.title.text = MODES[1].name;
-self.modeCard1.sub.text = MODES[1].desc;
 self.seat1.left.text = self.seat2.left.text = "<";
 self.seat1.right.text = self.seat2.right.text = ">";
 
@@ -71,12 +71,20 @@ function faceName(i) {
     return i == 0 ? "Guest" : (names[i - 1] == undefined ? "" : names[i - 1]);
 }
 
-// Dan Dojo is one player only: greyed out while both drums are in (the engine refuses it too).
-function locked(i) { return MODES[i].mode == "dan" && joined[0] && joined[1]; }
+// Dan Dojo is one player only: greyed out while both drums are in (the engine refuses it too). Online needs one
+// player with a TaikOnline account and a server (lobby.available).
+function locked(i) {
+    if (MODES[i].mode == "online") return Wd.get("lobby.available") != true;
+    return MODES[i].mode == "dan" && joined[0] && joined[1];
+}
+function lockedWhy(i) { return MODES[i].mode == "online" ? "One player with a TaikOnline account" : "One player only"; }
 
 function beginMode() {
     if (done) return;
-    if (locked(mode)) mode = 0;
+    if (locked(mode)) {
+        Wd.request("sound.play", "ui.error");
+        return;
+    }
     if (!Wd.request("session.start", MODES[mode].mode)) {
         Wd.request("sound.play", "ui.error");
         return;
@@ -116,7 +124,7 @@ function hit(d, side, part) {
             beginMode();
         }
     } else if (choosing) {
-        mode = 1 - mode;
+        mode = (mode + (side == "left" ? -1 : 1) + MODES.length) % MODES.length;
         Wd.request("sound.play", "ui.move");
     }
 }
@@ -279,17 +287,13 @@ this.onEnterFrame = function() {
 
     // Play / Dan mode cards
     var showModes = choosing && !picking && !seatOpen;
-    self.modeCard0._visible = showModes;
-    self.modeCard1._visible = showModes;
-    if (showModes) {
-        var s0 = mode == 0 ? 104 : 94;
-        var s1 = mode == 1 ? 104 : 94;
-        self.modeCard0._xscale += (s0 - self.modeCard0._xscale) * 0.24;
-        self.modeCard0._yscale = self.modeCard0._xscale;
-        self.modeCard0._alpha = mode == 0 ? 100 : 68;
-        self.modeCard1._xscale += (s1 - self.modeCard1._xscale) * 0.24;
-        self.modeCard1._yscale = self.modeCard1._xscale;
-        self.modeCard1._alpha = (mode == 1 ? 100 : 68) * (locked(1) ? 0.4 : 1);
+    for (var m = 0; m < CARDS.length; m++) {
+        var card = CARDS[m];
+        card._visible = showModes;
+        if (!showModes) continue;
+        card._xscale += ((mode == m ? 104 : 94) - card._xscale) * 0.24;
+        card._yscale = card._xscale;
+        card._alpha = (mode == m ? 100 : 68) * (locked(m) ? 0.4 : 1);
     }
 
     // Status heading & hints
@@ -303,7 +307,7 @@ this.onEnterFrame = function() {
         self.hint.text = "KA: choose  |  DON: play";
     } else if (choosing) {
         self.heading.text = MODES[mode].name;
-        self.sub.text = locked(mode) ? "One player only" : MODES[mode].desc;
+        self.sub.text = locked(mode) ? lockedWhy(mode) : MODES[mode].desc;
         self.hint.text = "KA: switch  |  DON: start  |  Esc: back";
     } else {
         self.heading.text = picked ? "Joining..." : (anyone ? "Hit DON to choose mode" : "Hit DON to join");
@@ -365,8 +369,7 @@ function modeTap(i) {
         Wd.request("sound.play", "ui.move");
     };
 }
-self.modeCard0.onRelease = modeTap(0);
-self.modeCard1.onRelease = modeTap(1);
+for (var t = 0; t < CARDS.length; t++) CARDS[t].onRelease = modeTap(t);
 
 function faceTap(i) {
     return function() {
