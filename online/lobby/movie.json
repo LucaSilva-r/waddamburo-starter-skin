@@ -17,13 +17,14 @@
     "rect": {"texture": "rect", "rect": [0, 0, 16, 16]},
     "card": {"texture": "card", "rect": [0, 0, 32, 32], "slice": [10, 10, 10, 10]},
     "focus": {"texture": "focus", "rect": [0, 0, 32, 32], "slice": [10, 10, 10, 10]},
-    "pill": {"texture": "pill", "rect": [0, 0, 32, 32], "slice": [14, 14, 14, 14]}
+    "pill": {"texture": "pill", "rect": [0, 0, 32, 32], "slice": [14, 14, 14, 14]},
+    "avatar": {"rect": [0, 0, 72, 72]}
   },
   "texts": {
     "path": {"rect": [0, 0, 364, 26], "font": "rounded", "size": 17, "color": "#fffbf2", "fit": "ellipsis"},
     "heading": {"rect": [0, 0, 520, 40], "font": "rounded", "size": 30, "color": "#241c16", "fit": "shrink"},
     "status": {"rect": [0, 0, 520, 26], "font": "rounded", "size": 18, "color": "#6e5e50", "fit": "ellipsis", "bind": "lobby.status"},
-    "body": {"rect": [0, 0, 520, 110], "font": "rounded", "size": 18, "color": "#241c16", "fit": "wrap", "maxLines": 5},
+    "body": {"rect": [0, 0, 520, 160], "font": "rounded", "size": 18, "color": "#241c16", "fit": "wrap", "maxLines": 7},
     "rowLabel": {"rect": [0, 0, 480, 30], "font": "rounded", "size": 22, "color": "#241c16", "fit": "ellipsis"},
     "roomName": {"rect": [0, 0, 520, 40], "font": "rounded", "size": 28, "color": "#241c16", "fit": "shrink", "bind": "room.name", "empty": "Not in a room"},
     "code": {"rect": [0, 0, 520, 30], "font": "rounded", "size": 22, "color": "#e23b2c", "bind": "room.code", "format": "Room code  {}", "empty": ""},
@@ -42,6 +43,11 @@
   },
   "sprites": {
     "holder": {"frames": 1, "layers": []},
+
+    // The other player's account picture (the engine fills them/avatar).
+    "picture": {"frames": 1, "layers": [
+      {"name": "avatar", "character": "avatar", "keys": [{"frame": 0}]}
+    ]},
 
     // One row of the lobby's list (the script attaches nine and fills them).
     "row": {"frames": 1, "export": "row", "layers": [
@@ -76,6 +82,7 @@
       {"name": "partnerBar", "character": "rect", "tint": "player.2", "keys": [{"frame": 0, "x": 20, "y": 128, "scaleX": 0.375, "scaleY": 4.5}]},
       {"name": "partner", "character": "partnerName", "keys": [{"frame": 0, "x": 40, "y": 128}]},
       {"name": "partnerTitle", "character": "partnerTitle", "keys": [{"frame": 0, "x": 40, "y": 168}]},
+      {"name": "them", "character": "picture", "keys": [{"frame": 0, "x": 488, "y": 124}]},
       {"name": "link", "character": "line", "keys": [{"frame": 0, "x": 20, "y": 214}]},
       {"name": "turn", "character": "turn", "keys": [{"frame": 0, "x": 20, "y": 260}]},
       // The other player's Song Select cursor while they pick (preview.*).
@@ -89,9 +96,15 @@
         {"name": "bg", "character": "card", "tint": "surface", "keys": [{"frame": 0}]},
         {"name": "field", "character": "modalTitle", "keys": [{"frame": 0}]},
         {"name": "hint", "character": "modalBody", "keys": [{"frame": 0}]},
-        {"name": "ok", "character": "modalOption", "keys": [{"frame": 0}]},
-        {"name": "cancel", "character": "modalOption", "keys": [{"frame": 0}]}
+        {"name": "ok", "character": "button", "keys": [{"frame": 0}]},
+        {"name": "cancel", "character": "button", "keys": [{"frame": 0}]}
       ]},
+
+    // A clickable choice of the modal: a pill and its word.
+    "button": {"frames": 1, "layers": [
+      {"name": "bg", "character": "pill", "tint": "background", "keys": [{"frame": 0, "scaleX": 8.125, "scaleY": 1.25}]},
+      {"name": "label", "character": "modalOption", "keys": [{"frame": 0, "x": 0, "y": 4}]}
+    ]},
 
     "hint": {"frames": 1,
       "layout": {"direction": "row", "box": [340, 658, 600, 36], "justify": "center", "align": "center", "background": "bg", "padding": [24, 6, 24, 6]},

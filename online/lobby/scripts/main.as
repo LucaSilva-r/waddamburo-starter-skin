@@ -11,6 +11,8 @@ var ROW = 58;
 var rows = [];      // this frame's rows: { label, act }
 var cards = [];
 var cursor = 0;
+var first = 0;      // the row at the top of the list: a long list (an osu! set's charts, many rooms) scrolls
+var fitRows = 0;    // how many rows fit under this page's words
 var shownPage = "";
 
 for (var i = 0; i < MAX; i++) {
@@ -18,8 +20,9 @@ for (var i = 0; i < MAX; i++) {
     c._y = i * ROW;
     c.index = i;
     c.onRelease = function() {
-        if (this.index >= rows.length) return;
-        cursor = this.index;
+        var at = first + this.index;
+        if (at >= rows.length) return;
+        cursor = at;
         pick();
     };
     Wd.tint(c.focus, "red");
@@ -43,9 +46,11 @@ function build(p) {
     var heading = "";
     var body = "";
     if (p == "warning") {
-        heading = "Before you play online";
-        body = "Online play connects your game straight to the other player's, so they can see your IP address.";
-        r.push(row("I understand", function() { ask("lobby.answer", true); }));
+        heading = "How online play connects";
+        body = "Direct: your game connects straight to the other player's. Fastest, but they can see your IP address."
+            + "\n\nRelay only: everything goes through the server, so neither of you sees the other's address. Hits arrive a little later.";
+        r.push(row("Connect directly", function() { ask("lobby.connect", "direct"); }));
+        r.push(row("Relay only (private)", function() { ask("lobby.connect", "relay"); }));
         r.push(row("Not now", function() { ask("lobby.answer", false); }));
     } else if (p == "share") {
         heading = "Share your song?";
@@ -58,11 +63,13 @@ function build(p) {
         r.push(row("Host a room", function() { ask("room.host"); }));
         r.push(row("Public rooms", function() { ask("rooms.show", true); }));
         r.push(row("Join with a code", function() { ask("room.joinCode"); }));
+        var relay = Wd.get("lobby.connection") == "relay";
+        r.push(row(relay ? "Connection: relay only" : "Connection: direct", function() { ask("lobby.connect", relay ? "direct" : "relay"); }));
         r.push(row("Back", function() { ask("lobby.back"); }));
     } else if (p == "rooms") {
         heading = "Public rooms";
         var n = Wd.get("rooms.count");
-        for (var k = 0; k < n && r.length < MAX - 1; k++) {
+        for (var k = 0; k < n; k++) {
             r.push(row(Wd.get("rooms.name", k) + (Wd.get("rooms.locked", k) == true ? "  (locked)" : ""), joinRoom(k)));
         }
         r.push(row("Back", function() { ask("rooms.show", false); }));
@@ -73,12 +80,10 @@ function build(p) {
         r.push(row("Stop searching", function() { ask("room.leave"); }));
     } else if (p == "room" && Wd.get("pick.title") != undefined) {
         // Their song is here: this player's course for it.
-        heading = "Pick your course";
-        body = Wd.get("partner.name") + " picked " + Wd.get("pick.title")
-            + (Wd.get("pick.subtitle") != undefined ? "\n" + Wd.get("pick.subtitle") : "");
+        // The song as the heading, no words under it: the charts get the room (the status line says who picked it).
+        heading = Wd.get("pick.title");
         var charts = Wd.get("pick.count");
-        // ponytail: five charts fit under the words; an osu! set shows its first five.
-        for (var ch = 0; ch < charts && r.length < 5; ch++) {
+        for (var ch = 0; ch < charts; ch++) {
             var stars = Wd.get("pick.chartStars", ch);
             r.push(row(Wd.get("pick.chartName", ch) + (stars != undefined ? "   ★" + stars : ""), playChart(ch)));
         }
@@ -98,7 +103,8 @@ function build(p) {
     menu.heading.text = heading;
     menu.body.text = body;
     menu.body._visible = body != "";
-    menu.list._y = body != "" ? 220 : 100;
+    menu.list._y = body != "" ? 270 : 100;
+    fitRows = body != "" ? 4 : 7;
     return r;
 }
 
@@ -123,7 +129,7 @@ function pick() {
 function showRoom(p) {
     var inRoom = p == "room" || p == "searching";
     room.code._visible = room.rule._visible = room.partnerBar._visible = room.partner._visible = inRoom;
-    room.partnerTitle._visible = room.link._visible = room.turn._visible = inRoom;
+    room.partnerTitle._visible = room.link._visible = room.turn._visible = room.them._visible = inRoom;
     room.about._visible = !inRoom;
     room.about.text = "Quick play pairs you with the next player looking. A room of your own can be public, or private with a code to give a friend.";
     var link = Wd.get("partner.link");
@@ -161,7 +167,25 @@ function hit(side, part) {
     cursor = (cursor + (side == "left" ? -1 : 1) + rows.length) % rows.length;
     Wd.request("sound.play", "ui.move");
 }
-Wd.on("drum.hit", hit);
+// Either drum moves the cursor (one player online, on whichever side). Per drum, as the entry and Song Select listen:
+// a screen that publishes its own values is not "player 1's" movie to the provider.
+Wd.on("drum.hit", hit, 1);
+Wd.on("drum.hit", hit, 2);
+
+// The mouse wheel moves the cursor too (the list scrolls with it).
+var wheel = {};
+wheel.onMouseWheel = function(delta) {
+    if (rows.length == 0 || delta == 0) return;
+    cursor = Math.max(0, Math.min(rows.length - 1, cursor + (delta > 0 ? -1 : 1)));
+};
+Mouse.addListener(wheel);
+
+// The rows shown: a window of fitRows around the cursor. A faded first or last row says more are above or below.
+function scrollTo() {
+    var fit = Math.min(fitRows, MAX);
+    first = Math.max(0, Math.min(cursor - Math.floor(fit / 2), rows.length - fit));
+    return fit;
+}
 
 self.onEnterFrame = function() {
     var p = Wd.get("lobby.page");
@@ -173,18 +197,21 @@ self.onEnterFrame = function() {
     }
     if (cursor >= rows.length) cursor = rows.length - 1;
     if (cursor < 0) cursor = 0;
+    var fit = scrollTo();
     for (var i = 0; i < MAX; i++) {
         var c = cards[i];
-        c._visible = i < rows.length;
+        var at = first + i;
+        c._visible = i < fit && at < rows.length;
         if (!c._visible) continue;
-        c.label.text = rows[i].label;
-        c.focus._visible = i == cursor;
+        c.label.text = rows[at].label;
+        c.focus._visible = at == cursor;
+        c._alpha = i == 0 && first > 0 || i == fit - 1 && at < rows.length - 1 ? 45 : 100;
     }
     showRoom(p);
 };
 
-self.prompt.ok.text = "OK";
-self.prompt.cancel.text = "Cancel";
+self.prompt.ok.label.text = "OK";
+self.prompt.cancel.label.text = "Cancel";
 self.prompt.ok.onRelease = function() { ask("lobby.submit"); };
 self.prompt.cancel.onRelease = function() { ask("lobby.cancel"); };
 
