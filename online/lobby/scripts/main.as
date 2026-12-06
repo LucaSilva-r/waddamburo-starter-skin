@@ -83,10 +83,18 @@ function build(p) {
         // The song as the heading, no words under it: the charts get the room (the status line says who picked it).
         heading = Wd.get("pick.title");
         var charts = Wd.get("pick.count");
+        var theirs = Wd.get("pick.course");
         for (var ch = 0; ch < charts; ch++) {
             var stars = Wd.get("pick.chartStars", ch);
-            r.push(row(Wd.get("pick.chartName", ch) + (stars != undefined ? "   ★" + stars : ""), playChart(ch)));
+            var mark = Wd.get("pick.chartCourse", ch) == theirs ? "   (" + Wd.get("partner.name") + ")" : "";
+            r.push(row(Wd.get("pick.chartName", ch) + (stars != undefined ? "   ★" + stars : "") + mark, playChart(ch)));
         }
+        optionRows(r);
+        r.push(row("Leave room", function() { ask("room.leave"); }));
+    } else if (p == "room" && Wd.get("match.waiting") == true) {
+        // This player's pick, waiting for the other's course.
+        heading = Wd.get("match.song");
+        r.push(row("Cancel pick", function() { ask("pick.cancel"); }));
         r.push(row("Leave room", function() { ask("room.leave"); }));
     } else if (p == "room") {
         heading = "In the room";
@@ -111,6 +119,28 @@ function build(p) {
 function joinRoom(k) { return function() { ask("room.join", k); }; }
 function playChart(k) { return function() { ask("pick.play", k); }; }
 
+// The play options, as rows: DON on one starts changing it (rims step it), DON again is done. The engine keeps them
+// for the song (options.step; player.speed and the others follow).
+var RANDOM = ["Off", "A little", "A lot"];
+var editing = -1;   // the row being changed, -1 none
+function onOff(v) { return v == true ? "On" : "Off"; }
+function option(label, key, value) {
+    var o = row(label, null);
+    o.value = value;
+    o.step = function(dir) { Wd.request("options.step", key, dir, 1); };
+    return o;
+}
+function optionRows(r) {
+    var speed = Wd.get("player.speed");
+    r.push(option("Speed", "speed", "×" + (speed == undefined ? "1.0" : (Math.round(speed * 10) / 10 + (speed == Math.floor(speed) ? ".0" : "")))));
+    r.push(option("Hidden", "doron", onOff(Wd.get("player.doron"))));
+    r.push(option("Mirror", "abekobe", onOff(Wd.get("player.abekobe"))));
+    var random = Wd.get("player.random");
+    r.push(option("Random", "random", RANDOM[random == undefined ? 0 : random]));
+    r.push(option("Shinuchi", "shinuchi", onOff(Wd.get("player.shinuchi"))));
+}
+
+
 // Where the cursor starts on a page: the other player's course in the course list, else the top.
 function startCursor() {
     var theirs = Wd.get("pick.course");
@@ -122,7 +152,14 @@ function startCursor() {
 }
 
 function pick() {
-    if (cursor < rows.length) rows[cursor].act();
+    if (cursor >= rows.length) return;
+    var r = rows[cursor];
+    if (r.step != undefined) {
+        editing = editing == cursor ? -1 : cursor;
+        Wd.request("sound.play", "ui.confirm");
+        return;
+    }
+    r.act();
 }
 
 // The room's side: who is there and whose pick it is.
@@ -164,6 +201,11 @@ function hit(side, part) {
         pick();
         return;
     }
+    if (editing >= 0 && editing < rows.length) {
+        rows[editing].step(side == "left" ? -1 : 1);
+        Wd.request("sound.play", "ui.move");
+        return;
+    }
     cursor = (cursor + (side == "left" ? -1 : 1) + rows.length) % rows.length;
     Wd.request("sound.play", "ui.move");
 }
@@ -176,6 +218,10 @@ Wd.on("drum.hit", hit, 2);
 var wheel = {};
 wheel.onMouseWheel = function(delta) {
     if (rows.length == 0 || delta == 0) return;
+    if (editing >= 0 && editing < rows.length) {
+        rows[editing].step(delta > 0 ? 1 : -1);
+        return;
+    }
     cursor = Math.max(0, Math.min(rows.length - 1, cursor + (delta > 0 ? -1 : 1)));
 };
 Mouse.addListener(wheel);
@@ -193,6 +239,7 @@ self.onEnterFrame = function() {
     var key = p + "|" + Wd.get("pick.title");
     if (key != shownPage) {
         shownPage = key;
+        editing = -1;
         cursor = startCursor();
     }
     if (cursor >= rows.length) cursor = rows.length - 1;
@@ -203,7 +250,9 @@ self.onEnterFrame = function() {
         var at = first + i;
         c._visible = i < fit && at < rows.length;
         if (!c._visible) continue;
-        c.label.text = rows[at].label;
+        var shown = rows[at];
+        c.label.text = shown.value == undefined ? shown.label
+            : shown.label + ":  " + (at == editing ? "‹ " + shown.value + " ›" : shown.value);
         c.focus._visible = at == cursor;
         c._alpha = i == 0 && first > 0 || i == fit - 1 && at < rows.length - 1 ? 45 : 100;
     }
