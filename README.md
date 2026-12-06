@@ -4,7 +4,7 @@ Starter is the authoring template bundled with [Waddamburo](https://github.com/L
 
 Press **F7** in the Waddamburo frontend. The editor opens the skin you were playing and starts a muted game beside it. On the editor’s home page, choose **New skin…**, enter a name and author, then choose **Starter** for this warm, colorful **Festival Paper** card-list skin or **Drumhead** for its dark arcade wheel presentation. **Duplicate** makes an editable copy of a read-only template. **Open skin…** returns to an installed project.
 
-Open **Components** and choose `song_select/song_select`. Its `movie.json` places the cards and detail panel. Its `scripts/main.as` drives the scrolling list, 2P course picking, play options drawer, leaderboard button, and Dan Dojo mode. Change a field or script and save. The running preview reloads saved packages. Use **Play**, **Stop**, **Restart** and **Muted** on the home page to control it. Scores from preview games are void.
+Open **Components** and choose `song_select/song_select`. Its `movie.json` places everything: the detail panel and the play options are flex columns (`layout`), so a hidden line takes no room and the script never moves anything. Its `scripts/main.as` (about 500 lines) only says what shows: the card list (13 cards recycled and tweened around the cursor), 2P course picking, play options, the leaderboard button and Dan Dojo mode. Change a field or script and save. The running preview reloads saved packages. Use **Play**, **Stop**, **Restart** and **Muted** on the home page to control it. Scores from preview games are void.
 
 ## What Starter demonstrates
 
