@@ -47,7 +47,7 @@
       "on": {
         "transition.phase": {
           "cover": "close",
-          "uncover": "open"
+          "reveal": "open"
         }
       },
       "scripts": {
