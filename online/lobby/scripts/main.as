@@ -11,6 +11,7 @@ var ROW = 58;
 var rows = [];      // this frame's rows: { label, act }
 var cards = [];
 var cursor = 0;
+var dragY = undefined, dragged = false; // a finger dragging the list: a row's height moves the cursor a row
 var first = 0;      // the row at the top of the list: a long list (an osu! set's charts, many rooms) scrolls
 var fitRows = 0;    // how many rows fit under this page's words
 var shownPage = "";
@@ -19,10 +20,18 @@ for (var i = 0; i < MAX; i++) {
     var c = menu.list.attachMovie("row", "r" + i, i);
     c._y = i * ROW;
     c.index = i;
+    c.onPress = function() { dragY = _root._ymouse; dragged = false; };
     c.onRelease = function() {
         var at = first + this.index;
-        if (at >= rows.length) return;
+        if (dragged || at >= rows.length) return;
         cursor = at;
+        // An option: a click changes it (its left half steps back, its right half on), no editing mode for the mouse.
+        if (rows[at].step != undefined) {
+            editing = -1;
+            rows[at].step(this._xmouse < this._width / 2 ? -1 : 1);
+            Wd.request("sound.play", "ui.move");
+            return;
+        }
         pick();
     };
     Wd.tint(c.focus, "red");
@@ -224,6 +233,19 @@ wheel.onMouseWheel = function(delta) {
     }
     cursor = Math.max(0, Math.min(rows.length - 1, cursor + (delta > 0 ? -1 : 1)));
 };
+wheel.onMouseMove = function() {
+    if (dragY == undefined) return;
+    var dy = _root._ymouse - dragY;
+    if (Math.abs(dy) < ROW) return;
+    dragged = true;
+    dragY += dy > 0 ? ROW : -ROW;
+    var to = Math.max(0, Math.min(rows.length - 1, cursor + (dy > 0 ? -1 : 1)));
+    if (to == cursor) return;
+    cursor = to;
+    editing = -1;
+    Wd.request("sound.play", "ui.move");
+};
+wheel.onMouseUp = function() { dragY = undefined; };
 Mouse.addListener(wheel);
 
 // The rows shown: a window of fitRows around the cursor. A faded first or last row says more are above or below.
