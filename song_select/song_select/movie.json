@@ -21,7 +21,6 @@
   },
   "shapes": {
     "bg": {"texture": "rect", "rect": [0, 0, 1280, 720]},
-    "songBg": {"rect": [0, 0, 1280, 720]},
     "strip": {"texture": "rect", "rect": [0, 0, 1280, 8]},
     "stripThin": {"texture": "rect", "rect": [0, 0, 1280, 4]},
     "rect": {"texture": "rect", "rect": [0, 0, 16, 16]},
@@ -147,9 +146,6 @@
 
     "main": {"frames": 1, "scripts": {"0": "scripts/main.as"}, "layers": [
       {"name": "bg", "character": "bg", "anchor": "stretch", "tint": "background", "keys": [{"frame": 0}]},
-      {"name": "songBg0", "character": "songBg", "anchor": "stretch", "keys": [{"frame": 0, "alpha": 0}]},
-      {"name": "songBg1", "character": "songBg", "anchor": "stretch", "keys": [{"frame": 0, "alpha": 0}]},
-      {"name": "veil", "character": "bg", "anchor": "stretch", "tint": "background", "show": "music.background", "keys": [{"frame": 0, "alpha": 0.78}]},
       {"name": "topRed", "character": "strip", "anchor": "stretch", "keys": [{"frame": 0}]},
       {"name": "topGold", "character": "stripThin", "anchor": "stretch", "tint": "gold", "keys": [{"frame": 0, "y": 8}]},
       {"name": "botTeal", "character": "stripThin", "anchor": "stretch", "tint": "genre.jpop", "keys": [{"frame": 0, "y": 708}]},

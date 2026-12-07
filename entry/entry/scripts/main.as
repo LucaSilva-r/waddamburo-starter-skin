@@ -23,11 +23,8 @@ var defaulted = false;
 var pulse = 0;
 var rippleAge = 1;
 var lastBeat = -1;
-var bgAlpha = [0, 0];
-self.songBg0._visible = self.songBg1._visible = false;
 
 Wd.tint(self.bg, "background");
-Wd.tint(self.paperVeil, "background", 0.72);
 Wd.tint(self.topRed, "red");
 Wd.tint(self.topGold, "gold");
 Wd.tint(self.botBlue, "blue");
@@ -224,22 +221,6 @@ function updateSeat(card, d) {
 }
 
 this.onEnterFrame = function() {
-
-    // Crossfade blurred song background when available
-    var hasBg = Wd.get("music.background") == true;
-    var slot = Wd.get("music.background.slot");
-    var t0 = hasBg && slot == 0 ? 1 : 0;
-    var t1 = hasBg && slot == 1 ? 1 : 0;
-    bgAlpha[0] += (t0 - bgAlpha[0]) * 0.06;
-    bgAlpha[1] += (t1 - bgAlpha[1]) * 0.06;
-    if (bgAlpha[0] < 0.005) bgAlpha[0] = 0; else if (bgAlpha[0] > 0.995) bgAlpha[0] = 1;
-    if (bgAlpha[1] < 0.005) bgAlpha[1] = 0; else if (bgAlpha[1] > 0.995) bgAlpha[1] = 1;
-    self.songBg0._visible = bgAlpha[0] > 0;
-    self.songBg1._visible = bgAlpha[1] > 0;
-    self.songBg0._alpha = bgAlpha[0] * 100;
-    self.songBg1._alpha = bgAlpha[1] * 100;
-    // ponytail: the veil only tones down song art; without it the bg alone (one full-screen layer less)
-    self.paperVeil._visible = bgAlpha[0] > 0 || bgAlpha[1] > 0;
 
     // Beat pulse
     var beat = Wd.get("music.beat");

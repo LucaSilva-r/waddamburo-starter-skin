@@ -299,14 +299,6 @@ function timeUp() {
 
 // ---- What shows ------------------------------------------------------------------------------------------------------
 
-var bgShown = -1;
-Wd.on("music.background.slot", function(slot) {
-    if (slot == undefined || slot == bgShown) return;
-    bgShown = slot;
-    self["songBg" + slot].tween({ _alpha: 100 }, 14, "out");
-    self["songBg" + (1 - slot)].tween({ _alpha: 0 }, 14, "out");
-});
-
 function showDetail() {
     var cur = Wd.get("selected.row");
     var kind = Wd.get("row.kind", cur);

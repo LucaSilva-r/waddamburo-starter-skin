@@ -30,14 +30,6 @@
         720
       ]
     },
-    "songBg": {
-      "rect": [
-        0,
-        0,
-        1280,
-        720
-      ]
-    },
     "rect": {
       "texture": "rect",
       "rect": [
@@ -687,38 +679,6 @@
           "anchor": "stretch",
           "character": "bg",
           "name": "bg",
-          "keys": [
-            {
-              "frame": 0
-            }
-          ]
-        },
-        {
-          "anchor": "stretch",
-          "character": "songBg",
-          "name": "songBg0",
-          "keys": [
-            {
-              "frame": 0,
-              "alpha": 0
-            }
-          ]
-        },
-        {
-          "anchor": "stretch",
-          "character": "songBg",
-          "name": "songBg1",
-          "keys": [
-            {
-              "frame": 0,
-              "alpha": 0
-            }
-          ]
-        },
-        {
-          "anchor": "stretch",
-          "character": "bg",
-          "name": "paperVeil",
           "keys": [
             {
               "frame": 0

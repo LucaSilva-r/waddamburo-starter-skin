@@ -9,7 +9,7 @@ Open **Components** and choose `song_select/song_select`. Its `movie.json` place
 ## What Starter demonstrates
 
 - **Full `theme.json` tinting:** Starter ships neutral white/outlined SVGs tinted via `theme.json` (`"tint": "surface"`, `Wd.tint(clip, "genre.anime")`, `Wd.color(...)`), so editing `theme.json` recolors the whole skin.
-- **Blurred song backgrounds:** Entry and Song Select crossfade the song's art (`music.background`, two slots) under a paper veil. No shaders: Starter stays cheap on old phones.
+- **Plain backgrounds:** every screen keeps the cream paper colour: no song art, shaders or animation behind it (cheap on old phones).
 - **Overlays left to the engine:** Starter ships no `indicator/settings`, `indicator/scores`, `indicator/notices` or `indicator/search`, so the engine draws its built-in settings, leaderboard, notices and search. Add one of those folders to skin it (Drumhead has all four as examples).
 - **Unified Song Select & Dan Dojo:** `scenes.json` reuses `song_select/song_select` for `dani-select` and `enso_result/result` for `dani-result`, with 2P independent course selection, in-screen play options (`options.step`, `player.*`), and play-option icons on `indicator/player_name`.
 - **Nine-slice cards & gameplay HUD:** Cards use 32 × 32 quads with `"slice": [10, 10, 10, 10]` so corners stay crisp at any size. `enso_system/common/lane_obi` shows animated drum hit pads, course badges, score/combo, progress bar, and live judgement tallies; `gage_don_1p_*` demonstrates dual-segment clear-line gauges.
