@@ -108,7 +108,8 @@
       {"name": "detail", "character": "detail", "keys": [{"frame": 0, "x": 36, "y": 76}]},
       {"name": "bar", "character": "rect", "keys": [{"frame": 0, "x": 36, "y": 76, "scaleX": 25, "scaleY": 0.625}]},
       {"name": "listMask", "character": "rect", "masks": 1, "keys": [{"frame": 0, "x": 460, "y": 56, "scaleX": 49, "scaleY": 37}]},
-      {"name": "list", "character": "holder", "keys": [{"frame": 0, "x": 468, "y": 264}]},
+      {"name": "list", "character": "holder", "keys": [{"frame": 0, "x": 468, "y": 264}],
+        "wheel": {"path": "line", "ease": 0.75, "fade": 0.75}},
       {"name": "hint", "character": "hint", "keys": [{"frame": 0}]}
     ]},
 

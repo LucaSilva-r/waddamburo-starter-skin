@@ -2,8 +2,8 @@
 // this script says what shows and answers the drums and the pointer.
 //
 // The list: 13 cards recycled around the cursor. Each sits at a place in an endless list (v; its row is v modulo the
-// row count, so the list loops). When the cursor moves, every card tweens to its new place; a card coming into view
-// starts where it would have been. When a folder opens or closes the rows below the cursor slide out from under it.
+// row count, so the list loops). The list layer is a wheel (movie.json): when the cursor moves, each card is given its
+// new place and the engine eases it there; a card coming into view starts where it would have been. When a folder opens or closes the rows below the cursor slide out from under it.
 //
 // Modes: "list" (browsing), "course" (each joined drum picks a chart, both picked starts the song), "ask" (Dan: start
 // this course?). Play options are a panel per drum on top of any of them.
@@ -72,13 +72,17 @@ function layOut(from) {
             c.row = wrap(cur + v - at, count);
             c.filled = false;
             c.waiting = 6; // ticks it keeps its old words while the engine sends the row's
-            c._y = fresh ? (v > at ? 0 : cardY(v, at)) : cardY(v, from); // fresh: new rows come out from the cursor's
-            c._alpha = fresh && v > at ? 0 : c._alpha;
+            // fresh: new rows come out from under the cursor's
+            var a = c.a == undefined ? 1 : c.a;
+            if (!fresh) c.wheelSet(cardY(v, from), a);
+            else c.wheelSet(v > at ? 0 : cardY(v, at), v > at ? 0 : a);
         }
+        c.s = cardY(v, at);
         // The cursor's card on top, then the nearer the cursor the higher: rows sliding out come from behind it.
         c.swapDepths(100 - 2 * Math.abs(v - at) - (v > at ? 1 : 0));
         var h = (v == at ? 46 + GROW : 46) / 32 * 100;
-        c.tween({ _y: cardY(v, at), _alpha: c.dim ? 52 : 100 }, 10, "out");
+        c.a = c.dim ? 0.52 : 1;
+        c.wheelTo(c.s, c.a);
         c.bg.tween({ _yscale: h }, 10, "out");
         c.ribbon.tween({ _yscale: h }, 10, "out");
         c.focus._visible = c.sub._visible = v == at;
@@ -114,11 +118,12 @@ function fill(c) {
     Wd.tint(c.focus, color);
     var depth = Wd.get("row.depth", r);
     var indent = depth > 0 ? Math.min(depth, 3) * 14 : 0;
-    c._x = indent;
+    c.bg._x = c.ribbon._x = c.focus._x = indent; // the wheel places the card itself
+    c.title._x = c.sub._x = 30 + indent;
     c.bg._xscale = c.focus._xscale = (776 - indent) / 32 * 100;
-    c.meta._x = 760 - indent;
     c.dim = Wd.get("row.playable", r) == false;
-    c.tween({ _alpha: c.dim ? 52 : 100 }, 10, "out");
+    c.a = c.dim ? 0.52 : 1;
+    c.wheelTo(c.s, c.a);
 }
 
 // A row's data changed (it came in, or a folder opened above it): its card fills again.
