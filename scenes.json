@@ -207,11 +207,19 @@
         },
         "score_add_don_1p": {
           "x": 0,
-          "y": 0
+          "y": -28
         },
         "score_add_1p": {
           "x": 0,
           "y": 0
+        },
+        "action_fusen_1p@1": {
+          "x": 0,
+          "y": 31
+        },
+        "action_fusen_1p@2": {
+          "x": 0,
+          "y": 501
         },
         "song_info": {
           "x": 0,
@@ -302,15 +310,15 @@
         },
         "renda_num@2": {
           "x": 0,
-          "y": 183
+          "y": 501
         },
         "score_add_don_1p@1": {
           "x": 0,
-          "y": 45.3
+          "y": 17.3
         },
         "score_add_don_1p@2": {
           "x": 0,
-          "y": 197.3
+          "y": 169.3
         },
         "score_add_1p@1": {
           "x": 0,
@@ -400,7 +408,7 @@
         },
         "lane_hit_effect@2": {
           "x": 41.3,
-          "y": 378.3,
+          "y": 570,
           "scaleX": 0.9,
           "scaleY": 0.9
         },
