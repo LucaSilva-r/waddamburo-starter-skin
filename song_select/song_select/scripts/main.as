@@ -501,6 +501,16 @@ self.search._visible = self.searchIcon._visible = !DAN;
 self.search.onRelease = function() { if (!started) sound(Wd.request("search.open") ? "ui.decide" : "ui.cancel"); };
 self.pause.onRelease = function() { Wd.request("app.back"); };
 self.bell.onRelease = function() { Wd.request("notices.open"); };
+// The heart: the song under the cursor's favourite mark (favourite.toggle, as P); red while it is one. Hidden where
+// there are no favourites (a cabinet).
+function showHeart() {
+    var marked = Wd.get("song.favourite");
+    self.heart._visible = self.heartIcon._visible = marked != undefined && !DAN;
+    Wd.tint(self.heartIcon, marked ? "red" : "muted");
+}
+self.heart.onRelease = function() { sound(Wd.request("favourite.toggle") ? "ui.decide" : "ui.cancel"); };
+Wd.on("song.favourite", showHeart);
+showHeart();
 
 for (var i = 0; i < CARDS; i++) {
     var c = page.list.attachMovie("card", "c" + i, i);

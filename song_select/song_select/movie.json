@@ -17,7 +17,8 @@
     "btn_dot": "textures/btn_dot.svg",
     "pause": "textures/pause.svg",
     "bell": "textures/bell.svg",
-    "search": "textures/search.svg"
+    "search": "textures/search.svg",
+    "heart": "textures/heart.svg"
   },
   "shapes": {
     "bg": {"texture": "rect", "rect": [0, 0, 1280, 720]},
@@ -33,7 +34,8 @@
     "btnDot": {"texture": "btn_dot", "rect": [-4, -4, 8, 8]},
     "pauseIcon": {"texture": "pause", "rect": [-9, -9, 18, 18]},
     "bellIcon": {"texture": "bell", "rect": [-9, -9, 18, 18]},
-    "searchIcon": {"texture": "search", "rect": [-9, -9, 18, 18]}
+    "searchIcon": {"texture": "search", "rect": [-9, -9, 18, 18]},
+    "heartIcon": {"texture": "heart", "rect": [-9, -9, 18, 18]}
   },
   "texts": {
     "path": {"rect": [0, 0, 364, 26], "font": "rounded", "size": 17, "color": "#fffbf2", "fit": "ellipsis"},
@@ -161,6 +163,8 @@
       {"name": "pauseIcon", "character": "pauseIcon", "anchor": "right", "tint": "muted", "fit": {"ui": true, "about": [1280, 0]}, "keys": [{"frame": 0, "x": 1024, "y": 28}]},
       {"name": "bell", "character": "button", "anchor": "right", "fit": {"ui": true, "about": [1280, 0]}, "keys": [{"frame": 0, "x": 980, "y": 28}]},
       {"name": "bellIcon", "character": "bellIcon", "anchor": "right", "tint": "muted", "fit": {"ui": true, "about": [1280, 0]}, "keys": [{"frame": 0, "x": 980, "y": 28}]},
+      {"name": "heart", "character": "button", "anchor": "right", "fit": {"ui": true, "about": [1280, 0]}, "keys": [{"frame": 0, "x": 936, "y": 28}]},
+      {"name": "heartIcon", "character": "heartIcon", "anchor": "right", "tint": "muted", "fit": {"ui": true, "about": [1280, 0]}, "keys": [{"frame": 0, "x": 936, "y": 28}]},
       {"name": "bellBadge", "character": "btnDot", "anchor": "right", "tint": "red", "show": "notices.count", "fit": {"ui": true, "about": [1280, 0]}, "keys": [{"frame": 0, "x": 991, "y": 17}]}
     ]}
   }
