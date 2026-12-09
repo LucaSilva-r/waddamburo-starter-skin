@@ -56,13 +56,11 @@ Wd.on("dan.rank", updateCounts);
 updateCourse();
 updateCounts();
 
-// Pause button on touch devices (phones/tablets): opens the pause menu (app.back); touches on it are not drum hits.
-var platform = Wd.get("app.platform");
-var touchScreen = platform == "android" || platform == "ios";
+// Pause button (a touch or the mouse; Escape too): opens the pause menu (app.back); touches on it are not drum hits.
 function arrangePause() {
     var two = Wd.get("play.lanes") == 2;
     var top = Wd.get("play.lane") != 1;
-    self.pause._visible = touchScreen && top;
+    self.pause._visible = top;
     self.pause._y = two ? -202 : -168;
 }
 Wd.on("play.lanes", arrangePause);
