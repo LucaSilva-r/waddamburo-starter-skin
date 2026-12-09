@@ -164,7 +164,7 @@
       {"name": "bell", "character": "button", "anchor": "right", "fit": {"ui": true, "about": [1280, 0]}, "keys": [{"frame": 0, "x": 980, "y": 28}]},
       {"name": "bellIcon", "character": "bellIcon", "anchor": "right", "tint": "muted", "fit": {"ui": true, "about": [1280, 0]}, "keys": [{"frame": 0, "x": 980, "y": 28}]},
       {"name": "heart", "character": "button", "anchor": "right", "fit": {"ui": true, "about": [1280, 0]}, "keys": [{"frame": 0, "x": 936, "y": 28}]},
-      {"name": "heartIcon", "character": "heartIcon", "anchor": "right", "tint": "muted", "fit": {"ui": true, "about": [1280, 0]}, "keys": [{"frame": 0, "x": 936, "y": 28}]},
+      {"name": "heartIcon", "character": "heartIcon", "anchor": "right", "fit": {"ui": true, "about": [1280, 0]}, "keys": [{"frame": 0, "x": 936, "y": 28}]},
       {"name": "bellBadge", "character": "btnDot", "anchor": "right", "tint": "red", "show": "notices.count", "fit": {"ui": true, "about": [1280, 0]}, "keys": [{"frame": 0, "x": 991, "y": 17}]}
     ]}
   }
