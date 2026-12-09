@@ -1,5 +1,7 @@
 var lane = this;
-Wd.on("play.goGo", function(on) { lane.gogo._alpha = on == true ? 22 : 0; });
+// The skin's "judgement" setting: past "glow and word" the target neither flashes nor glows.
+lane.don._visible = lane.ka._visible = lane.glowGood._visible = lane.glowOk._visible = Wd.setting("judgement") == undefined || Wd.setting("judgement") == "glow and word";
+Wd.on("play.goGo", function(on) { lane.gogo._alpha = on == true && Wd.setting("goGo") != false ? 22 : 0; });
 Wd.on("play.branch", function(route) {
     lane.expert._alpha = route == "expert" ? 22 : 0;
     lane.master._alpha = route == "master" ? 22 : 0;

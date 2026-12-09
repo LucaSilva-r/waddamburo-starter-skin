@@ -8,6 +8,7 @@ if (this.combo == undefined) {
     var self = this;
     self.combo = 0;
     self.beat = 0;
+    self.still = Wd.setting("noteMotion") == false; // the skin's "Note animation" off: the face holds still
     var show = function() {
         var frame = 1;
         if (self.combo > 300) {
@@ -24,7 +25,7 @@ if (this.combo == undefined) {
         show();
     });
     Wd.on("play.beat", function(beat) {
-        self.beat = beat == undefined ? 0 : beat;
+        self.beat = beat == undefined || self.still ? 0 : beat;
         show();
     });
 }

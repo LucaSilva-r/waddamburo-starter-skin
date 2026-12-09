@@ -179,6 +179,7 @@
       ]
     },
     "gameplay": {
+      "narrow": "center",
       "layers": [],
       "places": {
         "dani_enso": {
