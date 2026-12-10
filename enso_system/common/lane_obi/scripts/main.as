@@ -48,7 +48,7 @@ var progressValue = 0, trackW = 204;
 function showProgress() {
     self.bar._xscale = Math.max(0.01, progressValue * trackW / 16 * 100);
 }
-Wd.on("play.progress", function(p) {
+Wd.on("song.progress", function(p) {
     progressValue = p == undefined ? 0 : p;
     showProgress();
 });

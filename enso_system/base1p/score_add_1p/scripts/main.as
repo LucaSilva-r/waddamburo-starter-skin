@@ -1,5 +1,5 @@
-// Off in the skin's settings ("popups"): none shown.
-this._visible = Wd.setting("popups") != false;
+// Off in the skin's settings ("points"): none shown.
+this._visible = Wd.setting("points") != false;
 var panel = this, age = 42;
 // On a stage narrower than 1280 the score panel starts further in (lane_obi): the points follow its left.
 function fit() {
