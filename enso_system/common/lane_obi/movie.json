@@ -9,15 +9,9 @@
     "kaLeft": "textures/kaLeft.svg",
     "kaRight": "textures/kaRight.svg",
     "donLeft": "textures/donLeft.svg",
-    "donRight": "textures/donRight.svg",
-    "pause": "textures/pause.svg",
-    "btn_disc": "textures/btn_disc.svg",
-    "btn_ring": "textures/btn_ring.svg"
+    "donRight": "textures/donRight.svg"
   },
   "shapes": {
-    "pauseDisc": { "texture": "btn_disc", "rect": [-20, -20, 40, 40] },
-    "pauseRing": { "texture": "btn_ring", "rect": [-20, -20, 40, 40] },
-    "pauseIcon": { "texture": "pause", "rect": [-11, -11, 22, 22] },
     "panel": {
       "texture": "card",
       "rect": [
@@ -89,18 +83,6 @@
     }
   },
   "texts": {
-    "course": {
-      "rect": [
-        0,
-        0,
-        180,
-        22
-      ],
-      "size": 14,
-      "align": "left",
-      "color": "#d92b6b",
-      "font": "rounded"
-    },
     "score": {
       "rect": [
         0,
@@ -142,14 +124,6 @@
     }
   },
   "sprites": {
-    "pauseButton": {
-      "frames": 1,
-      "layers": [
-        { "character": "pauseDisc", "name": "disc", "keys": [{ "frame": 0 }] },
-        { "character": "pauseRing", "name": "ring", "keys": [{ "frame": 0 }] },
-        { "character": "pauseIcon", "name": "icon", "keys": [{ "frame": 0 }] }
-      ]
-    },
     "main": {
       "frames": 1,
       "scripts": {
@@ -239,24 +213,13 @@
           ]
         },
         {
-          "character": "course",
-          "name": "course",
-          "keys": [
-            {
-              "frame": 0,
-              "x": 16,
-              "y": 92
-            }
-          ]
-        },
-        {
           "character": "score",
           "name": "score",
           "keys": [
             {
               "frame": 0,
               "x": 16,
-              "y": 46
+              "y": 56
             }
           ]
         },
@@ -272,51 +235,13 @@
           ]
         },
         {
-          "character": "rect",
-          "name": "track",
-          "keys": [
-            {
-              "frame": 0,
-              "x": 16,
-              "y": 122,
-              "scaleX": 12.75,
-              "scaleY": 0.375
-            }
-          ]
-        },
-        {
-          "character": "rect",
-          "name": "bar",
-          "keys": [
-            {
-              "frame": 0,
-              "x": 16,
-              "y": 122,
-              "scaleX": 0.01,
-              "scaleY": 0.375
-            }
-          ]
-        },
-        {
           "character": "counts",
           "name": "counts",
           "keys": [
             {
               "frame": 0,
               "x": 16,
-              "y": 134
-            }
-          ]
-        },
-        {
-          "character": "pauseButton",
-          "name": "pause",
-          "fit": { "ui": true },
-          "keys": [
-            {
-              "frame": 0,
-              "x": 316,
-              "y": -168
+              "y": 112
             }
           ]
         }

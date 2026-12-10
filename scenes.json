@@ -438,14 +438,14 @@
           "scaleY": 0.9
         },
         "player_name": {
-          "x": 32,
-          "y": 24,
+          "x": 83,
+          "y": 20,
           "anchor": "left",
           "ui": [0, 0]
         },
         "player_name@1": {
-          "x": 32,
-          "y": 24,
+          "x": 83,
+          "y": 20,
           "anchor": "left",
           "ui": [0, 0]
         },
